@@ -52,7 +52,7 @@ export default function WorkbenchCockpit({
               color: '#ffffff', cursor: 'pointer',
             }}
           >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e5e5e5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <polygon points="12 2 2 7 12 12 22 7 12 2"/>
               <polyline points="2 17 12 22 22 17"/>
               <polyline points="2 12 12 17 22 12"/>
@@ -63,9 +63,9 @@ export default function WorkbenchCockpit({
               fontWeight: 600,
               padding: '1px 6px',
               borderRadius: 4,
-              background: '#1e293b',
-              color: '#94a3b8',
-              border: '1px solid #334155'
+              background: '#262626',
+              color: '#a3a3a3',
+              border: '1px solid #404040'
             }}>
               3D
             </span>
@@ -81,7 +81,7 @@ export default function WorkbenchCockpit({
                 alignItems: 'center',
                 gap: 6,
                 background: '#202024',
-                border: '1px solid #3f3f46',
+                border: '1px solid #414141',
                 color: '#f4f4f5',
                 fontSize: 11.5,
                 fontWeight: 600,
@@ -92,12 +92,12 @@ export default function WorkbenchCockpit({
               }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.background = '#27272a';
-                e.currentTarget.style.borderColor = '#38bdf8';
-                e.currentTarget.style.color = '#38bdf8';
+                e.currentTarget.style.borderColor = '#e5e5e5';
+                e.currentTarget.style.color = '#e5e5e5';
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.background = '#202024';
-                e.currentTarget.style.borderColor = '#3f3f46';
+                e.currentTarget.style.borderColor = '#414141';
                 e.currentTarget.style.color = '#f4f4f5';
               }}
             >
@@ -127,7 +127,7 @@ export default function WorkbenchCockpit({
                 onClick={onOpenPhotogrammetry}
                 title="Open UAV Survey & Photogrammetry Engine"
                 style={{
-                  background: '#0284c7', border: 'none', color: '#ffffff', padding: '5px 10px',
+                  background: '#d4d4d4', border: 'none', color: '#0a0a0a', padding: '5px 10px',
                   borderRadius: 6, fontSize: 11.5, fontWeight: 600, cursor: 'pointer',
                 }}
               >
@@ -141,7 +141,7 @@ export default function WorkbenchCockpit({
                 title="Cadastre Conflict & Overlap Workflows"
                 style={{
                   background: '#202024',
-                  border: '1px solid #33343a',
+                  border: '1px solid #363636',
                   color: '#d4d4d8',
                   padding: '5px 9px',
                   borderRadius: 6,
@@ -153,8 +153,8 @@ export default function WorkbenchCockpit({
                   gap: 5,
                   transition: 'all 0.12s ease',
                 }}
-                onMouseEnter={(e) => { e.currentTarget.style.borderColor = '#38bdf8'; e.currentTarget.style.color = '#ffffff'; }}
-                onMouseLeave={(e) => { e.currentTarget.style.borderColor = '#33343a'; e.currentTarget.style.color = '#d4d4d8'; }}
+                onMouseEnter={(e) => { e.currentTarget.style.borderColor = '#e5e5e5'; e.currentTarget.style.color = '#ffffff'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.borderColor = '#363636'; e.currentTarget.style.color = '#d4d4d8'; }}
               >
                 <span>Disputes</span>
               </button>
@@ -164,7 +164,7 @@ export default function WorkbenchCockpit({
                 title="3D Strata Parcel Breakdown"
                 style={{
                   background: '#202024',
-                  border: '1px solid #33343a',
+                  border: '1px solid #363636',
                   color: '#d4d4d8',
                   padding: '5px 9px',
                   borderRadius: 6,
@@ -176,8 +176,8 @@ export default function WorkbenchCockpit({
                   gap: 5,
                   transition: 'all 0.12s ease',
                 }}
-                onMouseEnter={(e) => { e.currentTarget.style.borderColor = '#38bdf8'; e.currentTarget.style.color = '#ffffff'; }}
-                onMouseLeave={(e) => { e.currentTarget.style.borderColor = '#33343a'; e.currentTarget.style.color = '#d4d4d8'; }}
+                onMouseEnter={(e) => { e.currentTarget.style.borderColor = '#e5e5e5'; e.currentTarget.style.color = '#ffffff'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.borderColor = '#363636'; e.currentTarget.style.color = '#d4d4d8'; }}
               >
                 <span>Strata</span>
               </button>
@@ -187,7 +187,7 @@ export default function WorkbenchCockpit({
                 title="OpenAPI Cadastre Endpoint Sandbox"
                 style={{
                   background: '#202024',
-                  border: '1px solid #33343a',
+                  border: '1px solid #363636',
                   color: '#d4d4d8',
                   padding: '5px 9px',
                   borderRadius: 6,
@@ -199,8 +199,8 @@ export default function WorkbenchCockpit({
                   gap: 5,
                   transition: 'all 0.12s ease',
                 }}
-                onMouseEnter={(e) => { e.currentTarget.style.borderColor = '#38bdf8'; e.currentTarget.style.color = '#ffffff'; }}
-                onMouseLeave={(e) => { e.currentTarget.style.borderColor = '#33343a'; e.currentTarget.style.color = '#d4d4d8'; }}
+                onMouseEnter={(e) => { e.currentTarget.style.borderColor = '#e5e5e5'; e.currentTarget.style.color = '#ffffff'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.borderColor = '#363636'; e.currentTarget.style.color = '#d4d4d8'; }}
               >
                 <span>OpenAPI</span>
               </button>
@@ -210,7 +210,7 @@ export default function WorkbenchCockpit({
                 title="Export 3D Cadastre (CityGML / IFC / GeoJSON)"
                 style={{
                   background: '#202024',
-                  border: '1px solid #33343a',
+                  border: '1px solid #363636',
                   color: '#d4d4d8',
                   padding: '5px 9px',
                   borderRadius: 6,
@@ -222,8 +222,8 @@ export default function WorkbenchCockpit({
                   gap: 5,
                   transition: 'all 0.12s ease',
                 }}
-                onMouseEnter={(e) => { e.currentTarget.style.borderColor = '#38bdf8'; e.currentTarget.style.color = '#ffffff'; }}
-                onMouseLeave={(e) => { e.currentTarget.style.borderColor = '#33343a'; e.currentTarget.style.color = '#d4d4d8'; }}
+                onMouseEnter={(e) => { e.currentTarget.style.borderColor = '#e5e5e5'; e.currentTarget.style.color = '#ffffff'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.borderColor = '#363636'; e.currentTarget.style.color = '#d4d4d8'; }}
               >
                 <span>Export</span>
               </button>
@@ -232,9 +232,9 @@ export default function WorkbenchCockpit({
                 onClick={onOpenPhotogrammetry}
                 title="Open UAV Survey & Photogrammetry Engine"
                 style={{
-                  background: '#0284c7',
+                  background: '#d4d4d4',
                   border: 'none',
-                  color: '#ffffff',
+                  color: '#0a0a0a',
                   padding: '5px 10px',
                   borderRadius: 6,
                   fontSize: 11.5,
@@ -245,8 +245,8 @@ export default function WorkbenchCockpit({
                   gap: 5,
                   transition: 'background 0.12s ease',
                 }}
-                onMouseEnter={(e) => { e.currentTarget.style.background = '#0369a1'; }}
-                onMouseLeave={(e) => { e.currentTarget.style.background = '#0284c7'; }}
+                onMouseEnter={(e) => { e.currentTarget.style.background = '#a3a3a3'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.background = '#d4d4d4'; }}
               >
                 <span>UAV Drone</span>
               </button>
@@ -292,7 +292,7 @@ export default function WorkbenchCockpit({
       <div style={{
         position: 'fixed', right: rightOffset, bottom: 20, zIndex: 90,
         display: 'flex', alignItems: 'center', gap: 2,
-        background: '#090a0f',
+        background: '#0b0b0b',
         backdropFilter: 'blur(16px)',
         border: '1px solid rgba(255, 255, 255, 0.15)',
         borderRadius: 999, padding: '3px 6px',
@@ -343,7 +343,7 @@ export default function WorkbenchCockpit({
             cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center',
             transition: 'color 0.12s',
           }}
-          onMouseEnter={e => { e.currentTarget.style.color = '#38bdf8'; }}
+          onMouseEnter={e => { e.currentTarget.style.color = '#e5e5e5'; }}
           onMouseLeave={e => { e.currentTarget.style.color = '#a1a1aa'; }}
         >
           {/* Mountain / oblique angle icon */}
@@ -362,7 +362,7 @@ export default function WorkbenchCockpit({
             cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center',
             transition: 'color 0.12s',
           }}
-          onMouseEnter={e => { e.currentTarget.style.color = '#38bdf8'; }}
+          onMouseEnter={e => { e.currentTarget.style.color = '#e5e5e5'; }}
           onMouseLeave={e => { e.currentTarget.style.color = '#a1a1aa'; }}
         >
           {/* Grid / top-down map icon */}

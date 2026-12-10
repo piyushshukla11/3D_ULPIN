@@ -71,10 +71,10 @@ export default function ModelEarth() {
     sunLight.position.set(5, 3, 4);
     scene.add(sunLight);
 
-    const ambientLight = new THREE.AmbientLight(0x0e1726, 0.75);
+    const ambientLight = new THREE.AmbientLight(0x191919, 0.75);
     scene.add(ambientLight);
 
-    const rimLight = new THREE.DirectionalLight(0x38bdf8, 0.45);
+    const rimLight = new THREE.DirectionalLight(0xe5e5e5, 0.45);
     rimLight.position.set(-4, -2, -3);
     scene.add(rimLight);
 

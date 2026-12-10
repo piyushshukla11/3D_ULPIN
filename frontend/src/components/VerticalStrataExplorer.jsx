@@ -11,7 +11,7 @@ export default function VerticalStrataExplorer({ building, onClose, onHighlightC
       name: 'Airspace Development Lot (Air-Rights)',
       z_min: building.height,
       z_max: building.height + 25,
-      color: '#f59e0b',
+      color: '#a6a6a6',
       rid: `${building.parent_ulpin || 'IN-KA-BLR-000101'}-B0001-A00001-8`,
       status: 'VERIFIED',
       legalBasis: 'Transferable Development Rights (TDR / FSI) statutory buffer',
@@ -22,7 +22,7 @@ export default function VerticalStrataExplorer({ building, onClose, onHighlightC
       name: 'Residential & Commercial Units (Carpet Area)',
       z_min: 14,
       z_max: building.height,
-      color: '#06b6d4',
+      color: '#bdbdbd',
       rid: `${building.parent_ulpin || 'IN-KA-BLR-000101'}-B0001-U00101-5`,
       status: 'VERIFIED',
       legalBasis: 'Apartment Ownership Acts + RERA Carpet Area definition',
@@ -33,7 +33,7 @@ export default function VerticalStrataExplorer({ building, onClose, onHighlightC
       name: 'Common Areas & Fire Exit Corridors',
       z_min: 0,
       z_max: building.height,
-      color: '#8b5cf6',
+      color: '#b0b0b0',
       rid: `${building.parent_ulpin || 'IN-KA-BLR-000101'}-B0001-C00001-9`,
       status: 'VERIFIED',
       legalBasis: 'RERA 2016 Common Facilities & Undivided Share (UDS)',
@@ -44,7 +44,7 @@ export default function VerticalStrataExplorer({ building, onClose, onHighlightC
       name: 'Elevated Corridor / Viaduct Right-of-Way',
       z_min: 12,
       z_max: 18,
-      color: '#14b8a6',
+      color: '#949494',
       rid: `${building.parent_ulpin || 'IN-KA-BLR-000101'}-B0000-E00001-3`,
       status: 'PASS',
       legalBasis: 'Transit Authority Elevated Right-of-Way Grant',
@@ -55,7 +55,7 @@ export default function VerticalStrataExplorer({ building, onClose, onHighlightC
       name: 'Sanctioned Building Envelope',
       z_min: 0,
       z_max: building.height,
-      color: '#3b82f6',
+      color: '#e5e5e5',
       rid: building.canonical_rid || `${building.parent_ulpin || 'IN-KA-BLR-000101'}-B0001-B00001-7`,
       status: 'VERIFIED',
       legalBasis: 'Municipal Sanctioned Plan (AutoDCR / BBMP)',
@@ -66,7 +66,7 @@ export default function VerticalStrataExplorer({ building, onClose, onHighlightC
       name: 'Surface Cadastral Parcel Column',
       z_min: -15,
       z_max: 0,
-      color: '#10b981',
+      color: '#919191',
       rid: `${building.parent_ulpin || 'IN-KA-BLR-000101'}-B0000-S00001-4`,
       status: 'VERIFIED',
       legalBasis: 'State Revenue Department Cadastral Parcel Survey',
@@ -77,7 +77,7 @@ export default function VerticalStrataExplorer({ building, onClose, onHighlightC
       name: 'Multi-Tier Automated Basement Parking Vaults',
       z_min: -10,
       z_max: 0,
-      color: '#ec4899',
+      color: '#717171',
       rid: `${building.parent_ulpin || 'IN-KA-BLR-000101'}-B0001-P00001-1`,
       status: 'VERIFIED',
       legalBasis: 'Allotted Accessory Spaces under Apartment Deed',
@@ -88,7 +88,7 @@ export default function VerticalStrataExplorer({ building, onClose, onHighlightC
       name: 'Municipal Utility Conduit & Storm Drain',
       z_min: -3.5,
       z_max: -1.0,
-      color: '#84cc16',
+      color: '#b0b0b0',
       rid: `${building.parent_ulpin || 'IN-KA-BLR-000101'}-B0000-I00001-0`,
       status: building.city === 'bengaluru' ? 'DISPUTED' : 'VERIFIED',
       legalBasis: 'Indian Easements Act 1882 / Municipal Drain Easement',
@@ -140,7 +140,7 @@ export default function VerticalStrataExplorer({ building, onClose, onHighlightC
               className={`card ${selectedClass === layer.cls ? 'card--active' : ''}`}
               style={{
                 borderLeft: `4px solid ${layer.color}`,
-                background: selectedClass === layer.cls ? 'rgba(56, 189, 248, 0.08)' : 'rgba(255, 255, 255, 0.02)',
+                background: selectedClass === layer.cls ? 'rgba(229, 229, 229, 0.08)' : 'rgba(255, 255, 255, 0.02)',
                 cursor: 'pointer',
                 padding: '10px 14px'
               }}
@@ -187,7 +187,7 @@ export default function VerticalStrataExplorer({ building, onClose, onHighlightC
                 {layer.desc}
               </div>
 
-              <div style={{ fontSize: '10px', color: '#38bdf8', marginTop: '4px' }}>
+              <div style={{ fontSize: '10px', color: '#e5e5e5', marginTop: '4px' }}>
                 <strong>Statutory Basis:</strong> {layer.legalBasis}
               </div>
             </div>

@@ -7,7 +7,7 @@ export default function TopBar({ city, onCityChange, onBuildingSelect }) {
       {/* Logo / Brand */}
       <div className="topbar-brand">
         <div className="topbar-logo">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e5e5e5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <polygon points="12 2 2 7 12 12 22 7 12 2"/>
             <polyline points="2 17 12 22 22 17"/>
             <polyline points="2 12 12 17 22 12"/>
@@ -33,8 +33,8 @@ export default function TopBar({ city, onCityChange, onBuildingSelect }) {
           padding: 0 var(--gap-lg);
           border-radius: 0;
           border-left: none; border-right: none; border-top: none;
-          border-bottom: 1px solid #1e293b;
-          background: rgba(15, 23, 42, 0.94);
+          border-bottom: 1px solid #262626;
+          background: rgba(23, 23, 23, 0.94);
           backdrop-filter: blur(12px);
         }
         .topbar-brand { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
@@ -42,11 +42,11 @@ export default function TopBar({ city, onCityChange, onBuildingSelect }) {
         .topbar-title {
           font-family: 'Inter', system-ui, sans-serif;
           font-size: 14.5px; font-weight: 700; letter-spacing: -0.2px;
-          color: #f8fafc;
+          color: #fafafa;
         }
         .topbar-subtitle {
           font-family: 'Inter', system-ui, sans-serif;
-          font-size: 10.5px; color: #64748b; letter-spacing: 0.1px; margin-top: 1px;
+          font-size: 10.5px; color: #737373; letter-spacing: 0.1px; margin-top: 1px;
         }
 
         /* spacer */

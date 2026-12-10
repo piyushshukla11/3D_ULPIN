@@ -160,7 +160,7 @@ export default function InteriorWalkthrough({ building, currentFloorIdx, onFloor
   // ── Viewport: Single Floor Perspective + All-Floors Stacked Section ────────
   const FloorPerspectiveViewport = isActive ? (() => {
     const floorLabel = currentFloor?.label || `Floor ${clampedIdx + 1}`;
-    const accentClr  = meta?.color || '#38bdf8';
+    const accentClr  = meta?.color || '#e5e5e5';
     const elev = (currentFloor?.z_min != null
       ? Math.max(0, currentFloor.z_min - (building.ground_elevation || 0))
       : floorH * clampedIdx).toFixed(1);
@@ -172,14 +172,14 @@ export default function InteriorWalkthrough({ building, currentFloorIdx, onFloor
 
     // ── Colour for space type ───────────────────────────────────────────────
     const typeColor = (type) => ({
-      apt: '#a78bfa', room: '#818cf8', corridor: '#334155', core: '#64748b',
-      stair: '#475569', service: '#1e293b', lobby: '#06b6d4', lounge: '#a855f7',
-      exit: '#ef4444', pool: '#0ea5e9', gym: '#34d399', spa: '#f59e0b',
-      parking: '#334155', ramp: '#1e293b', mech: '#94a3b8', elec: '#f59e0b',
-      fire: '#ef4444', water: '#0ea5e9', control: '#38bdf8', deck: '#f59e0b',
-      office: '#6366f1', meeting: '#a78bfa', dining: '#f472b6', play: '#f472b6',
-      sport: '#10b981', default: '#38bdf8',
-    }[type] || '#38bdf8');
+      apt: '#d4d4d4', room: '#b3b3b3', corridor: '#404040', core: '#737373',
+      stair: '#525252', service: '#262626', lobby: '#bdbdbd', lounge: '#c2c2c2',
+      exit: '#ef4444', pool: '#d4d4d4', gym: '#34d399', spa: '#f59e0b',
+      parking: '#404040', ramp: '#262626', mech: '#a3a3a3', elec: '#f59e0b',
+      fire: '#ef4444', water: '#d4d4d4', control: '#e5e5e5', deck: '#f59e0b',
+      office: '#a3a3a3', meeting: '#d4d4d4', dining: '#939393', play: '#939393',
+      sport: '#10b981', default: '#e5e5e5',
+    }[type] || '#e5e5e5');
 
     // ── Render a room div with 3D wall extrusion effect ─────────────────────
     const renderRoom = (room, ri, highlight = false) => {
@@ -245,7 +245,7 @@ export default function InteriorWalkthrough({ building, currentFloorIdx, onFloor
       return (
         <div style={{
           position: 'fixed', inset: 0, zIndex: 140,
-          background: 'radial-gradient(ellipse at 50% 30%, #080c1a 0%, #020408 100%)',
+          background: 'radial-gradient(ellipse at 50% 30%, #0a0a0a 0%, #030303 100%)',
           overflow: 'hidden', display: 'flex', flexDirection: 'column',
         }}>
           {/* Atmospheric glow */}
@@ -274,16 +274,16 @@ export default function InteriorWalkthrough({ building, currentFloorIdx, onFloor
               style={{
                 padding: '5px 12px',
                 borderRadius: 7,
-                border: '1px solid rgba(56, 189, 248, 0.45)',
-                background: 'rgba(56, 189, 248, 0.20)',
-                color: '#38bdf8',
+                border: '1px solid rgba(229, 229, 229, 0.45)',
+                background: 'rgba(229, 229, 229, 0.20)',
+                color: '#e5e5e5',
                 fontSize: 10.5,
                 fontWeight: 700,
                 cursor: 'pointer',
                 display: 'flex',
                 alignItems: 'center',
                 gap: 6,
-                boxShadow: '0 0 15px rgba(56, 189, 248, 0.25)',
+                boxShadow: '0 0 15px rgba(229, 229, 229, 0.25)',
                 transition: 'all 0.15s',
               }}
             >
@@ -324,7 +324,7 @@ export default function InteriorWalkthrough({ building, currentFloorIdx, onFloor
                 width: FLOOR_W * PX, height: 16,
                 transformOrigin: 'top center',
                 transform: 'rotateX(-90deg)',
-                background: 'linear-gradient(180deg, #1e293b 0%, #0f172a 100%)',
+                background: 'linear-gradient(180deg, #262626 0%, #171717 100%)',
                 border: `1px solid ${accentClr}40`,
                 boxShadow: `0 4px 15px rgba(0,0,0,0.6)`,
               }} />
@@ -336,7 +336,7 @@ export default function InteriorWalkthrough({ building, currentFloorIdx, onFloor
                 width: 16, height: FLOOR_D * PX,
                 transformOrigin: 'left center',
                 transform: 'rotateY(90deg)',
-                background: 'linear-gradient(90deg, #1e293b 0%, #0f172a 100%)',
+                background: 'linear-gradient(90deg, #262626 0%, #171717 100%)',
                 border: `1px solid ${accentClr}30`,
               }} />
 
@@ -401,13 +401,13 @@ export default function InteriorWalkthrough({ building, currentFloorIdx, onFloor
             boxShadow: '0 8px 30px rgba(0, 0, 0, 0.5)',
           }}>
             <span style={{ color: '#f4f4f5', fontWeight: 600 }}>{floorLabel}</span>
-            <span style={{ color: '#3f3f46' }}>·</span>
+            <span style={{ color: '#414141' }}>·</span>
             <span>{elev}m AGL</span>
-            <span style={{ color: '#3f3f46' }}>·</span>
+            <span style={{ color: '#414141' }}>·</span>
             <span>Ceiling {ceilH}m</span>
-            <span style={{ color: '#3f3f46' }}>·</span>
+            <span style={{ color: '#414141' }}>·</span>
             <span>{clampedIdx + 1} of {totalFloors} Floors</span>
-            <span style={{ color: '#3f3f46' }}>·</span>
+            <span style={{ color: '#414141' }}>·</span>
             <span>{floorRooms.length} Spaces</span>
           </div>
         </div>
@@ -417,7 +417,7 @@ export default function InteriorWalkthrough({ building, currentFloorIdx, onFloor
     // ── First-person walk ────────────────────────────────────────────────────
     if (viewMode === 'walk') {
       return (
-        <Suspense fallback={<div style={{ position: 'fixed', inset: 0, zIndex: 140, background: '#030712' }} />}>
+        <Suspense fallback={<div style={{ position: 'fixed', inset: 0, zIndex: 140, background: '#050505' }} />}>
           <FirstPersonWalk
             building={building}
             floors={floors}
@@ -475,8 +475,8 @@ export default function InteriorWalkthrough({ building, currentFloorIdx, onFloor
             transition: 'all 0.12s ease',
           }}
           onMouseEnter={(e) => {
-            e.currentTarget.style.borderColor = '#38bdf8';
-            e.currentTarget.style.color = '#38bdf8';
+            e.currentTarget.style.borderColor = '#e5e5e5';
+            e.currentTarget.style.color = '#e5e5e5';
           }}
           onMouseLeave={(e) => {
             e.currentTarget.style.borderColor = '#27272a';
@@ -526,11 +526,11 @@ export default function InteriorWalkthrough({ building, currentFloorIdx, onFloor
                 title="3D Cuboid Building Dissection & Whole Building Interior"
                 style={{
                   flex: 1, padding: '4px 8px', borderRadius: 6, border: 'none',
-                  background: viewMode === 'section' ? 'rgba(56,189,248,0.20)' : 'transparent',
-                  color: viewMode === 'section' ? '#38bdf8' : '#64748b',
+                  background: viewMode === 'section' ? 'rgba(229, 229, 229,0.20)' : 'transparent',
+                  color: viewMode === 'section' ? '#e5e5e5' : '#737373',
                   fontSize: 10, fontWeight: 700, fontFamily: 'inherit',
                   cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 5,
-                  outline: viewMode === 'section' ? '1px solid rgba(56,189,248,0.40)' : 'none',
+                  outline: viewMode === 'section' ? '1px solid rgba(229, 229, 229,0.40)' : 'none',
                   transition: 'all 0.15s',
                 }}
               >
@@ -546,11 +546,11 @@ export default function InteriorWalkthrough({ building, currentFloorIdx, onFloor
                 title="Walk inside the building in first person"
                 style={{
                   flex: 1, padding: '4px 8px', borderRadius: 6, border: 'none',
-                  background: viewMode === 'walk' ? 'rgba(56,189,248,0.20)' : 'transparent',
-                  color: viewMode === 'walk' ? '#38bdf8' : '#64748b',
+                  background: viewMode === 'walk' ? 'rgba(229, 229, 229,0.20)' : 'transparent',
+                  color: viewMode === 'walk' ? '#e5e5e5' : '#737373',
                   fontSize: 10, fontWeight: 700, fontFamily: 'inherit',
                   cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 5,
-                  outline: viewMode === 'walk' ? '1px solid rgba(56,189,248,0.40)' : 'none',
+                  outline: viewMode === 'walk' ? '1px solid rgba(229, 229, 229,0.40)' : 'none',
                   transition: 'all 0.15s',
                 }}
               >
@@ -565,11 +565,11 @@ export default function InteriorWalkthrough({ building, currentFloorIdx, onFloor
                 title="Single floor plan view"
                 style={{
                   flex: 1, padding: '4px 8px', borderRadius: 6, border: 'none',
-                  background: viewMode === 'floor' ? 'rgba(56,189,248,0.20)' : 'transparent',
-                  color: viewMode === 'floor' ? '#38bdf8' : '#64748b',
+                  background: viewMode === 'floor' ? 'rgba(229, 229, 229,0.20)' : 'transparent',
+                  color: viewMode === 'floor' ? '#e5e5e5' : '#737373',
                   fontSize: 10, fontWeight: 700, fontFamily: 'inherit',
                   cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 5,
-                  outline: viewMode === 'floor' ? '1px solid rgba(56,189,248,0.40)' : 'none',
+                  outline: viewMode === 'floor' ? '1px solid rgba(229, 229, 229,0.40)' : 'none',
                   transition: 'all 0.15s',
                 }}
               >
@@ -644,8 +644,8 @@ export default function InteriorWalkthrough({ building, currentFloorIdx, onFloor
               <div style={{
                 marginTop: 6,
                 padding: '5px 9px',
-                background: 'rgba(56, 189, 248, 0.12)',
-                border: '1px solid rgba(56, 189, 248, 0.35)',
+                background: 'rgba(229, 229, 229, 0.12)',
+                border: '1px solid rgba(229, 229, 229, 0.35)',
                 borderRadius: 6,
                 display: 'flex',
                 alignItems: 'center',
@@ -653,10 +653,10 @@ export default function InteriorWalkthrough({ building, currentFloorIdx, onFloor
                 gap: 6,
               }}>
                 <div style={{ display: 'flex', flexDirection: 'column' }}>
-                  <span style={{ fontSize: 7.5, textTransform: 'uppercase', letterSpacing: '0.8px', color: '#94a3b8', fontWeight: 700 }}>
+                  <span style={{ fontSize: 7.5, textTransform: 'uppercase', letterSpacing: '0.8px', color: '#a3a3a3', fontWeight: 700 }}>
                     3D Floor ULPIN (Class L)
                   </span>
-                  <span style={{ fontSize: 10, color: '#38bdf8', fontFamily: "'JetBrains Mono', monospace", fontWeight: 700, letterSpacing: '0.2px' }}>
+                  <span style={{ fontSize: 10, color: '#e5e5e5', fontFamily: "'JetBrains Mono', monospace", fontWeight: 700, letterSpacing: '0.2px' }}>
                     🔑 {currentFloor?.ulpin || currentFloor?.canonical_rid || getFloorULPIN(building, clampedIdx)}
                   </span>
                 </div>
@@ -668,11 +668,11 @@ export default function InteriorWalkthrough({ building, currentFloorIdx, onFloor
                   }}
                   title="Copy Floor 3D-ULPIN"
                   style={{
-                    background: 'rgba(56,189,248,0.20)',
-                    border: '1px solid rgba(56,189,248,0.40)',
+                    background: 'rgba(229, 229, 229,0.20)',
+                    border: '1px solid rgba(229, 229, 229,0.40)',
                     borderRadius: 4,
                     padding: '3px 6px',
-                    color: '#38bdf8',
+                    color: '#e5e5e5',
                     fontSize: 8.5,
                     fontWeight: 700,
                     cursor: 'pointer',
@@ -773,7 +773,7 @@ export default function InteriorWalkthrough({ building, currentFloorIdx, onFloor
                       )}
                       <div
                         className="ihud-cabin"
-                        style={{ bottom: `${elevPct}%`, backgroundColor: meta?.color ?? '#06b6d4' }}
+                        style={{ bottom: `${elevPct}%`, backgroundColor: meta?.color ?? '#bdbdbd' }}
                       />
                     </div>
                     <div className="ihud-shaft-labels">
@@ -943,28 +943,28 @@ export default function InteriorWalkthrough({ building, currentFloorIdx, onFloor
           align-items: center;
           gap: 8px;
           padding: 10px 18px;
-          background: rgba(6, 182, 212, 0.12);
-          border: 1px solid rgba(6, 182, 212, 0.50);
+          background: rgba(189, 189, 189, 0.12);
+          border: 1px solid rgba(189, 189, 189, 0.50);
           border-radius: 999px;
-          color: #06b6d4;
+          color: #bdbdbd;
           font-size: 13px;
           font-weight: 600;
           font-family: inherit;
           cursor: pointer;
           backdrop-filter: blur(12px);
-          box-shadow: 0 0 20px rgba(6, 182, 212, 0.18);
+          box-shadow: 0 0 20px rgba(189, 189, 189, 0.18);
           transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
           animation: slideInRight 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
         .interior-enter-btn:hover {
-          background: rgba(6, 182, 212, 0.22);
-          box-shadow: 0 0 32px rgba(6, 182, 212, 0.38);
+          background: rgba(189, 189, 189, 0.22);
+          box-shadow: 0 0 32px rgba(189, 189, 189, 0.38);
           transform: translateY(-2px);
         }
         .interior-enter-icon { font-size: 16px; }
         .interior-enter-badge {
-          background: rgba(6, 182, 212, 0.25);
-          border: 1px solid rgba(6, 182, 212, 0.4);
+          background: rgba(189, 189, 189, 0.25);
+          border: 1px solid rgba(189, 189, 189, 0.4);
           border-radius: 4px;
           padding: 1px 6px;
           font-size: 11px;
@@ -1005,11 +1005,11 @@ export default function InteriorWalkthrough({ building, currentFloorIdx, onFloor
           position: relative;
         }
         .ihud-building-name {
-          font-size: 13px; font-weight: 700; color: #f1f5f9;
+          font-size: 13px; font-weight: 700; color: #f5f5f5;
           letter-spacing: -0.2px; padding-right: 50px;
           white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
         }
-        .ihud-subtitle { font-size: 10px; color: #475569; font-weight: 500; }
+        .ihud-subtitle { font-size: 10px; color: #525252; font-weight: 500; }
         .ihud-bim-badge {
           display: inline-flex;
           align-items: center;
@@ -1017,9 +1017,9 @@ export default function InteriorWalkthrough({ building, currentFloorIdx, onFloor
           margin-top: 3px;
           padding: 2px 7px;
           border-radius: 4px;
-          background: rgba(168, 85, 247, 0.15);
-          border: 1px solid rgba(168, 85, 247, 0.40);
-          color: #c084fc;
+          background: rgba(194, 194, 194, 0.15);
+          border: 1px solid rgba(194, 194, 194, 0.40);
+          color: #e5e5e5;
           font-size: 9.5px;
           font-weight: 700;
           letter-spacing: 0.3px;
@@ -1029,8 +1029,8 @@ export default function InteriorWalkthrough({ building, currentFloorIdx, onFloor
           width: 5px;
           height: 5px;
           border-radius: 50%;
-          background: #c084fc;
-          box-shadow: 0 0 6px #c084fc;
+          background: #e5e5e5;
+          box-shadow: 0 0 6px #e5e5e5;
         }
         .ihud-exit-btn {
           position: absolute; top: 12px; right: 10px;
@@ -1056,7 +1056,7 @@ export default function InteriorWalkthrough({ building, currentFloorIdx, onFloor
           font-size: 11px;
           font-weight: 600;
           font-family: inherit;
-          color: #64748b;
+          color: #737373;
           background: none;
           border: 1px solid transparent;
           border-radius: 6px;
@@ -1068,14 +1068,14 @@ export default function InteriorWalkthrough({ building, currentFloorIdx, onFloor
           gap: 4px;
         }
         .ihud-tab:hover {
-          color: #94a3b8;
+          color: #a3a3a3;
           background: rgba(255, 255, 255, 0.04);
         }
         .ihud-tab.active {
-          color: #38bdf8;
-          background: rgba(56, 189, 248, 0.12);
-          border-color: rgba(56, 189, 248, 0.35);
-          box-shadow: 0 0 8px rgba(56, 189, 248, 0.15);
+          color: #e5e5e5;
+          background: rgba(229, 229, 229, 0.12);
+          border-color: rgba(229, 229, 229, 0.35);
+          box-shadow: 0 0 8px rgba(229, 229, 229, 0.15);
         }
 
         .ihud-floor-display {
@@ -1087,9 +1087,9 @@ export default function InteriorWalkthrough({ building, currentFloorIdx, onFloor
         .floor-animating { transform: translateY(-3px); opacity: 0.6; }
         .ihud-floor-icon { font-size: 26px; flex-shrink: 0; filter: drop-shadow(0 0 6px currentColor); }
         .ihud-floor-info { flex: 1; min-width: 0; }
-        .ihud-floor-label { font-size: 14px; font-weight: 700; color: #f1f5f9; letter-spacing: -0.2px; }
+        .ihud-floor-label { font-size: 14px; font-weight: 700; color: #f5f5f5; letter-spacing: -0.2px; }
         .ihud-floor-type { font-size: 11px; font-weight: 600; letter-spacing: 0.3px; text-transform: uppercase; margin-top: 1px; }
-        .ihud-floor-elev { font-size: 10px; color: #475569; margin-top: 3px; font-variant-numeric: tabular-nums; }
+        .ihud-floor-elev { font-size: 10px; color: #525252; margin-top: 3px; font-variant-numeric: tabular-nums; }
 
         /* ── BIM Panel & Cadastre Deed Card ───────────────────────── */
         .ihud-bim-panel {
@@ -1101,10 +1101,10 @@ export default function InteriorWalkthrough({ building, currentFloorIdx, onFloor
           max-height: 290px;
           overflow-y: auto;
           scrollbar-width: thin;
-          scrollbar-color: rgba(168, 85, 247, 0.35) transparent;
+          scrollbar-color: rgba(194, 194, 194, 0.35) transparent;
         }
         .ihud-bim-cadastre-meta {
-          background: rgba(15, 23, 42, 0.65);
+          background: rgba(23, 23, 23, 0.65);
           border: 1px solid rgba(255, 255, 255, 0.06);
           border-radius: 6px;
           padding: 6px 8px;
@@ -1117,8 +1117,8 @@ export default function InteriorWalkthrough({ building, currentFloorIdx, onFloor
           justify-content: space-between;
           font-size: 10px;
         }
-        .ihud-bim-meta-label { color: #64748b; font-weight: 500; }
-        .ihud-bim-meta-val { color: #94a3b8; font-weight: 600; font-family: monospace; }
+        .ihud-bim-meta-label { color: #737373; font-weight: 500; }
+        .ihud-bim-meta-val { color: #a3a3a3; font-weight: 600; font-family: monospace; }
 
         .ihud-bim-unit-tabs {
           display: flex;
@@ -1135,25 +1135,25 @@ export default function InteriorWalkthrough({ building, currentFloorIdx, onFloor
           background: rgba(255, 255, 255, 0.04);
           border: 1px solid rgba(255, 255, 255, 0.10);
           border-radius: 6px;
-          color: #94a3b8;
+          color: #a3a3a3;
           cursor: pointer;
           white-space: nowrap;
           transition: all 0.15s;
         }
         .ihud-bim-unit-tab:hover {
-          color: #c084fc;
-          border-color: rgba(168, 85, 247, 0.4);
+          color: #e5e5e5;
+          border-color: rgba(194, 194, 194, 0.4);
         }
         .ihud-bim-unit-tab.active {
-          background: rgba(168, 85, 247, 0.18);
-          border-color: rgba(168, 85, 247, 0.7);
+          background: rgba(194, 194, 194, 0.18);
+          border-color: rgba(194, 194, 194, 0.7);
           color: #e9d5ff;
-          box-shadow: 0 0 8px rgba(168, 85, 247, 0.25);
+          box-shadow: 0 0 8px rgba(194, 194, 194, 0.25);
         }
 
         .ihud-bim-card {
-          background: rgba(15, 23, 42, 0.85);
-          border: 1px solid rgba(168, 85, 247, 0.25);
+          background: rgba(23, 23, 23, 0.85);
+          border: 1px solid rgba(194, 194, 194, 0.25);
           border-radius: 8px;
           padding: 8px 10px;
           display: flex;
@@ -1168,7 +1168,7 @@ export default function InteriorWalkthrough({ building, currentFloorIdx, onFloor
         .ihud-bim-lot-id {
           font-size: 12px;
           font-weight: 800;
-          color: #c084fc;
+          color: #e5e5e5;
           letter-spacing: 0.5px;
           font-family: monospace;
         }
@@ -1176,15 +1176,15 @@ export default function InteriorWalkthrough({ building, currentFloorIdx, onFloor
           font-size: 9px;
           font-weight: 600;
           padding: 1px 5px;
-          background: rgba(56, 189, 248, 0.12);
-          border: 1px solid rgba(56, 189, 248, 0.3);
+          background: rgba(229, 229, 229, 0.12);
+          border: 1px solid rgba(229, 229, 229, 0.3);
           border-radius: 4px;
-          color: #38bdf8;
+          color: #e5e5e5;
         }
         .ihud-bim-unit-name {
           font-size: 11px;
           font-weight: 600;
-          color: #e2e8f0;
+          color: #e5e5e5;
         }
 
         .ihud-bim-metrics-grid {
@@ -1203,17 +1203,17 @@ export default function InteriorWalkthrough({ building, currentFloorIdx, onFloor
         }
         .bim-m-label {
           font-size: 9px;
-          color: #64748b;
+          color: #737373;
           font-weight: 500;
         }
         .bim-m-val {
           font-size: 11px;
           font-weight: 700;
-          color: #cbd5e1;
+          color: #d4d4d4;
           font-variant-numeric: tabular-nums;
         }
         .bim-m-val.highlight {
-          color: #38bdf8;
+          color: #e5e5e5;
         }
         .ihud-bim-row {
           display: flex;
@@ -1223,7 +1223,7 @@ export default function InteriorWalkthrough({ building, currentFloorIdx, onFloor
           border-top: 1px dashed rgba(255, 255, 255, 0.05);
         }
         .bim-m-subval {
-          color: #94a3b8;
+          color: #a3a3a3;
           font-size: 10px;
           text-align: right;
           max-width: 170px;
@@ -1238,7 +1238,7 @@ export default function InteriorWalkthrough({ building, currentFloorIdx, onFloor
         .ihud-bim-rooms-title {
           font-size: 9.5px;
           font-weight: 700;
-          color: #94a3b8;
+          color: #a3a3a3;
           text-transform: uppercase;
           letter-spacing: 0.4px;
         }
@@ -1260,16 +1260,16 @@ export default function InteriorWalkthrough({ building, currentFloorIdx, onFloor
           width: 4px;
           height: 4px;
           border-radius: 50%;
-          background: #a855f7;
+          background: #c2c2c2;
           margin-right: 5px;
           flex-shrink: 0;
         }
         .ihud-bim-room-name {
-          color: #cbd5e1;
+          color: #d4d4d4;
           flex: 1;
         }
         .ihud-bim-room-area {
-          color: #38bdf8;
+          color: #e5e5e5;
           font-weight: 600;
           font-family: monospace;
         }
@@ -1284,7 +1284,7 @@ export default function InteriorWalkthrough({ building, currentFloorIdx, onFloor
           align-items: center;
           gap: 5px;
           font-size: 9px;
-          color: #6ee7b7;
+          color: #cacaca;
           font-weight: 600;
         }
         .ihud-bim-check {
@@ -1293,7 +1293,7 @@ export default function InteriorWalkthrough({ building, currentFloorIdx, onFloor
         }
         .ihud-bim-empty {
           font-size: 11px;
-          color: #64748b;
+          color: #737373;
           text-align: center;
           padding: 12px 6px;
         }
@@ -1321,7 +1321,7 @@ export default function InteriorWalkthrough({ building, currentFloorIdx, onFloor
           position: absolute;
           left: 8px;
           font-size: 11px;
-          color: #334155;
+          color: #404040;
           pointer-events: none;
           z-index: 1;
         }
@@ -1330,7 +1330,7 @@ export default function InteriorWalkthrough({ building, currentFloorIdx, onFloor
           background: rgba(255,255,255,0.05);
           border: 1px solid rgba(255,255,255,0.10);
           border-radius: 8px;
-          color: #e2e8f0;
+          color: #e5e5e5;
           font-size: 12px;
           font-family: 'Inter', -apple-system, sans-serif;
           font-weight: 500;
@@ -1338,18 +1338,18 @@ export default function InteriorWalkthrough({ building, currentFloorIdx, onFloor
           outline: none;
           transition: border-color 0.18s, box-shadow 0.18s;
         }
-        .ihud-jump-input::placeholder { color: #334155; font-size: 11px; }
+        .ihud-jump-input::placeholder { color: #404040; font-size: 11px; }
         .ihud-jump-input:focus {
-          border-color: rgba(6,182,212,0.55);
-          box-shadow: 0 0 0 2px rgba(6,182,212,0.12);
-          background: rgba(6,182,212,0.06);
+          border-color: rgba(189, 189, 189,0.55);
+          box-shadow: 0 0 0 2px rgba(189, 189, 189,0.12);
+          background: rgba(189, 189, 189,0.06);
         }
         .ihud-jump-btn {
           padding: 6px 10px;
           border-radius: 8px;
           background: rgba(255,255,255,0.05);
           border: 1px solid rgba(255,255,255,0.12);
-          color: #64748b;
+          color: #737373;
           font-size: 11px; font-weight: 700;
           font-family: inherit;
           cursor: pointer;
@@ -1360,14 +1360,14 @@ export default function InteriorWalkthrough({ building, currentFloorIdx, onFloor
         .ihud-jump-btn:disabled { opacity: 0.25; cursor: not-allowed; }
         .ihud-jump-btn.ready,
         .ihud-jump-btn:not(:disabled):hover {
-          background: rgba(6,182,212,0.18);
-          border-color: rgba(6,182,212,0.55);
-          color: #06b6d4;
-          box-shadow: 0 0 10px rgba(6,182,212,0.25);
+          background: rgba(189, 189, 189,0.18);
+          border-color: rgba(189, 189, 189,0.55);
+          color: #bdbdbd;
+          box-shadow: 0 0 10px rgba(189, 189, 189,0.25);
         }
         .ihud-jump-preview {
           font-size: 10px;
-          color: #06b6d4;
+          color: #bdbdbd;
           padding-left: 2px;
           font-weight: 500;
           animation: fadeIn 0.15s ease;
@@ -1391,7 +1391,7 @@ export default function InteriorWalkthrough({ building, currentFloorIdx, onFloor
           border-radius: 5px;
           background: rgba(255,255,255,0.04);
           border: 1px solid rgba(255,255,255,0.09);
-          color: #64748b;
+          color: #737373;
           font-size: 10px; font-weight: 600;
           font-family: inherit;
           cursor: pointer;
@@ -1402,15 +1402,15 @@ export default function InteriorWalkthrough({ building, currentFloorIdx, onFloor
           text-overflow: ellipsis;
         }
         .ihud-qjump-btn:hover {
-          background: rgba(6,182,212,0.12);
-          border-color: rgba(6,182,212,0.35);
-          color: #06b6d4;
+          background: rgba(189, 189, 189,0.12);
+          border-color: rgba(189, 189, 189,0.35);
+          color: #bdbdbd;
         }
         .ihud-qjump-btn.active {
-          background: rgba(6,182,212,0.20);
-          border-color: rgba(6,182,212,0.60);
-          color: #06b6d4;
-          box-shadow: 0 0 6px rgba(6,182,212,0.25);
+          background: rgba(189, 189, 189,0.20);
+          border-color: rgba(189, 189, 189,0.60);
+          color: #bdbdbd;
+          box-shadow: 0 0 6px rgba(189, 189, 189,0.25);
         }
 
         .ihud-elevator-row { display: flex; gap: 10px; padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,0.06); }
@@ -1418,13 +1418,13 @@ export default function InteriorWalkthrough({ building, currentFloorIdx, onFloor
         .ihud-nav-btn {
           width: 32px; height: 32px; border-radius: 8px;
           background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.10);
-          color: #94a3b8; font-size: 12px; font-family: inherit;
+          color: #a3a3a3; font-size: 12px; font-family: inherit;
           cursor: pointer; display: flex; align-items: center; justify-content: center;
           transition: all 0.18s;
         }
         .ihud-nav-btn:not(:disabled):hover {
-          background: rgba(6,182,212,0.18); border-color: rgba(6,182,212,0.5);
-          color: #06b6d4; box-shadow: 0 0 10px rgba(6,182,212,0.25);
+          background: rgba(189, 189, 189,0.18); border-color: rgba(189, 189, 189,0.5);
+          color: #bdbdbd; box-shadow: 0 0 10px rgba(189, 189, 189,0.25);
         }
         .ihud-nav-btn:disabled { opacity: 0.25; cursor: not-allowed; }
 
@@ -1440,8 +1440,8 @@ export default function InteriorWalkthrough({ building, currentFloorIdx, onFloor
           background: rgba(255,255,255,0.15); border: none; cursor: pointer; padding: 0;
           transition: all 0.15s;
         }
-        .ihud-shaft-marker.active { background: #06b6d4; box-shadow: 0 0 6px rgba(6,182,212,0.8); }
-        .ihud-shaft-marker:hover { background: rgba(6,182,212,0.6); transform: translateX(-50%) scale(1.4); }
+        .ihud-shaft-marker.active { background: #bdbdbd; box-shadow: 0 0 6px rgba(189, 189, 189,0.8); }
+        .ihud-shaft-marker:hover { background: rgba(189, 189, 189,0.6); transform: translateX(-50%) scale(1.4); }
         .ihud-cabin {
           position: absolute; left: 1px; right: 1px; height: 10px;
           border-radius: 4px; margin-bottom: -5px;
@@ -1450,39 +1450,39 @@ export default function InteriorWalkthrough({ building, currentFloorIdx, onFloor
         }
         .ihud-shaft-labels {
           display: flex; flex-direction: column; justify-content: space-between;
-          font-size: 9px; font-weight: 700; color: #334155;
+          font-size: 9px; font-weight: 700; color: #404040;
           padding-top: 2px; padding-bottom: 2px; letter-spacing: 0.5px;
         }
 
         .ihud-floor-list-wrap { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
         .ihud-list-toggle {
           background: none; border: 1px solid rgba(255,255,255,0.10);
-          border-radius: 6px; color: #64748b; font-size: 11px; font-weight: 600;
+          border-radius: 6px; color: #737373; font-size: 11px; font-weight: 600;
           padding: 5px 8px; cursor: pointer; font-family: inherit;
           text-align: left; transition: all 0.18s; width: 100%;
         }
-        .ihud-list-toggle:hover { border-color: rgba(6,182,212,0.35); color: #94a3b8; }
+        .ihud-list-toggle:hover { border-color: rgba(189, 189, 189,0.35); color: #a3a3a3; }
         .ihud-floor-list {
           flex: 1; overflow-y: auto; max-height: 80px;
           display: flex; flex-direction: column; gap: 2px;
-          scrollbar-width: thin; scrollbar-color: rgba(6,182,212,0.3) transparent;
+          scrollbar-width: thin; scrollbar-color: rgba(189, 189, 189,0.3) transparent;
         }
         .ihud-floor-item {
           display: flex; align-items: center; gap: 6px;
           padding: 4px 6px; border-radius: 6px; background: none;
-          border: 1px solid transparent; color: #64748b;
+          border: 1px solid transparent; color: #737373;
           font-size: 10px; font-family: inherit; cursor: pointer; text-align: left;
           transition: all 0.15s; flex-shrink: 0;
         }
-        .ihud-floor-item:hover { background: rgba(255,255,255,0.04); color: #94a3b8; }
-        .ihud-floor-item.active { background: rgba(6,182,212,0.08); font-weight: 600; }
+        .ihud-floor-item:hover { background: rgba(255,255,255,0.04); color: #a3a3a3; }
+        .ihud-floor-item.active { background: rgba(189, 189, 189,0.08); font-weight: 600; }
         .ihud-fi-label { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .ihud-fi-elev { color: #334155; font-variant-numeric: tabular-nums; flex-shrink: 0; }
+        .ihud-fi-elev { color: #404040; font-variant-numeric: tabular-nums; flex-shrink: 0; }
 
-        .ihud-hint { padding: 7px 14px; font-size: 10px; color: #334155; text-align: center; }
+        .ihud-hint { padding: 7px 14px; font-size: 10px; color: #404040; text-align: center; }
         .ihud-hint kbd {
           background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
-          border-radius: 4px; padding: 1px 5px; font-family: inherit; font-size: 10px; color: #64748b;
+          border-radius: 4px; padding: 1px 5px; font-family: inherit; font-size: 10px; color: #737373;
         }
       `}</style>
     </>

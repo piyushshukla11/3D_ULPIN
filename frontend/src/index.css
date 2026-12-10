@@ -1,7 +1,7 @@
 /* ============================================================
    3D ULPIN — Design System  (Voyage-matched theme)
    Pure black/near-black · Syne display · Space Grotesk UI
-   #000 background · white text · #38bdf8 cyan + #2563eb blue accents
+   #000 background · white text · #e5e5e5 cyan + #e5e5e5 blue accents
    ============================================================ */
 
 @import url('https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Space+Grotesk:wght@300..700&family=Plus+Jakarta+Sans:wght@300..800&family=JetBrains+Mono:wght@300;400;500;700&family=Inter:wght@300;400;500;600;700;800&display=swap');
@@ -9,50 +9,50 @@
 /* ── Design Tokens ─────────────────────────────────────────── */
 :root {
   /* Voyage-matched backgrounds */
-  --bg-void:       #050507;
-  --bg-deep:       #080a0f;
-  --bg-surface:    #0d0f17;
-  --bg-elevated:   #111420;
-  --bg-card:       rgba(11, 13, 20, 0.82);
-  --bg-card-hover: rgba(15, 18, 28, 0.95);
+  --bg-void:       #050505;
+  --bg-deep:       #0a0a0a;
+  --bg-surface:    #0f0f0f;
+  --bg-elevated:   #141414;
+  --bg-card:       rgba(12, 12, 12, 0.82);
+  --bg-card-hover: rgba(18, 18, 18, 0.95);
 
   /* Professional GIS accents */
-  --cyan:          #38bdf8;
-  --cyan-bright:   #7dd3fc;
-  --cyan-dim:      rgba(56, 189, 248, 0.12);
+  --cyan:          #e5e5e5;
+  --cyan-bright:   #f5f5f5;
+  --cyan-dim:      rgba(229, 229, 229, 0.12);
   --cyan-glow:     0 2px 8px rgba(0, 0, 0, 0.4);
 
   /* Primary action blue */
-  --blue:          #2563eb;
-  --blue-dim:      rgba(37, 99, 235, 0.15);
+  --blue:          #e5e5e5;
+  --blue-dim:      rgba(229, 229, 229, 0.15);
   --blue-glow:     0 2px 8px rgba(0, 0, 0, 0.4);
 
   /* Secondary neutral accent */
-  --violet:        #475569;
-  --violet-dim:    rgba(71, 85, 105, 0.15);
+  --violet:        #525252;
+  --violet-dim:    rgba(82, 82, 82, 0.15);
   --violet-glow:   0 2px 8px rgba(0, 0, 0, 0.4);
 
   /* Gradients */
-  --grad-primary:  linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%);
-  --grad-text:     linear-gradient(90deg, #ffffff 0%, #cbd5e1 100%);
-  --grad-card:     linear-gradient(135deg, rgba(30,41,59,0.4) 0%, rgba(15,23,42,0.6) 100%);
+  --grad-primary:  linear-gradient(135deg, #ffffff 0%, #d4d4d4 100%);
+  --grad-text:     linear-gradient(90deg, #ffffff 0%, #d4d4d4 100%);
+  --grad-card:     linear-gradient(135deg, rgba(38, 38, 38,0.4) 0%, rgba(23, 23, 23,0.6) 100%);
 
   /* Status */
   --green:         #10b981;
   --amber:         #f59e0b;
   --red:           #ef4444;
-  --synthetic:     #64748b;
+  --synthetic:     #737373;
 
   /* Borders — clean GIS structure */
-  --border:        #1e293b;
-  --border-strong: #334155;
-  --border-accent: rgba(56, 189, 248, 0.25);
+  --border:        #262626;
+  --border-strong: #404040;
+  --border-accent: rgba(229, 229, 229, 0.25);
 
   /* Text — clean contrast */
-  --text-primary:   #F8FAFC;
-  --text-secondary: #94A3B8;
-  --text-dim:       #64748B;
-  --text-mono:      #38bdf8;
+  --text-primary:   #FAFAFA;
+  --text-secondary: #A3A3A3;
+  --text-dim:       #737373;
+  --text-mono:      #e5e5e5;
 
   /* Typography — Professional GIS standards */
   --font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -96,10 +96,10 @@ html, body, #root {
 ::-webkit-scrollbar { width: 4px; height: 4px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
-  background: rgba(56, 189, 248, 0.25);
+  background: rgba(229, 229, 229, 0.25);
   border-radius: var(--r-pill);
 }
-::-webkit-scrollbar-thumb:hover { background: rgba(56, 189, 248, 0.45); }
+::-webkit-scrollbar-thumb:hover { background: rgba(229, 229, 229, 0.45); }
 
 /* ── Glassmorphism card ────────────────────────────────────── */
 .glass {
@@ -156,14 +156,14 @@ h3 {
 .btn-primary {
   background: var(--blue);
   border-color: var(--blue);
-  color: #fff;
+  color: #0a0a0a;
   font-weight: 700;
-  box-shadow: 0 2px 14px rgba(37, 99, 235, 0.35);
+  box-shadow: 0 2px 14px rgba(229, 229, 229, 0.35);
 }
 .btn-primary:hover {
-  background: #1d4ed8;
-  box-shadow: 0 4px 24px rgba(37, 99, 235, 0.55);
-  border-color: #1d4ed8;
+  background: #d4d4d4;
+  box-shadow: 0 4px 24px rgba(229, 229, 229, 0.55);
+  border-color: #d4d4d4;
 }
 .btn-white {
   background: #ffffff;
@@ -188,7 +188,7 @@ h3 {
   transition: background var(--t-fast);
   cursor: pointer;
 }
-.toggle-wrap:hover { background: rgba(56, 189, 248, 0.06); }
+.toggle-wrap:hover { background: rgba(229, 229, 229, 0.06); }
 .toggle { position: relative; width: 38px; height: 20px; flex-shrink: 0; }
 .toggle input { opacity: 0; width: 0; height: 0; }
 .toggle-track {
@@ -229,7 +229,7 @@ h3 {
 .badge-review    { background: rgba(245,158,11,0.10); color: var(--amber);    border: 1px solid rgba(245,158,11,0.25); }
 .badge-invalid   { background: rgba(239,68,68,0.10);  color: var(--red);      border: 1px solid rgba(239,68,68,0.25); }
 .badge-draft     { background: rgba(156,163,175,0.07); color: var(--text-secondary); border: 1px solid rgba(156,163,175,0.15); }
-.badge-synthetic { background: rgba(168,85,247,0.10); color: var(--synthetic); border: 1px solid rgba(168,85,247,0.25); }
+.badge-synthetic { background: rgba(194, 194, 194,0.10); color: var(--synthetic); border: 1px solid rgba(194, 194, 194,0.25); }
 .badge-dot::before {
   content: ''; width: 6px; height: 6px; border-radius: 50%;
   background: currentColor; display: inline-block;
@@ -324,7 +324,7 @@ h3 {
 .scroll-area {
   overflow-y: auto; overflow-x: hidden;
   scrollbar-width: thin;
-  scrollbar-color: rgba(56, 189, 248, 0.2) transparent;
+  scrollbar-color: rgba(229, 229, 229, 0.2) transparent;
 }
 
 /* ── Landing → Cesium: collapse inward ─────────────────────── */
@@ -358,7 +358,7 @@ h3 {
 }
 
 .modal-container {
-  background: #080a0f;
+  background: #0a0a0a;
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 16px;
   padding: 24px;
@@ -370,7 +370,7 @@ h3 {
 }
 
 .card {
-  background: #0a0c12;
+  background: #0d0d0d;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 10px;
   padding: 12px;
@@ -378,12 +378,12 @@ h3 {
 }
 .card:hover {
   border-color: rgba(255, 255, 255, 0.16);
-  background: #0f121b;
+  background: #141414;
 }
 .card--active {
-  border-color: #38bdf8 !important;
-  background: rgba(56, 189, 248, 0.08) !important;
-  box-shadow: 0 0 16px rgba(56, 189, 248, 0.15);
+  border-color: #e5e5e5 !important;
+  background: rgba(229, 229, 229, 0.08) !important;
+  box-shadow: 0 0 16px rgba(229, 229, 229, 0.15);
 }
 
 .modal-header {
@@ -452,7 +452,7 @@ h3 {
   transition: all 0.15s ease;
 }
 .panel-expand-btn:hover {
-  border-color: #3f3f46 !important;
+  border-color: #414141 !important;
   background: #27272a !important;
 }
 
@@ -474,12 +474,12 @@ h3 {
 
 .detail-panel .card:hover {
   background: #27272a !important;
-  border-color: #3f3f46 !important;
+  border-color: #414141 !important;
 }
 
 .detail-panel .card--active {
   background: #27272a !important;
-  border-color: #0284c7 !important;
+  border-color: #d4d4d4 !important;
 }
 
 .panel-header {
@@ -513,7 +513,7 @@ h3 {
 
 /* Glass & Floating Modals */
 .glass {
-  background: rgba(10, 13, 22, 0.90) !important;
+  background: rgba(15, 15, 15, 0.90) !important;
   backdrop-filter: blur(24px) saturate(1.6);
   -webkit-backdrop-filter: blur(24px) saturate(1.6);
   border: 1px solid rgba(255, 255, 255, 0.12) !important;
@@ -548,7 +548,7 @@ h3 {
 }
 
 .process-step.running {
-  border-color: #38bdf8 !important;
+  border-color: #e5e5e5 !important;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
 }
 
@@ -557,3 +557,17 @@ h3 {
 }
 
 
+
+/* ── Text fields (used by the API sandbox and search boxes) ───── */
+:root { color-scheme: dark; }
+.input-search {
+  background: #141414;
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-sm);
+  padding: 6px 10px;
+  font: inherit;
+  font-size: 12px;
+}
+.input-search:focus { outline: none; border-color: var(--cyan); }
+.input-search option { background: #141414; color: var(--text-primary); }

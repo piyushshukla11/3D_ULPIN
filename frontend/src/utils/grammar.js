@@ -14,16 +14,16 @@ export const CROCKFORD_BASE32 = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"; // No I, L, 
  * 10 Canonical Object Classes defined in docs/features.md Section 3.5
  */
 export const OBJECT_CLASSES = {
-  S: { code: 'S', name: 'Surface Parcel Column', geometry: 'Prism', parent: 'ULPIN', minEvidence: 'E1', color: '#10b981' },
-  B: { code: 'B', name: 'Building Envelope', geometry: 'Solid', parent: 'S', minEvidence: 'E1-E2', color: '#3b82f6' },
-  L: { code: 'L', name: 'Level / Storey', geometry: 'Slab Volume', parent: 'B', minEvidence: 'E2-E3', color: '#6366f1' },
-  U: { code: 'U', name: 'Unit (Apartment/Commercial)', geometry: 'Solid', parent: 'L', minEvidence: 'E3-E4', color: '#06b6d4' },
-  C: { code: 'C', name: 'Common Area (Lobbies/Stairs)', geometry: 'Solid', parent: 'B/L', minEvidence: 'E3-E4', color: '#8b5cf6' },
-  P: { code: 'P', name: 'Accessory (Parking/Storage)', geometry: 'Solid/Prism', parent: 'B/L/S', minEvidence: 'E3', color: '#ec4899' },
-  A: { code: 'A', name: 'Airspace Lot (Air-Rights)', geometry: 'Solid above S/B', parent: 'S', minEvidence: 'Plan+E1', color: '#f59e0b' },
+  S: { code: 'S', name: 'Surface Parcel Column', geometry: 'Prism', parent: 'ULPIN', minEvidence: 'E1', color: '#919191' },
+  B: { code: 'B', name: 'Building Envelope', geometry: 'Solid', parent: 'S', minEvidence: 'E1-E2', color: '#e5e5e5' },
+  L: { code: 'L', name: 'Level / Storey', geometry: 'Slab Volume', parent: 'B', minEvidence: 'E2-E3', color: '#a3a3a3' },
+  U: { code: 'U', name: 'Unit (Apartment/Commercial)', geometry: 'Solid', parent: 'L', minEvidence: 'E3-E4', color: '#bdbdbd' },
+  C: { code: 'C', name: 'Common Area (Lobbies/Stairs)', geometry: 'Solid', parent: 'B/L', minEvidence: 'E3-E4', color: '#b0b0b0' },
+  P: { code: 'P', name: 'Accessory (Parking/Storage)', geometry: 'Solid/Prism', parent: 'B/L/S', minEvidence: 'E3', color: '#717171' },
+  A: { code: 'A', name: 'Airspace Lot (Air-Rights)', geometry: 'Solid above S/B', parent: 'S', minEvidence: 'Plan+E1', color: '#a6a6a6' },
   T: { code: 'T', name: 'Subterranean Lot (Tunnel/Basement)', geometry: 'Solid', parent: 'S', minEvidence: 'Plan+E5', color: '#ef4444' },
-  E: { code: 'E', name: 'Elevated Corridor (Viaduct)', geometry: 'Solid (Multi-parcel)', parent: 'anchor S', minEvidence: 'Plan+E1', color: '#14b8a6' },
-  I: { code: 'I', name: 'Utility Network Segment (Drain/Conduit)', geometry: 'Line to Buffer', parent: 'T/S', minEvidence: 'E5', color: '#84cc16' },
+  E: { code: 'E', name: 'Elevated Corridor (Viaduct)', geometry: 'Solid (Multi-parcel)', parent: 'anchor S', minEvidence: 'Plan+E1', color: '#949494' },
+  I: { code: 'I', name: 'Utility Network Segment (Drain/Conduit)', geometry: 'Line to Buffer', parent: 'T/S', minEvidence: 'E5', color: '#b0b0b0' },
 };
 
 /**

@@ -13,9 +13,9 @@ function classifyBuilding(name = '', height = 0, floorCount = 0) {
     return {
       type: 'drone',
       label: 'UAV SURVEY',
-      accent: '#06b6d4',
-      dimAccent: 'rgba(6, 182, 212, 0.12)',
-      borderAccent: 'rgba(6, 182, 212, 0.35)',
+      accent: '#bdbdbd',
+      dimAccent: 'rgba(189, 189, 189, 0.12)',
+      borderAccent: 'rgba(189, 189, 189, 0.35)',
       icon: (
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
           <circle cx="12" cy="12" r="3" />
@@ -51,9 +51,9 @@ function classifyBuilding(name = '', height = 0, floorCount = 0) {
     return {
       type: 'hotel',
       label: 'HOSPITALITY',
-      accent: '#a78bfa',
-      dimAccent: 'rgba(167, 139, 250, 0.10)',
-      borderAccent: 'rgba(167, 139, 250, 0.28)',
+      accent: '#d4d4d4',
+      dimAccent: 'rgba(212, 212, 212, 0.10)',
+      borderAccent: 'rgba(212, 212, 212, 0.28)',
       icon: (
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
           <path d="M3 20V7a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v13"/>
@@ -101,9 +101,9 @@ function classifyBuilding(name = '', height = 0, floorCount = 0) {
     return {
       type: 'tech',
       label: 'TECH CAMPUS',
-      accent: '#38bdf8',
-      dimAccent: 'rgba(56, 189, 248, 0.10)',
-      borderAccent: 'rgba(56, 189, 248, 0.28)',
+      accent: '#e5e5e5',
+      dimAccent: 'rgba(229, 229, 229, 0.10)',
+      borderAccent: 'rgba(229, 229, 229, 0.28)',
       icon: (
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
           <rect x="2" y="3" width="20" height="14" rx="2"/>
@@ -119,9 +119,9 @@ function classifyBuilding(name = '', height = 0, floorCount = 0) {
     return {
       type: 'commercial',
       label: 'COMMERCIAL',
-      accent: '#60a5fa',
-      dimAccent: 'rgba(96, 165, 250, 0.10)',
-      borderAccent: 'rgba(96, 165, 250, 0.28)',
+      accent: '#e5e5e5',
+      dimAccent: 'rgba(229, 229, 229, 0.10)',
+      borderAccent: 'rgba(229, 229, 229, 0.28)',
       icon: (
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
           <rect x="3" y="3" width="18" height="18" rx="1"/>
@@ -136,7 +136,7 @@ function classifyBuilding(name = '', height = 0, floorCount = 0) {
     return {
       type: 'mixed',
       label: 'CULTURAL / MIXED',
-      accent: '#f472b6',
+      accent: '#939393',
       dimAccent: 'rgba(244, 114, 182, 0.10)',
       borderAccent: 'rgba(244, 114, 182, 0.28)',
       icon: (
@@ -154,7 +154,7 @@ function classifyBuilding(name = '', height = 0, floorCount = 0) {
     return {
       type: 'hospital',
       label: 'HEALTHCARE',
-      accent: '#fb7185',
+      accent: '#909090',
       dimAccent: 'rgba(251, 113, 133, 0.10)',
       borderAccent: 'rgba(251, 113, 133, 0.28)',
       icon: (
@@ -170,7 +170,7 @@ function classifyBuilding(name = '', height = 0, floorCount = 0) {
     return {
       type: 'supertall',
       label: 'SUPERTALL TOWER',
-      accent: '#e2e8f0',
+      accent: '#e5e5e5',
       dimAccent: 'rgba(226, 232, 240, 0.07)',
       borderAccent: 'rgba(226, 232, 240, 0.22)',
       icon: (
@@ -254,7 +254,7 @@ function BuildingListItem({ building, onSelect, onEnterInterior, onFloorClick, i
           fontWeight: 600,
           color: '#a1a1aa',
           background: '#27272a',
-          border: '1px solid #3f3f46',
+          border: '1px solid #414141',
           padding: '2px 6px',
           borderRadius: '4px',
           flexShrink: 0,
@@ -288,7 +288,7 @@ function BuildingListItem({ building, onSelect, onEnterInterior, onFloorClick, i
         <span style={{
           fontSize: '10.5px',
           fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
-          color: '#38bdf8',
+          color: '#e5e5e5',
           overflow: 'hidden',
           textOverflow: 'ellipsis',
           whiteSpace: 'nowrap',
@@ -300,7 +300,7 @@ function BuildingListItem({ building, onSelect, onEnterInterior, onFloorClick, i
           title="Copy ULPIN"
           style={{
             background: copied ? '#10b981' : 'transparent',
-            border: copied ? 'none' : '1px solid #3f3f46',
+            border: copied ? 'none' : '1px solid #414141',
             color: copied ? '#ffffff' : '#a1a1aa',
             padding: '2px 7px',
             borderRadius: '4px',
@@ -326,10 +326,10 @@ function BuildingListItem({ building, onSelect, onEnterInterior, onFloorClick, i
           style={{
             flex: 1,
             padding: '5px 8px',
-            background: '#0284c7',
+            background: '#d4d4d4',
             border: 'none',
             borderRadius: '5px',
-            color: '#ffffff',
+            color: '#0a0a0a',
             fontSize: '10.5px',
             fontWeight: 600,
             cursor: 'pointer',
@@ -349,7 +349,7 @@ function BuildingListItem({ building, onSelect, onEnterInterior, onFloorClick, i
           style={{
             padding: '5px 8px',
             background: '#27272a',
-            border: '1px solid #3f3f46',
+            border: '1px solid #414141',
             borderRadius: '5px',
             color: '#d4d4d8',
             fontSize: '10.5px',
@@ -400,7 +400,7 @@ function BuildingListItem({ building, onSelect, onEnterInterior, onFloorClick, i
                     <span style={{ color: '#f4f4f5', fontWeight: 500 }}>{f.label}</span>
                     <span style={{ color: '#71717a', fontSize: '9px' }}>{Number(f.z_min).toFixed(0)}m</span>
                   </div>
-                  <div style={{ color: '#38bdf8', fontFamily: 'monospace', fontSize: '9.5px', marginTop: '1px' }}>
+                  <div style={{ color: '#e5e5e5', fontFamily: 'monospace', fontSize: '9.5px', marginTop: '1px' }}>
                     {floorUlpin}
                   </div>
                 </div>
@@ -408,7 +408,7 @@ function BuildingListItem({ building, onSelect, onEnterInterior, onFloorClick, i
                   onClick={(e) => handleCopyFloor(e, floorUlpin)}
                   style={{
                     background: isCopiedF ? '#10b981' : 'transparent',
-                    border: '1px solid #3f3f46',
+                    border: '1px solid #414141',
                     color: isCopiedF ? '#ffffff' : '#a1a1aa',
                     padding: '2px 5px',
                     borderRadius: '3px',
@@ -434,7 +434,7 @@ const CITY_META = {
     country: 'India',
     subtitle: 'South Mumbai & Worli Supertall Cluster',
     tag: 'VERTICAL PILOT',
-    color: '#38bdf8',
+    color: '#e5e5e5',
   },
   bengaluru: {
     label: 'Bengaluru',
@@ -448,7 +448,7 @@ const CITY_META = {
     country: 'Singapore',
     subtitle: 'Marina Bay Strata & Caverns',
     tag: 'STRATA & CAVERNS',
-    color: '#a78bfa',
+    color: '#d4d4d4',
   },
   netherlands: {
     label: 'Rotterdam',
@@ -482,7 +482,7 @@ function ThreeLayerIdentityCard({ building }) {
   };
 
   return (
-    <div className="card ulpin-card" style={{ border: '1px solid rgba(56, 189, 248, 0.25)', background: 'rgba(15, 23, 42, 0.65)' }}>
+    <div className="card ulpin-card" style={{ border: '1px solid rgba(229, 229, 229, 0.25)', background: 'rgba(23, 23, 23, 0.65)' }}>
       <div className="card-head">
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
@@ -501,7 +501,7 @@ function ThreeLayerIdentityCard({ building }) {
       </div>
 
       <div className="ulpin-display" style={{ marginTop: '8px' }}>
-        <span className="mono ulpin-code" style={{ fontSize: '12px', fontWeight: 600, color: '#38bdf8' }}>{rid}</span>
+        <span className="mono ulpin-code" style={{ fontSize: '12px', fontWeight: 600, color: '#e5e5e5' }}>{rid}</span>
         <button
           className={`copy-btn ${copied ? 'copied' : ''}`}
           onClick={copy}
@@ -517,7 +517,7 @@ function ThreeLayerIdentityCard({ building }) {
 
       {showGrammar && (
         <div style={{ marginTop: '8px', padding: '8px', background: 'rgba(0,0,0,0.3)', borderRadius: '6px', fontSize: '11px', lineHeight: 1.5 }}>
-          <div className="mono" style={{ color: '#38bdf8' }}>3D-ULPIN := ULPIN14 - BLD - CLS SEQ - CHK</div>
+          <div className="mono" style={{ color: '#e5e5e5' }}>3D-ULPIN := ULPIN14 - BLD - CLS SEQ - CHK</div>
           <div style={{ color: 'var(--text-secondary)', marginTop: '4px' }}>
             • <strong>Parent ULPIN:</strong> {building.parent_ulpin || 'IN-KA-BLR-000101'}<br />
             • <strong>Class:</strong> {building.cls || 'B'} (Building Envelope)<br />
@@ -532,7 +532,7 @@ function ThreeLayerIdentityCard({ building }) {
           <span>Layer 2: Natural Key (Deterministic Digest)</span>
           <span className="mono">v{nk.version}</span>
         </div>
-        <div className="mono" style={{ fontSize: '10px', color: '#e2e8f0', marginTop: '2px', wordBreak: 'break-all' }}>
+        <div className="mono" style={{ fontSize: '10px', color: '#e5e5e5', marginTop: '2px', wordBreak: 'break-all' }}>
           {nk.digest}
         </div>
       </div>
@@ -543,7 +543,7 @@ function ThreeLayerIdentityCard({ building }) {
           <span>Layer 3: Spatial Address (63-Bit Morton)</span>
           <span className="badge badge-primary" style={{ fontSize: '9px' }}>{sa.lod}</span>
         </div>
-        <div className="mono" style={{ fontSize: '10px', color: '#38bdf8', marginTop: '2px' }}>
+        <div className="mono" style={{ fontSize: '10px', color: '#e5e5e5', marginTop: '2px' }}>
           {sa.morton_63}
         </div>
       </div>
@@ -559,13 +559,13 @@ function TenClassesBreakdownCard({ building, onOpenStrata }) {
     <div className="card">
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
         <h3 className="card-head-title" style={{ margin: 0 }}>10 Property Classes (Section 3.5)</h3>
-        <button className="btn-ghost" style={{ fontSize: '11px', color: '#38bdf8', padding: '2px 6px' }} onClick={onOpenStrata}>
+        <button className="btn-ghost" style={{ fontSize: '11px', color: '#e5e5e5', padding: '2px 6px' }} onClick={onOpenStrata}>
           Vertical Strata ▾
         </button>
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', maxHeight: '260px', overflowY: 'auto' }}>
         {classes.map(c => {
-          const meta = OBJECT_CLASSES[c.cls] || { color: '#38bdf8', name: c.name };
+          const meta = OBJECT_CLASSES[c.cls] || { color: '#e5e5e5', name: c.name };
           return (
             <div key={c.cls} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '5px 8px', background: 'rgba(255,255,255,0.02)', borderRadius: '4px', fontSize: '11px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -604,7 +604,7 @@ function LegalRRRCard({ building }) {
         {rrr.map((r, i) => (
           <div key={i} style={{ padding: '6px 8px', background: 'rgba(255,255,255,0.02)', borderRadius: '4px', fontSize: '11px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ fontWeight: 600, color: '#38bdf8' }}>{r.type}</span>
+              <span style={{ fontWeight: 600, color: '#e5e5e5' }}>{r.type}</span>
               {r.undivided_share && <span className="mono" style={{ color: '#10b981', fontWeight: 600 }}>UDS: {r.undivided_share}</span>}
             </div>
             <div style={{ fontSize: '10px', color: 'var(--text-secondary)', marginTop: '2px' }}>{r.statute}</div>
@@ -624,7 +624,7 @@ function LegalRRRCard({ building }) {
           {legacy.map((leg, i) => (
             <div key={i} style={{ padding: '4px 6px', background: 'rgba(0,0,0,0.25)', borderRadius: '4px', fontSize: '10px' }}>
               <span className="badge badge-primary" style={{ fontSize: '8px', padding: '1px 4px' }}>{leg.id_system}</span>
-              <div className="mono" style={{ marginTop: '2px', color: '#e2e8f0', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              <div className="mono" style={{ marginTop: '2px', color: '#e5e5e5', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                 {leg.legacy_value}
               </div>
             </div>
@@ -655,10 +655,10 @@ function FloorUnitList({ building, explodedFloor, onFloorClick, onEnterInterior 
   };
 
   return (
-    <div className="card" style={{ border: '1px solid rgba(56, 189, 248, 0.3)', background: 'rgba(2, 6, 23, 0.7)' }}>
+    <div className="card" style={{ border: '1px solid rgba(229, 229, 229, 0.3)', background: 'rgba(10, 10, 10, 0.7)' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
         <div>
-          <div style={{ fontSize: '8px', fontWeight: 800, color: '#38bdf8', letterSpacing: '0.8px', textTransform: 'uppercase' }}>
+          <div style={{ fontSize: '8px', fontWeight: 800, color: '#e5e5e5', letterSpacing: '0.8px', textTransform: 'uppercase' }}>
             ISO 19152 LADM LEVEL CADASTRE
           </div>
           <h3 className="card-head-title" style={{ margin: '2px 0 0 0', fontSize: '13px' }}>
@@ -696,8 +696,8 @@ function FloorUnitList({ building, explodedFloor, onFloorClick, onEnterInterior 
                 alignItems: 'center',
                 gap: '10px',
                 borderRadius: '8px',
-                background: isAct ? 'rgba(56, 189, 248, 0.16)' : 'rgba(255, 255, 255, 0.02)',
-                border: `1px solid ${isAct ? 'rgba(56, 189, 248, 0.45)' : 'rgba(255, 255, 255, 0.06)'}`,
+                background: isAct ? 'rgba(229, 229, 229, 0.16)' : 'rgba(255, 255, 255, 0.02)',
+                border: `1px solid ${isAct ? 'rgba(229, 229, 229, 0.45)' : 'rgba(255, 255, 255, 0.06)'}`,
                 marginBottom: '4px',
                 transition: 'all 0.12s',
               }}
@@ -705,7 +705,7 @@ function FloorUnitList({ building, explodedFloor, onFloorClick, onEnterInterior 
               <div className="floor-level" style={{
                 fontSize: '11px',
                 fontWeight: 800,
-                color: isAct ? '#38bdf8' : '#94a3b8',
+                color: isAct ? '#e5e5e5' : '#a3a3a3',
                 minWidth: '28px',
                 fontFamily: "'JetBrains Mono', monospace",
               }}>
@@ -713,17 +713,17 @@ function FloorUnitList({ building, explodedFloor, onFloorClick, onEnterInterior 
               </div>
               <div className="floor-details" style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <div className="floor-label" style={{ fontWeight: 700, fontSize: '11.5px', color: '#f8fafc' }}>
+                  <div className="floor-label" style={{ fontWeight: 700, fontSize: '11.5px', color: '#fafafa' }}>
                     {f.label}
                   </div>
-                  <div className="floor-z mono" style={{ fontSize: '9px', color: '#64748b' }}>
+                  <div className="floor-z mono" style={{ fontSize: '9px', color: '#737373' }}>
                     {Number(f.z_min).toFixed(1)}m – {Number(f.z_max).toFixed(1)}m AGL
                   </div>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '6px', marginTop: '3px' }}>
                   <div className="floor-ulpin mono" style={{
                     fontSize: '9.5px',
-                    color: '#38bdf8',
+                    color: '#e5e5e5',
                     fontWeight: 700,
                     overflow: 'hidden',
                     textOverflow: 'ellipsis',
@@ -735,9 +735,9 @@ function FloorUnitList({ building, explodedFloor, onFloorClick, onEnterInterior 
                     onClick={(e) => handleCopyFloor(e, floorUlpin)}
                     title="Copy Floor 3D-ULPIN"
                     style={{
-                      background: isCopied ? 'rgba(16, 185, 129, 0.25)' : 'rgba(56, 189, 248, 0.15)',
-                      border: `1px solid ${isCopied ? '#10b981' : 'rgba(56, 189, 248, 0.35)'}`,
-                      color: isCopied ? '#34d399' : '#38bdf8',
+                      background: isCopied ? 'rgba(16, 185, 129, 0.25)' : 'rgba(229, 229, 229, 0.15)',
+                      border: `1px solid ${isCopied ? '#10b981' : 'rgba(229, 229, 229, 0.35)'}`,
+                      color: isCopied ? '#34d399' : '#e5e5e5',
                       borderRadius: '4px',
                       padding: '2px 6px',
                       fontSize: '8px',
@@ -876,7 +876,7 @@ export default function DetailPanel({
               style={{
                 background: 'none',
                 border: 'none',
-                color: '#38bdf8',
+                color: '#e5e5e5',
                 fontSize: '12.5px',
                 fontWeight: 600,
                 cursor: 'pointer',
@@ -945,9 +945,9 @@ export default function DetailPanel({
                 width: '100%',
                 padding: '10px 14px',
                 borderRadius: '8px',
-                background: '#0284c7',
+                background: '#d4d4d4',
                 border: 'none',
-                color: '#ffffff',
+                color: '#0a0a0a',
                 fontSize: '12.5px',
                 fontWeight: 700,
                 cursor: 'pointer',
@@ -955,7 +955,7 @@ export default function DetailPanel({
                 alignItems: 'center',
                 justifyContent: 'center',
                 gap: '7px',
-                boxShadow: '0 2px 8px rgba(2, 132, 199, 0.35)',
+                boxShadow: '0 2px 8px rgba(212, 212, 212, 0.35)',
               }}
             >
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
@@ -984,7 +984,7 @@ export default function DetailPanel({
                 <div style={{
                   fontSize: '11px',
                   fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
-                  color: '#38bdf8',
+                  color: '#e5e5e5',
                   fontWeight: 600,
                   marginTop: '2px',
                   overflow: 'hidden',
@@ -1006,7 +1006,7 @@ export default function DetailPanel({
                 }}
                 style={{
                   background: selectedCopied ? '#10b981' : '#27272a',
-                  border: '1px solid #3f3f46',
+                  border: '1px solid #414141',
                   color: selectedCopied ? '#ffffff' : '#d4d4d8',
                   borderRadius: '4px',
                   padding: '3px 8px',
@@ -1052,7 +1052,7 @@ export default function DetailPanel({
                   style={{
                     fontSize: '11px', fontWeight: 600, marginTop: '2px', padding: 0, background: 'none', border: 0,
                     cursor: onOpenValidationConsole ? 'pointer' : 'default', textAlign: 'left',
-                    color: { VALID: '#10b981', REVIEW: '#f59e0b', INVALID: '#ef4444' }[shownStatus] || '#94a3b8',
+                    color: { VALID: '#10b981', REVIEW: '#f59e0b', INVALID: '#ef4444' }[shownStatus] || '#a3a3a3',
                   }}
                 >
                   ● {shownStatus || 'Not validated'} · Review ›
@@ -1082,7 +1082,7 @@ export default function DetailPanel({
                   padding: '6px 10px',
                   background: 'none',
                   border: 'none',
-                  borderBottom: activeTab === 'floors' ? '2px solid #0284c7' : '2px solid transparent',
+                  borderBottom: activeTab === 'floors' ? '2px solid #d4d4d4' : '2px solid transparent',
                   color: activeTab === 'floors' ? '#ffffff' : '#71717a',
                   fontSize: '11.5px',
                   fontWeight: 600,
@@ -1097,7 +1097,7 @@ export default function DetailPanel({
                   padding: '6px 10px',
                   background: 'none',
                   border: 'none',
-                  borderBottom: activeTab === 'identity' ? '2px solid #0284c7' : '2px solid transparent',
+                  borderBottom: activeTab === 'identity' ? '2px solid #d4d4d4' : '2px solid transparent',
                   color: activeTab === 'identity' ? '#ffffff' : '#71717a',
                   fontSize: '11.5px',
                   fontWeight: 600,
@@ -1112,7 +1112,7 @@ export default function DetailPanel({
                   padding: '6px 10px',
                   background: 'none',
                   border: 'none',
-                  borderBottom: activeTab === 'cadastre' ? '2px solid #0284c7' : '2px solid transparent',
+                  borderBottom: activeTab === 'cadastre' ? '2px solid #d4d4d4' : '2px solid transparent',
                   color: activeTab === 'cadastre' ? '#ffffff' : '#71717a',
                   fontSize: '11.5px',
                   fontWeight: 600,
@@ -1168,7 +1168,7 @@ export default function DetailPanel({
               style={{
                 background: 'none',
                 border: 'none',
-                color: '#38bdf8',
+                color: '#e5e5e5',
                 fontSize: '12.5px',
                 fontWeight: 600,
                 cursor: 'pointer',
@@ -1192,7 +1192,7 @@ export default function DetailPanel({
                 title="Collapse panel"
                 style={{
                   background: 'none',
-                  border: '1px solid #3f3f46',
+                  border: '1px solid #414141',
                   borderRadius: '5px',
                   color: '#71717a',
                   cursor: 'pointer',
@@ -1215,8 +1215,8 @@ export default function DetailPanel({
               display: 'flex',
               alignItems: 'center',
               gap: '8px',
-              background: '#222328',
-              border: '1px solid #33343a',
+              background: '#242424',
+              border: '1px solid #363636',
               borderRadius: '8px',
               padding: '7px 10px',
             }}>
@@ -1250,7 +1250,7 @@ export default function DetailPanel({
                   ✕
                 </button>
               ) : (
-                <span style={{ fontSize: '10px', fontFamily: 'monospace', color: '#71717a', background: '#27272a', padding: '1px 5px', borderRadius: '3px', border: '1px solid #3f3f46' }}>
+                <span style={{ fontSize: '10px', fontFamily: 'monospace', color: '#71717a', background: '#27272a', padding: '1px 5px', borderRadius: '3px', border: '1px solid #414141' }}>
                   /
                 </span>
               )}
@@ -1275,7 +1275,7 @@ export default function DetailPanel({
                     fontWeight: 500,
                     background: filterCategory === cat.id ? '#f4f4f5' : '#27272a',
                     color: filterCategory === cat.id ? '#18181b' : '#a1a1aa',
-                    border: filterCategory === cat.id ? '1px solid #ffffff' : '1px solid #3f3f46',
+                    border: filterCategory === cat.id ? '1px solid #ffffff' : '1px solid #414141',
                     cursor: 'pointer',
                     whiteSpace: 'nowrap',
                     transition: 'all 0.12s',

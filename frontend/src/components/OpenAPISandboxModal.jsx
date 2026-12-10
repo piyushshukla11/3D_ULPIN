@@ -132,7 +132,7 @@ export default function OpenAPISandboxModal({ building, onClose }) {
                   <label style={{ fontSize: '11px', color: 'var(--text-secondary)', display: 'block', marginBottom: '4px' }}>Object Class (10 Types)</label>
                   <select
                     className="input-search"
-                    style={{ width: '100%', fontSize: '12px', padding: '6px 10px', background: 'rgba(15, 23, 42, 0.8)' }}
+                    style={{ width: '100%', fontSize: '12px', padding: '6px 10px', background: 'rgba(23, 23, 23, 0.8)' }}
                     value={allocCls}
                     onChange={e => setAllocCls(e.target.value)}
                   >
@@ -148,7 +148,7 @@ export default function OpenAPISandboxModal({ building, onClose }) {
                   <label style={{ fontSize: '11px', color: 'var(--text-secondary)', display: 'block', marginBottom: '4px' }}>Boundary Convention</label>
                   <select
                     className="input-search"
-                    style={{ width: '100%', fontSize: '12px', padding: '6px 10px', background: 'rgba(15, 23, 42, 0.8)' }}
+                    style={{ width: '100%', fontSize: '12px', padding: '6px 10px', background: 'rgba(23, 23, 23, 0.8)' }}
                     value={allocBoundary}
                     onChange={e => setAllocBoundary(e.target.value)}
                   >
@@ -172,7 +172,7 @@ export default function OpenAPISandboxModal({ building, onClose }) {
                     <span className="mono" style={{ fontSize: '11px' }}>Version {allocResult.version}</span>
                   </div>
                   <div style={{ marginTop: '10px', fontSize: '12px' }}>
-                    <div><strong>Allocated RID:</strong> <span className="mono" style={{ color: '#38bdf8', fontWeight: 600 }}>{allocResult.rid}</span></div>
+                    <div><strong>Allocated RID:</strong> <span className="mono" style={{ color: '#e5e5e5', fontWeight: 600 }}>{allocResult.rid}</span></div>
                     <div style={{ marginTop: '4px' }}><strong>Natural Key Digest:</strong> <span className="mono" style={{ fontSize: '11px' }}>{allocResult.nk_digest}</span></div>
                     <div style={{ marginTop: '4px' }}><strong>Morton 3D Locator:</strong> <span className="mono" style={{ fontSize: '11px' }}>{allocResult.nk_locator}</span></div>
                     <div style={{ marginTop: '4px' }}><strong>Binding Record Hash:</strong> <span className="mono" style={{ fontSize: '11px' }}>{allocResult.binding_record_hash}</span></div>
@@ -276,7 +276,7 @@ export default function OpenAPISandboxModal({ building, onClose }) {
               {lineageResult && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                   {lineageResult.versions?.map(v => (
-                    <div key={v.version} className="card" style={{ background: 'rgba(255,255,255,0.02)', borderLeft: '3px solid #38bdf8' }}>
+                    <div key={v.version} className="card" style={{ background: 'rgba(255,255,255,0.02)', borderLeft: '3px solid #e5e5e5' }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                         <span className="badge badge-primary">Version {v.version}</span>
                         <span className="mono" style={{ fontSize: '10px', color: 'var(--text-secondary)' }}>{v.timestamp}</span>

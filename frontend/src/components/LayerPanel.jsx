@@ -2,14 +2,14 @@
 import { useMemo } from 'react';
 
 const LAYER_DEFS = [
-  { id: 'google3d',   label: 'Google Photorealistic 3D', icon: '◒', tag: 'MESH',   desc: 'Global photogrammetric 3D tile mesh', color: '#38bdf8' },
+  { id: 'google3d',   label: 'Google Photorealistic 3D', icon: '◒', tag: 'MESH',   desc: 'Global photogrammetric 3D tile mesh', color: '#e5e5e5' },
   { id: 'tileset3d',  label: '3D Buildings (LoD2 Geometry)', icon: '◈', tag: 'LOD2',   desc: 'OpenStreetMap & municipal LoD2 geometry', color: '#f59e0b' },
   { id: 'parcels',    label: 'NAKSHA Cadastral Parcels (Class S)', icon: '◻', tag: 'DoLR',   desc: '2D cadastre plots & statutory tolerance anchors', color: '#10b981' },
-  { id: 'buildings',  label: 'LiDAR Envelopes (Class B)', icon: '⬡', tag: 'LiDAR',  desc: 'Airborne LiDAR (E1) extruded envelopes & ULPIN tags', color: '#00e5ff' },
-  { id: 'volumes',    label: 'Vertical Storey Slabs (Class L)', icon: '⬢', tag: 'STRATA', desc: 'Volumetric storey plates & strata division bands', color: '#818cf8' },
-  { id: 'interior',   label: 'BIM Interior Layout (Class U & C)', icon: '◫', tag: 'openBIM',desc: 'As-built BIM units, corridors & stairwells', color: '#c084fc' },
-  { id: 'underground',label: 'Subterranean & Utilities (Class T & I)', icon: '⊗', tag: 'GPR',   desc: 'Deep metro tunnels & underground utility networks', color: '#f43f5e' },
-  { id: 'surveys',    label: 'Drone Surveys (Orthophoto & Mesh)', icon: '◩', tag: 'UAV', desc: 'Your photogrammetry results: orthophoto drape and 3D mesh', color: '#22d3ee' },
+  { id: 'buildings',  label: 'LiDAR Envelopes (Class B)', icon: '⬡', tag: 'LiDAR',  desc: 'Airborne LiDAR (E1) extruded envelopes & ULPIN tags', color: '#ffffff' },
+  { id: 'volumes',    label: 'Vertical Storey Slabs (Class L)', icon: '⬢', tag: 'STRATA', desc: 'Volumetric storey plates & strata division bands', color: '#b3b3b3' },
+  { id: 'interior',   label: 'BIM Interior Layout (Class U & C)', icon: '◫', tag: 'openBIM',desc: 'As-built BIM units, corridors & stairwells', color: '#e5e5e5' },
+  { id: 'underground',label: 'Subterranean & Utilities (Class T & I)', icon: '⊗', tag: 'GPR',   desc: 'Deep metro tunnels & underground utility networks', color: '#686868' },
+  { id: 'surveys',    label: 'Drone Surveys (Orthophoto & Mesh)', icon: '◩', tag: 'UAV', desc: 'Your photogrammetry results: orthophoto drape and 3D mesh', color: '#e5e5e5' },
   { id: 'shadows',    label: 'Sun & Shadow Analysis',    icon: '○', tag: 'SOLAR', desc: 'Real-time solar path & volumetric shadowing', color: '#facc15' },
 ];
 
@@ -52,7 +52,7 @@ export default function LayerPanel({
       <div className="lp-header">
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
           <div className="lp-header-icon">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#e5e5e5" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
               <polygon points="12 2 2 7 12 12 22 7 12 2" />
               <polyline points="2 17 12 22 22 17" />
               <polyline points="2 12 12 17 22 12" />
@@ -165,10 +165,10 @@ export default function LayerPanel({
 
         <div className="lp-city-grid">
           {[
-            { id: 'bengaluru', name: 'Bengaluru', code: 'BLR', desc: 'Urban High-Rise Cadastre', color: '#00d4ff' },
-            { id: 'mumbai',    name: 'Mumbai',    code: 'BOM', desc: 'Vertical Density & Podiums', color: '#10d97e' },
+            { id: 'bengaluru', name: 'Bengaluru', code: 'BLR', desc: 'Urban High-Rise Cadastre', color: '#ffffff' },
+            { id: 'mumbai',    name: 'Mumbai',    code: 'BOM', desc: 'Vertical Density & Podiums', color: '#a8a8a8' },
             { id: 'netherlands', name: 'Rotterdam (NL)', code: 'RTM', desc: 'BAG 3D & AHN4 LiDAR', color: '#f59e0b' },
-            { id: 'singapore', name: 'Singapore', code: 'SIN', desc: 'Strata Benchmarks & Caverns', color: '#a855f7' },
+            { id: 'singapore', name: 'Singapore', code: 'SIN', desc: 'Strata Benchmarks & Caverns', color: '#c2c2c2' },
           ].map(city => (
             <button
               key={city.id}
@@ -196,7 +196,7 @@ export default function LayerPanel({
 
             <div className="lp-stat-grid">
               <div className="lp-stat-card">
-                <div className="lp-stat-val" style={{ color: '#38bdf8' }}>{stats.total}</div>
+                <div className="lp-stat-val" style={{ color: '#e5e5e5' }}>{stats.total}</div>
                 <div className="lp-stat-lbl">Structures</div>
               </div>
               <div className="lp-stat-card">
@@ -208,7 +208,7 @@ export default function LayerPanel({
                 <div className="lp-stat-lbl">REVIEW</div>
               </div>
               <div className="lp-stat-card">
-                <div className="lp-stat-val" style={{ color: '#c084fc' }}>{stats.underground}</div>
+                <div className="lp-stat-val" style={{ color: '#e5e5e5' }}>{stats.underground}</div>
                 <div className="lp-stat-lbl">Underground</div>
               </div>
             </div>
@@ -241,11 +241,11 @@ export default function LayerPanel({
           </div>
           <div className="lp-evidence-row">
             <span>Airborne LiDAR (E1)</span>
-            <span className="lp-evidence-mono" style={{ color: '#38bdf8' }}>KPConv / U-Net</span>
+            <span className="lp-evidence-mono" style={{ color: '#e5e5e5' }}>KPConv / U-Net</span>
           </div>
           <div className="lp-evidence-row">
             <span>BIM / As-Built (E4)</span>
-            <span className="lp-evidence-mono" style={{ color: '#a78bfa' }}>IFC 4.3 Space</span>
+            <span className="lp-evidence-mono" style={{ color: '#d4d4d4' }}>IFC 4.3 Space</span>
           </div>
           <div className="lp-evidence-row">
             <span>SoI CORS Covariance</span>
@@ -253,7 +253,7 @@ export default function LayerPanel({
           </div>
           <div className="lp-evidence-row">
             <span>Subsurface GPR (E5)</span>
-            <span className="lp-evidence-mono" style={{ color: '#f43f5e' }}>Tunnels & Drains</span>
+            <span className="lp-evidence-mono" style={{ color: '#686868' }}>Tunnels & Drains</span>
           </div>
         </div>
       </div>
@@ -291,8 +291,8 @@ export default function LayerPanel({
           width: 28px;
           height: 28px;
           border-radius: 6px;
-          background: rgba(56, 189, 248, 0.1);
-          border: 1px solid rgba(56, 189, 248, 0.25);
+          background: rgba(229, 229, 229, 0.1);
+          border: 1px solid rgba(229, 229, 229, 0.25);
           display: flex;
           align-items: center;
           justify-content: center;
@@ -317,7 +317,7 @@ export default function LayerPanel({
           height: 26px;
           border-radius: 6px;
           background: #27272a;
-          border: 1px solid #3f3f46;
+          border: 1px solid #414141;
           color: #a1a1aa;
           cursor: pointer;
           display: flex;
@@ -328,7 +328,7 @@ export default function LayerPanel({
         }
 
         .lp-close-btn:hover {
-          background: #3f3f46;
+          background: #414141;
           color: #ffffff;
           border-color: #52525b;
         }
@@ -344,7 +344,7 @@ export default function LayerPanel({
 
         .lp-btn-action {
           background: #27272a;
-          border: 1px solid #3f3f46;
+          border: 1px solid #414141;
           border-radius: 6px;
           color: #d4d4d8;
           font-size: 11px;
@@ -355,9 +355,9 @@ export default function LayerPanel({
         }
 
         .lp-btn-action:hover {
-          background: #38bdf8;
+          background: #e5e5e5;
           color: #09090b;
-          border-color: #38bdf8;
+          border-color: #e5e5e5;
         }
 
         .lp-scroll-area {
@@ -365,14 +365,14 @@ export default function LayerPanel({
           overflow-y: auto;
           padding: 10px 14px;
           scrollbar-width: thin;
-          scrollbar-color: #3f3f46 transparent;
+          scrollbar-color: #414141 transparent;
         }
 
         .lp-scroll-area::-webkit-scrollbar {
           width: 5px;
         }
         .lp-scroll-area::-webkit-scrollbar-thumb {
-          background: #3f3f46;
+          background: #414141;
           border-radius: 3px;
         }
 
@@ -398,9 +398,9 @@ export default function LayerPanel({
         }
 
         .lp-active-city-tag {
-          background: rgba(56, 189, 248, 0.15);
-          color: #38bdf8;
-          border: 1px solid rgba(56, 189, 248, 0.3);
+          background: rgba(229, 229, 229, 0.15);
+          color: #e5e5e5;
+          border: 1px solid rgba(229, 229, 229, 0.3);
           padding: 1px 6px;
           border-radius: 4px;
           font-size: 9.5px;
@@ -427,7 +427,7 @@ export default function LayerPanel({
 
         .lp-toggle-row:hover {
           background: #27272a;
-          border-color: #3f3f46;
+          border-color: #414141;
         }
 
         .lp-toggle-row--active {
@@ -497,7 +497,7 @@ export default function LayerPanel({
           position: absolute;
           inset: 0;
           background: #27272a;
-          border: 1px solid #3f3f46;
+          border: 1px solid #414141;
           border-radius: 999px;
           transition: all 0.18s ease;
         }
@@ -514,8 +514,8 @@ export default function LayerPanel({
         }
 
         .lp-switch-slider--on {
-          background: #0284c7;
-          border-color: #38bdf8;
+          background: #d4d4d4;
+          border-color: #e5e5e5;
           box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
         }
 
@@ -552,12 +552,12 @@ export default function LayerPanel({
 
         .lp-pilot-card:hover {
           background: #27272a;
-          border-color: #38bdf8;
+          border-color: #e5e5e5;
         }
 
         .lp-pilot-card--active {
-          background: rgba(56, 189, 248, 0.12);
-          border-color: #38bdf8;
+          background: rgba(229, 229, 229, 0.12);
+          border-color: #e5e5e5;
           box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
         }
 

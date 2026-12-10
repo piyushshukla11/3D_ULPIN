@@ -30,16 +30,16 @@ function IonNotice() {
   return (
     <div role="status" style={{
       position: 'fixed', right: 24, bottom: 76, zIndex: 95, maxWidth: 340, padding: '10px 12px',
-      borderRadius: 10, background: 'rgba(9, 11, 17, 0.95)', border: '1px solid #334155',
-      color: '#cbd5e1', fontSize: 12, lineHeight: 1.45, boxShadow: '0 8px 24px rgba(0,0,0,.5)',
+      borderRadius: 10, background: 'rgba(12, 12, 12, 0.95)', border: '1px solid #404040',
+      color: '#d4d4d4', fontSize: 12, lineHeight: 1.45, boxShadow: '0 8px 24px rgba(0,0,0,.5)',
     }}>
-      <strong style={{ color: '#f8fafc' }}>No Cesium ion token</strong>: flat terrain and ArcGIS imagery;
+      <strong style={{ color: '#fafafa' }}>No Cesium ion token</strong>: flat terrain and ArcGIS imagery;
       3D buildings and the Google mesh are off. Set <code>VITE_CESIUM_ION_TOKEN</code> in
       {' '}<code>frontend/.env.local</code> to enable them.
       <button type="button" onClick={() => {
         try { sessionStorage.setItem('tesseract.ionNotice', 'hidden'); } catch { /* private mode */ }
         setHidden(true);
-      }} style={{ marginLeft: 8, background: 'none', border: 0, color: '#38bdf8', cursor: 'pointer', font: 'inherit' }}>
+      }} style={{ marginLeft: 8, background: 'none', border: 0, color: '#e5e5e5', cursor: 'pointer', font: 'inherit' }}>
         Dismiss
       </button>
     </div>
@@ -66,22 +66,22 @@ const CITY_INFO = {
   bengaluru: {
     label: 'Bengaluru', country: 'India',
     desc: 'Primary engineering pilot — mixed-use high-rise urban context',
-    color: '#00d4ff',
+    color: '#ffffff',
   },
   mumbai: {
     label: 'Mumbai', country: 'India',
     desc: 'Indian validation — vertical density & complex parcel relationships',
-    color: '#10d97e',
+    color: '#e5e5e5',
   },
   netherlands: {
     label: 'Rotterdam', country: 'Netherlands',
     desc: 'Geospatial benchmark — BAG/AHN4 LiDAR, mixed-use cityscape',
-    color: '#f59e0b',
+    color: '#d4d4d4',
   },
   singapore: {
     label: 'Singapore', country: 'Singapore',
     desc: 'International strata benchmark — 3D space parcels, volumetric titles',
-    color: '#a855f7',
+    color: '#c2c2c2',
   },
 };
 
@@ -408,7 +408,7 @@ export default function App() {
       {/* 3. Full-Bleed 3D Cesium Engine (Earth Globe) */}
       <div style={{ width: '100%', height: '100%' }}>
         {(!showLanding || landingExiting) && (
-          <Suspense fallback={<div style={{ width: '100%', height: '100%', background: '#020912' }} />}>
+          <Suspense fallback={<div style={{ width: '100%', height: '100%', background: '#0a0a0a' }} />}>
             <CesiumViewer
               city={city}
               flyTimestamp={flyTimestamp}
@@ -537,9 +537,9 @@ export default function App() {
 
       <style>{`
         .photogrammetry-fab {
-          background: rgba(56, 189, 248, 0.12);
-          border-color: rgba(56, 189, 248, 0.4);
-          color: #38bdf8;
+          background: rgba(229, 229, 229, 0.12);
+          border-color: rgba(229, 229, 229, 0.4);
+          color: #e5e5e5;
           padding: 8px 18px;
           font-size: 13px; font-weight: 500;
           border-radius: var(--r-pill);
@@ -549,8 +549,8 @@ export default function App() {
           display: flex; align-items: center; gap: 8px;
         }
         .photogrammetry-fab:hover {
-          background: rgba(56, 189, 248, 0.2);
-          border-color: #38bdf8;
+          background: rgba(229, 229, 229, 0.2);
+          border-color: #e5e5e5;
           box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
         }
 
@@ -561,7 +561,7 @@ export default function App() {
           left: 50%; transform: translateX(-50%);
           z-index: 200;
           display: flex; align-items: center; gap: 10px;
-          background: rgba(10,22,40,0.92);
+          background: rgba(18,18,18,0.92);
           backdrop-filter: blur(12px);
           border: 1px solid var(--border-strong);
           border-radius: var(--r-pill);
@@ -572,7 +572,7 @@ export default function App() {
         }
         .city-loading-spinner {
           width: 14px; height: 14px;
-          border: 2px solid rgba(0,212,255,0.25);
+          border: 2px solid rgba(255,255,255,0.25);
           border-top-color: var(--cyan);
           border-radius: 50%;
           animation: spin 0.7s linear infinite;
@@ -585,7 +585,7 @@ export default function App() {
           position: fixed;
           bottom: 80px; left: 50%; transform: translateX(-50%);
           z-index: 150;
-          background: rgba(5,10,20,0.92);
+          background: rgba(12, 12, 12,0.92);
           backdrop-filter: blur(20px);
           border: 1px solid var(--border-strong);
           border-radius: var(--r-lg);
