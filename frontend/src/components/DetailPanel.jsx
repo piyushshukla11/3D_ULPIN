@@ -321,7 +321,7 @@ function BuildingListItem({ building, onSelect, onEnterInterior, onFloorClick, i
           onClick={(e) => {
             e.stopPropagation();
             onSelect(building.building_id, building);
-            if (onEnterInterior) onEnterInterior();
+            if (onEnterInterior) onEnterInterior(building);
           }}
           style={{
             flex: 1,

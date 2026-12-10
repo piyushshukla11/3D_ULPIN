@@ -1,5 +1,8 @@
-import { useState, useEffect, useCallback, useRef, useMemo } from 'react';
+import { useState, useEffect, useCallback, useRef, useMemo, lazy, Suspense } from 'react';
 import Building3DView from './Building3DView.jsx';
+
+// Three.js walk scene, loaded when first opened.
+const FirstPersonWalk = lazy(() => import('./FirstPersonWalk.jsx'));
 import { floorMeta, getFloorRooms, buildFullFloorList } from '../utils/floorLayouts.js';
 import { getFloorULPIN } from '../utils/ulpinGenerator.js';
 
@@ -142,8 +145,9 @@ export default function InteriorWalkthrough({ building, currentFloorIdx, onFloor
   })();
 
 
-  // ── viewMode state: 'section' = whole building 3D dissection (default), 'floor' = single floor perspective ─
-  const [viewMode, setViewMode] = useState('section');
+  // ── viewMode: 'walk' = first-person inside the building (default),
+  // 'section' = whole building 3D dissection, 'floor' = single floor plan ─
+  const [viewMode, setViewMode] = useState('walk');
 
   // ── Architectural Floor Plate Generator ──────────────────────────────────────
   // Produces a realistic floor plan (core + corridors + units) based on building archetype
@@ -410,6 +414,21 @@ export default function InteriorWalkthrough({ building, currentFloorIdx, onFloor
       );
     }
 
+    // ── First-person walk ────────────────────────────────────────────────────
+    if (viewMode === 'walk') {
+      return (
+        <Suspense fallback={<div style={{ position: 'fixed', inset: 0, zIndex: 140, background: '#030712' }} />}>
+          <FirstPersonWalk
+            building={building}
+            floors={floors}
+            totalFloors={totalFloors}
+            clampedIdx={clampedIdx}
+            doFloorChange={doFloorChange}
+          />
+        </Suspense>
+      );
+    }
+
     // ── 3D Cuboid Building Dissection View ────────────────────────────────────
     return (
       <Building3DView
@@ -502,6 +521,25 @@ export default function InteriorWalkthrough({ building, currentFloorIdx, onFloor
               display: 'flex', gap: 4, marginTop: 6,
               background: 'rgba(0,0,0,0.30)', borderRadius: 8, padding: 3,
             }}>
+              <button
+                onClick={() => setViewMode('walk')}
+                title="Walk inside the building in first person"
+                style={{
+                  flex: 1, padding: '4px 8px', borderRadius: 6, border: 'none',
+                  background: viewMode === 'walk' ? 'rgba(56,189,248,0.20)' : 'transparent',
+                  color: viewMode === 'walk' ? '#38bdf8' : '#64748b',
+                  fontSize: 10, fontWeight: 700, fontFamily: 'inherit',
+                  cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 5,
+                  outline: viewMode === 'walk' ? '1px solid rgba(56,189,248,0.40)' : 'none',
+                  transition: 'all 0.15s',
+                }}
+              >
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                  <circle cx="12" cy="12" r="3"/>
+                  <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/>
+                </svg>
+                First Person
+              </button>
               <button
                 onClick={() => setViewMode('floor')}
                 title="Single floor plan view"

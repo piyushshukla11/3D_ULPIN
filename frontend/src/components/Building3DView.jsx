@@ -669,6 +669,31 @@ export default function Building3DView({
           boxShadow: '0 4px 20px rgba(0,0,0,0.5)',
         }}>
           <button
+            onClick={() => setViewMode('walk')}
+            title="Walk inside the building in first person"
+            style={{
+              padding: '6px 14px',
+              borderRadius: 7,
+              border: 'none',
+              background: 'transparent',
+              color: '#94a3b8',
+              fontSize: 11,
+              fontWeight: 700,
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              gap: 6,
+              transition: 'all 0.15s',
+            }}
+          >
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" />
+            </svg>
+            First Person
+          </button>
+
+          <button
             onClick={() => setViewMode('floor')}
             style={{
               padding: '6px 14px',

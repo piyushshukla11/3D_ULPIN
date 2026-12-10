@@ -3701,3 +3701,33 @@ browser against the restarted API (default = high).
 
 ### Status
 Complete.
+
+## Entry 0109 — 2026-12-10 IST
+
+### Request
+Real 3D floors you can walk through in first person, so it feels like being inside the building,
+keeping the current translucent look and colours.
+
+### Changes
+- New First Person mode (default when you enter a building; also in the mode switchers next to
+  Floor Plan and Whole Building 3D). Three.js scene, loaded on demand.
+- utils/walkLayout.js turns each floor's room plan into walls with door openings (doors face the
+  corridor; a flood fill adds a second door to any room you could not reach), furniture by room
+  type, stair treads, lift doors and collision boxes. Pure data, tested in Node.
+- Look: same palette as the dissection view and the globe. Rooms are translucent walls in their
+  plan colours, translucent slabs show the floors above and below, blue glass curtain wall with
+  mullions, translucent blue city around.
+- Controls: click for mouse-look (or drag), WASD/arrows to walk with wall sliding, Shift to run,
+  E/Q at the lift or stairs to ride up or down, PgUp/PgDn for any floor. Minimap, current room,
+  floor ULPIN. Arrow keys no longer change floor while walking; the Esc that releases the mouse
+  does not close the building.
+- Fix: "Walk Inside 3D" in the building list needed two clicks (it entered before the selection
+  had updated).
+
+### Verification
+Lint, build and 15 frontend tests pass (4 new: spawn is free, every room has a door, every room
+is reachable on every floor of five building types, walls stop you). Checked in the browser:
+walking, collisions, lift ride, mode switching, Esc; 60 fps on Karle Town Centre (42 floors).
+
+### Status
+Complete.
