@@ -14,7 +14,7 @@ export const CEILING_H = 3.0;     // clear height above the slab
 export const WALL_T = 0.12;       // partition thickness
 export const DOOR_W = 1.1;        // door opening width
 export const DOOR_H = 2.2;        // door opening height
-export const PLAYER_R = 0.3;      // walker radius for collisions
+export const PLAYER_R = 0.25;     // walker radius for collisions (shoulders about 0.5 m)
 
 // Spaces you walk through without walls around them.
 const OPEN_TYPES = new Set([
@@ -310,7 +310,7 @@ function collidersFor(rooms, rects, walls, furniture) {
 
 // Grid flood fill of where the walker can get to from a point.
 const GRID = 0.2;
-function reachMap(colliders, from) {
+export function reachMap(colliders, from) {
   const nx = Math.ceil(PLATE_W / GRID);
   const nz = Math.ceil(PLATE_D / GRID);
   const seen = new Uint8Array(nx * nz);
@@ -352,8 +352,229 @@ function roomReached(rect, reach) {
   return false;
 }
 
+// ── Overlaps in the plan ────────────────────────────────────────────────
+// Some generated plans put two rooms on the same floor area (a room over the
+// housekeeping store, a flat over a staircase). Walls through the middle of
+// a room make parts of it unreachable, so trim rooms apart first. Stairs and
+// lift cores keep their space; otherwise the cut that loses least wins.
+const keepRank = (room) => (isStair(room) || isLiftCore(room) ? 3 : isOpenRoom(room) ? 2 : 1);
+
+function cutsOf(a, b) {
+  // The ways to trim rectangle a so it no longer overlaps b.
+  const out = [];
+  if (b.x0 > a.x0) out.push({ ...a, w: b.x0 - a.x });
+  if (b.x1 < a.x1) out.push({ ...a, x: b.x1, w: a.x + a.w - b.x1 });
+  if (b.z0 > a.z0) out.push({ ...a, d: b.z0 - a.z });
+  if (b.z1 < a.z1) out.push({ ...a, z: b.z1, d: a.z + a.d - b.z1 });
+  return out.filter((r) => r.w > 0.5 && r.d > 0.5);
+}
+
+export function separateRooms(rooms) {
+  const rs = rooms.map((r) => ({ ...r }));
+  const box = (r) => ({ x0: r.x, x1: r.x + r.w, z0: r.z, z1: r.z + r.d });
+  const overlap = (a, b) => {
+    const A = box(a); const B = box(b);
+    return Math.max(0, Math.min(A.x1, B.x1) - Math.max(A.x0, B.x0)) * Math.max(0, Math.min(A.z1, B.z1) - Math.max(A.z0, B.z0));
+  };
+  for (let pass = 0; pass < 4; pass++) {
+    let changed = false;
+    for (let i = 0; i < rs.length; i++) {
+      for (let j = i + 1; j < rs.length; j++) {
+        const a = rs[i]; const b = rs[j];
+        if (!a || !b || overlap(a, b) < 0.05) continue;
+        // Open spaces overlapping each other are just floor.
+        if (isOpenRoom(a) && isOpenRoom(b)) continue;
+        const options = [];
+        if (keepRank(a) <= keepRank(b)) cutsOf({ ...a, ...{ x0: a.x, x1: a.x + a.w, z0: a.z, z1: a.z + a.d } }, box(b)).forEach((r) => options.push({ who: i, r, loss: 1 - (r.w * r.d) / (a.w * a.d) }));
+        if (keepRank(b) <= keepRank(a)) cutsOf({ ...b, ...{ x0: b.x, x1: b.x + b.w, z0: b.z, z1: b.z + b.d } }, box(a)).forEach((r) => options.push({ who: j, r, loss: 1 - (r.w * r.d) / (b.w * b.d) }));
+        options.sort((p, q) => p.loss - q.loss);
+        const best = options[0];
+        if (best) {
+          const { x0: _a, x1: _b, z0: _c, z1: _d, ...clean } = best.r;
+          rs[best.who] = clean;
+        } else {
+          // Nothing sensible to keep of the lower-ranked one: drop it.
+          rs[keepRank(a) < keepRank(b) ? i : j] = null;
+        }
+        changed = true;
+      }
+    }
+    if (!changed) break;
+  }
+  return rs.filter((r) => r && r.w >= 0.8 && r.d >= 0.8);
+}
+
+// ── Inside a flat or hotel room ──────────────────────────────────────────
+// Splits a flat into a living room and kitchen by the front door and a row
+// of bedrooms and bathrooms behind, each with its own door, using the
+// bedroom count in its name ("3BHK"). A hotel room gets an ensuite.
+
+export function bedroomCount(room) {
+  const m = /(\d)\s*-?\s*bhk/i.exec(room.label || '');
+  if (m) return Number(m[1]);
+  if (/penthouse/i.test(room.label || '')) return 3;
+  if (/studio/i.test(room.label || '')) return 0;
+  return room.type === 'apt' ? 2 : 0;
+}
+
+// Local frame of a room seen from its front door: u runs along the door's
+// wall, v goes into the room.
+function frameFor(r, side) {
+  const along = side === 'N' || side === 'S';
+  const L = along ? r.x1 - r.x0 : r.z1 - r.z0;
+  const D = along ? r.z1 - r.z0 : r.x1 - r.x0;
+  const toPlate = (u, v) => {
+    switch (side) {
+      case 'N': return [r.x0 + u, r.z0 + v];
+      case 'S': return [r.x0 + u, r.z1 - v];
+      case 'W': return [r.x0 + v, r.z0 + u];
+      default: return [r.x1 - v, r.z0 + u];
+    }
+  };
+  const box = (u0, u1, v0, v1, y0, y1, extra = {}) => {
+    const [ax, az] = toPlate(u0, v0);
+    const [bx, bz] = toPlate(u1, v1);
+    return { x0: Math.min(ax, bx), x1: Math.max(ax, bx), z0: Math.min(az, bz), z1: Math.max(az, bz), y0, y1, ...extra };
+  };
+  const uOf = (x, z) => (along ? x - r.x0 : z - r.z0);
+  return { L, D, box, toPlate, uOf };
+}
+
+// A wall in the local frame from (u0,v0) to (u1,v1) (one of them constant),
+// with door gaps at the given positions along it.
+function localWall(F, u0, v0, u1, v1, gaps, out, lintels, roomIndex, doorW = 0.95) {
+  const alongU = v0 === v1;
+  const a = alongU ? u0 : v0;
+  const b = alongU ? u1 : v1;
+  const pieces = [];
+  let cur = a;
+  [...gaps].sort((g, h) => g - h).forEach((g) => {
+    const g0 = Math.max(a, g - doorW / 2);
+    const g1 = Math.min(b, g + doorW / 2);
+    if (g0 - cur > 0.05) pieces.push([cur, g0]);
+    if (g1 > g0) lintels.push(alongU
+      ? F.box(g0, g1, v0 - WALL_T / 2, v0 + WALL_T / 2, DOOR_H, CEILING_H, { roomIndex })
+      : F.box(u0 - WALL_T / 2, u0 + WALL_T / 2, g0, g1, DOOR_H, CEILING_H, { roomIndex }));
+    cur = Math.max(cur, g1);
+  });
+  if (b - cur > 0.05) pieces.push([cur, b]);
+  pieces.forEach(([p, q]) => out.push(alongU
+    ? F.box(p, q, v0 - WALL_T / 2, v0 + WALL_T / 2, 0, CEILING_H, { roomIndex })
+    : F.box(u0 - WALL_T / 2, u0 + WALL_T / 2, p, q, 0, CEILING_H, { roomIndex })));
+}
+
+function interiorFor(room, i, r, door) {
+  const F = frameFor(r, door.side);
+  const { L, D } = F;
+  const doorU = F.uOf(door.x, door.z);
+  const walls = []; const lintels = []; const furniture = []; const subRooms = []; const subDoors = [];
+  const put = (u0, u1, v0, v1, h, kind) => furniture.push(F.box(u0, u1, v0, v1, 0, h, { kind, roomIndex: i }));
+  const sub = (u0, u1, v0, v1, label) => subRooms.push({ ...F.box(u0, u1, v0, v1, 0, 0), label, parent: i });
+
+  if (room.type === 'room') {
+    // Hotel room: ensuite by the door, bed against the far wall, desk.
+    if (L < 4 || D < 5) return null;
+    const bw = 2.2; const bd = 2.4;
+    const bathLeft = doorU > L / 2;
+    const [b0, b1] = bathLeft ? [0, bw] : [L - bw, L];
+    const wallU = bathLeft ? b1 : b0;
+    localWall(F, wallU, 0, wallU, bd, [], walls, lintels, i);
+    localWall(F, b0, bd, b1, bd, [(b0 + b1) / 2], walls, lintels, i, 0.85);
+    subDoors.push(F.toPlate((b0 + b1) / 2, bd));
+    sub(b0, b1, 0, bd, 'Ensuite');
+    sub(0, L, bd, D, 'Bedroom');
+    put(bathLeft ? 0.15 : L - 0.75, bathLeft ? 0.75 : L - 0.15, 0.3, 0.9, 0.45, 'toilet');
+    put(bathLeft ? 1.3 : L - 2.05, bathLeft ? 2.05 : L - 1.3, 0.15, 0.65, 0.85, 'basin');
+    put(L / 2 - 0.9, L / 2 + 0.9, D - 2.2, D - 0.15, 0.55, 'bed');
+    put(0.15, 0.75, D - 2.0, D - 1.4, 0.5, 'table');
+    put(L - 0.75, L - 0.15, D - 2.0, D - 1.4, 0.5, 'table');
+    if (D > 6) put(bathLeft ? L - 0.75 : 0.15, bathLeft ? L - 0.15 : 0.75, bd + 0.4, bd + 1.8, 0.75, 'desk');
+    return { walls, lintels, furniture, subRooms, subDoors };
+  }
+
+  // A flat.
+  if (L < 6 || D < 6.4) return null;
+  // Keep the bedroom count from the name; drop the second bathroom before
+  // a bedroom when the flat is narrow.
+  let beds = Math.max(1, bedroomCount(room));
+  let baths = beds >= 2 ? 2 : 1;
+  const BATH_W = 2.0;
+  if ((L - baths * BATH_W) / beds < 2.8) baths = 1;
+  while (beds > 1 && (L - baths * BATH_W) / beds < 2.6) beds--;
+  const fd = Math.max(3.4, Math.min(D - 3.2, D * 0.5)); // living/kitchen depth
+  const bedW = (L - baths * BATH_W) / beds;
+
+  // Back row: Bed 1, Bath 1, Bed 2, ..., Bath 2, Bed n.
+  const row = [];
+  for (let k = 0; k < beds; k++) {
+    row.push({ kind: 'bed', w: bedW, label: k === 0 && beds > 1 ? 'Master Bedroom' : `Bedroom ${k + 1}` });
+    if (k === 0 && baths >= 1) row.push({ kind: 'bath', w: BATH_W, label: beds > 1 ? 'Bathroom (ensuite)' : 'Bathroom' });
+  }
+  if (baths >= 2) row.splice(row.length - 1, 0, { kind: 'bath', w: BATH_W, label: 'Bathroom 2' });
+  let u = 0;
+  const rowGaps = [];
+  row.forEach((seg, k) => {
+    const u0 = u; const u1 = u + seg.w;
+    seg.u0 = u0; seg.u1 = u1;
+    rowGaps.push((u0 + u1) / 2);
+    subDoors.push(F.toPlate((u0 + u1) / 2, fd));
+    if (k > 0) localWall(F, u0, fd, u0, D, [], walls, lintels, i);
+    sub(u0, u1, fd, D, seg.label);
+    u = u1;
+  });
+  localWall(F, 0, fd, L, fd, rowGaps, walls, lintels, i);
+
+  // Furniture in the back row, clear of each door.
+  row.forEach((seg) => {
+    const c = (seg.u0 + seg.u1) / 2;
+    if (seg.kind === 'bed') {
+      const bw = Math.min(1.8, seg.w - 1.2);
+      put(c - bw / 2, c + bw / 2, D - 2.15, D - 0.15, 0.55, 'bed');
+      if (seg.w > 3.2) {
+        put(seg.u0 + 0.12, seg.u0 + 0.6, D - 0.6, D - 0.15, 0.5, 'table');
+        put(seg.u1 - 0.6, seg.u1 - 0.12, D - 0.6, D - 0.15, 0.5, 'table');
+      }
+      // Wardrobe along a side wall, short of the door.
+      // (ends well short of the bed so the floor beside the bed stays open).
+      const wEnd = Math.min(D - 2.15 - 0.85, fd + 2.4);
+      if (wEnd - (fd + 1.2) > 0.6) put(seg.u0 + 0.12, seg.u0 + 0.72, fd + 1.2, wEnd, 2.1, 'cabinet');
+    } else {
+      put(seg.u0 + 0.12, seg.u0 + 0.62, D - 0.8, D - 0.15, 0.45, 'toilet');
+      put(seg.u1 - 0.62, seg.u1 - 0.12, D - 1.1, D - 0.15, 0.06, 'shower');
+      put(seg.u1 - 0.55, seg.u1 - 0.12, fd + 1.0, fd + 1.6, 0.85, 'basin');
+    }
+  });
+
+  // Front: kitchen at the end away from the front door, living room by it.
+  const KW = L >= 9 ? 3.0 : 2.4;
+  const kitchenRight = doorU < L / 2;
+  const [k0, k1] = kitchenRight ? [L - KW, L] : [0, KW];
+  const doorClear = doorU < k0 - 1 || doorU > k1 + 1;
+  if (doorClear) {
+    const wu = kitchenRight ? k0 : k1;
+    // Partition with a wide opening towards the bedrooms.
+    localWall(F, wu, 0, wu, fd, [fd - 0.95], walls, lintels, i, 1.3);
+  }
+  sub(k0, k1, 0, fd, 'Kitchen');
+  sub(kitchenRight ? 0 : k1, kitchenRight ? k0 : L, 0, fd, 'Living / Dining');
+  const outer = kitchenRight ? [L - 0.72, L - 0.12] : [0.12, 0.72];
+  put(outer[0], outer[1], 0.15, Math.max(1, fd - 1.5), 0.92, 'counter');
+  put(kitchenRight ? k0 + 0.2 : k1 - 0.9, kitchenRight ? k0 + 0.9 : k1 - 0.2, 0.15, 0.85, 1.85, 'fridge');
+  // Living: sofa against the front wall away from the door, low table, TV.
+  const lu0 = kitchenRight ? 0 : k1; const lu1 = kitchenRight ? k0 : L;
+  const away = doorU < (lu0 + lu1) / 2 ? lu1 : lu0;
+  const sofaW = Math.min(2.4, (lu1 - lu0) * 0.45);
+  const su0 = away === lu1 ? lu1 - sofaW - 0.3 : lu0 + 0.3;
+  if (Math.abs(doorU - (su0 + sofaW / 2)) > sofaW / 2 + 1.0) {
+    put(su0, su0 + sofaW, 0.15, 1.05, 0.8, 'sofa');
+    if (fd > 4.2) put(su0 + 0.3, su0 + sofaW - 0.3, 1.45, 2.0, 0.42, 'table');
+  }
+  return { walls, lintels, furniture, subRooms, subDoors };
+}
+
 // Build everything for one floor.
-export function buildWalkLayout(rooms = []) {
+export function buildWalkLayout(planRooms = []) {
+  const rooms = separateRooms(planRooms);
   const rects = rooms.map(rectOf);
   const doors = []; // { roomIndex, side, t, x, z }
   const gapsByRoomSide = new Map(); // `${i}:${side}` -> [t...]
@@ -382,6 +603,7 @@ export function buildWalkLayout(rooms = []) {
   const steps = [];
   rooms.forEach((room, i) => {
     if (isStair(room)) { steps.push(...stairSteps(rects[i]).map((s) => ({ ...s, roomIndex: i }))); return; }
+    if (room.type === 'apt' || room.type === 'room') return; // furnished with its interior below
     const door = doors.find((d) => d.roomIndex === i) || null;
     furnitureFor(room, rects[i], door)
       .filter((f) => !rects.some((r, j) => isStair(rooms[j]) && f.x1 > r.x0 && f.x0 < r.x1 && f.z1 > r.z0 && f.z0 < r.z1))
@@ -423,6 +645,32 @@ export function buildWalkLayout(rooms = []) {
     }
   }
 
+  // Flats and hotel rooms: split into rooms now that their front doors are
+  // fixed. One that cannot be split keeps simple furniture.
+  const subRooms = [];
+  rooms.forEach((room, i) => {
+    if (room.type !== 'apt' && room.type !== 'room') return;
+    const door = doors.find((d) => d.roomIndex === i) || null;
+    const inside = door ? interiorFor(room, i, rects[i], door) : null;
+    if (!inside) {
+      furnitureFor(room, rects[i], door).forEach((f) => furniture.push({ ...f, roomIndex: i }));
+      return;
+    }
+    // Keep the room's other doors (added for reachability) clear too.
+    const otherDoors = doors.filter((d) => d.roomIndex === i && d !== door);
+    const clearOf = [...inside.subDoors, ...otherDoors.map((d) => [d.x, d.z]), [door.x, door.z]];
+    const fits = (f) => clearOf.every(([dx, dz]) => {
+      const nx = Math.max(f.x0, Math.min(dx, f.x1));
+      const nz = Math.max(f.z0, Math.min(dz, f.z1));
+      return Math.hypot(nx - dx, nz - dz) > 0.9;
+    });
+    parts.walls.push(...inside.walls);
+    parts.lintels.push(...inside.lintels);
+    furniture.push(...inside.furniture.filter(fits));
+    subRooms.push(...inside.subRooms);
+  });
+  colliders = collidersFor(rooms, rects, parts.walls, furniture);
+
   // Where you arrive when you climb a staircase from the floor below: just
   // outside its open side, by the bottom step, facing up the flight.
   const stairs = [];
@@ -439,7 +687,7 @@ export function buildWalkLayout(rooms = []) {
     stairs.push({ roomIndex: i, label: room.label, alongZ, entry: { x: ex, z: ez }, yaw: alongZ ? Math.PI : -Math.PI / 2 });
   });
 
-  return { rooms, rects, doors, ...parts, furniture, steps, stairs, colliders, spawn };
+  return { rooms, rects, doors, ...parts, furniture, steps, stairs, subRooms, colliders, spawn };
 }
 
 // True when standing on the top tread of a flight (time to arrive upstairs).
@@ -455,11 +703,33 @@ export function collides(colliders, x, z, r = PLAYER_R) {
 }
 
 // Move with wall sliding: try the full step, then each axis on its own.
+// Pressing into the end of a wall (a door jamb) nudges you sideways around
+// it, so you are funnelled through doorways instead of stopping dead.
 export function moveWithCollisions(colliders, x, z, dx, dz) {
   if (!collides(colliders, x + dx, z + dz)) return [x + dx, z + dz];
-  if (!collides(colliders, x + dx, z)) return [x + dx, z];
-  if (!collides(colliders, x, z + dz)) return [x, z + dz];
-  return [x, z];
+  // (A zero component is not a slide: it would leave you standing still.)
+  const xOnly = Math.abs(dx) > 1e-6 && !collides(colliders, x + dx, z);
+  const zOnly = Math.abs(dz) > 1e-6 && !collides(colliders, x, z + dz);
+  // Slide along the wall in whichever direction keeps most of the move.
+  if (xOnly && (!zOnly || Math.abs(dx) >= Math.abs(dz))) return [x + dx, z];
+  if (zOnly) return [x, z + dz];
+  // Blocked both ways: if what stops you ends close by (a door jamb), step
+  // sideways towards that end; a long flat wall just stops you.
+  const len = Math.hypot(dx, dz);
+  const alongZ = Math.abs(dz) >= Math.abs(dx);
+  const tx = x + dx; const tz = z + dz;
+  const r = PLAYER_R;
+  const blocker = colliders.find((c) => tx + r > c.x0 && tx - r < c.x1 && tz + r > c.z0 && tz - r < c.z1);
+  if (!blocker) return [x, z];
+  const p = alongZ ? x : z;
+  const lo = (alongZ ? blocker.x0 : blocker.z0) - r;
+  const hi = (alongZ ? blocker.x1 : blocker.z1) + r;
+  const toLo = p - lo; const toHi = hi - p;
+  if (Math.min(toLo, toHi) > 0.45) return [x, z];
+  const step = Math.min(len, Math.min(toLo, toHi) + 0.01) * (toLo < toHi ? -1 : 1);
+  const nx = alongZ ? x + step : x;
+  const nz = alongZ ? z : z + step;
+  return collides(colliders, nx, nz) ? [x, z] : [nx, nz];
 }
 
 // The nearest free spot to (x, z), searching outward in rings.
@@ -498,6 +768,11 @@ export function roomAt(layout, x, z) {
     if (x >= r.x0 && x <= r.x1 && z >= r.z0 && z <= r.z1) return i;
   }
   return -1;
+}
+
+// The room inside a flat or hotel room (bedroom, kitchen...) at a point.
+export function subRoomAt(layout, x, z) {
+  return (layout.subRooms || []).find((q) => x >= q.x0 && x <= q.x1 && z >= q.z0 && z <= q.z1) || null;
 }
 
 // Within reach of a lift or staircase (to change floors with E / Q).

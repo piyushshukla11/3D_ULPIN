@@ -3758,3 +3758,42 @@ order, climbing floor 1 -> 2, and stepping off a flight sideways.
 
 ### Status
 Complete.
+
+## Entry 0111 — 2026-12-10 IST
+
+### Request
+Travel the whole floor by hand and fix every part you cannot reach; where a flat says 3BHK (or
+similar), actually build the rooms.
+
+### Found
+- The generated plans overlap rooms: hotel Room x05/x10 over Housekeeping (its wall ran through
+  the room's door, so both rooms were sealed), flats over the lift core and staircase.
+- North flats on residential floors ended 0.5 m short of the core, leaving a slot nobody fits
+  through, so Apt xB had no usable entrance.
+- Walking straight into a door jamb stopped you dead (a zero sideways slide counted as a move).
+- A wardrobe boxed in the floor beside the bed.
+
+### Changes
+- walkLayout: overlapping rooms are trimmed apart (stairs and lift cores keep their space, then the
+  cut that loses least); walls of other rooms never cross a staircase.
+- Flats are split by their name: living/dining and kitchen by the front door, then a row of
+  bedrooms (Master Bedroom, Bedroom 2, ...) and bathrooms behind, each with its own door and
+  furniture (beds, bedside tables, wardrobes, WC, basin, shower, counter, fridge, sofa). 3BHK = 3
+  bedrooms, Penthouse = 3; a narrow flat drops its second bathroom before a bedroom. Hotel rooms
+  get an ensuite. The HUD shows e.g. "Apt 2A — 3BHK · Master Bedroom", names hang in each room and
+  the flat's name over its front door.
+- Movement: walking into a jamb slides you into the doorway; walker 0.5 m wide.
+- floorLayouts: a 1 m lobby corridor in front of the north flats (flats 0.5 m shallower); hotel
+  rooms 5.6 m wide so they clear the service rooms.
+
+### Verification
+- New tests over every distinct floor plan of every building in the app plus extra floor types
+  (8 plans): no standable area out of reach; a frame-by-frame walk with the app's movement code
+  gets into all 123 rooms and flat rooms; flats have the bedrooms their names promise, plus
+  kitchen, living and bathroom, all reachable; hotel rooms have an ensuite; jamb sliding.
+  21 frontend tests, lint and build pass.
+- In the browser, steering with real key presses: Karle Town Centre floor 2 reached 39/39
+  places, The Leela Palace Hotel floor 1 reached 23/23.
+
+### Status
+Complete.

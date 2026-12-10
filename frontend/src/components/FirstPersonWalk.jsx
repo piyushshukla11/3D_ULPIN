@@ -5,7 +5,7 @@ import { floorMeta, getFloorRooms, typeColor } from '../utils/floorLayouts.js';
 import { getFloorULPIN } from '../utils/ulpinGenerator.js';
 import {
   PLATE_W, PLATE_D, STOREY_H, SLAB_T, CEILING_H, DOOR_H,
-  buildWalkLayout, moveWithCollisions, nearestFree, roomAt, nearVertical, stepHeightAt, atStairTop, isLiftCore,
+  buildWalkLayout, collides, moveWithCollisions, nearestFree, roomAt, subRoomAt, nearVertical, stepHeightAt, atStairTop, isLiftCore,
 } from '../utils/walkLayout.js';
 
 // First-person walk through a building, floor by floor. Same look as the
@@ -92,7 +92,7 @@ function labelSprite(text, color) {
 const FURNITURE_TINT = {
   bed: '#e2e8f0', sofa: '#c4b5fd', table: '#f8fafc', counter: '#cbd5e1', desk: '#e0f2fe',
   chair: '#94a3b8', reception: '#67e8f9', machine: '#6ee7b7', car: '#7dd3fc', cabinet: '#94a3b8',
-  partition: null, water: '#0ea5e9',
+  partition: null, water: '#0ea5e9', toilet: '#f8fafc', basin: '#e0f2fe', shower: '#7dd3fc', fridge: '#cbd5e1',
 };
 
 // One storey: slab-top pads, walls, lintels, furniture, stairs, lift doors,
@@ -155,12 +155,26 @@ function buildStorey(layout, fi, near) {
     const lamp = new THREE.PointLight(0xbae6fd, 1.6, 26, 1.4);
     lamp.position.set(0, y + CEILING_H - 0.3, 0);
     group.add(lamp);
-    // Room names hanging just below the ceiling.
+    // Room names hanging just below the ceiling. A flat split into rooms
+    // gets its name over the front door and a name in each room.
+    const split = new Set(layout.subRooms.map((q) => q.parent));
     layout.rooms.forEach((room, i) => {
       const r = layout.rects[i];
       if ((r.x1 - r.x0) * (r.z1 - r.z0) < 6) return;
       const s = labelSprite(room.label, room.color || typeColor(room.type));
-      s.position.set(wx((r.x0 + r.x1) / 2), y + DOOR_H + 0.35, wz((r.z0 + r.z1) / 2));
+      const door = split.has(i) && layout.doors.find((d) => d.roomIndex === i);
+      if (door) {
+        const out = { N: [0, -0.35], S: [0, 0.35], W: [-0.35, 0], E: [0.35, 0] }[door.side];
+        s.position.set(wx(door.x + out[0]), y + DOOR_H + 0.3, wz(door.z + out[1]));
+      } else {
+        s.position.set(wx((r.x0 + r.x1) / 2), y + DOOR_H + 0.35, wz((r.z0 + r.z1) / 2));
+      }
+      group.add(s);
+    });
+    layout.subRooms.forEach((q) => {
+      const parent = layout.rooms[q.parent];
+      const s = labelSprite(q.label, parent.color || typeColor(parent.type));
+      s.position.set(wx((q.x0 + q.x1) / 2), y + DOOR_H + 0.2, wz((q.z0 + q.z1) / 2));
       group.add(s);
     });
   }
@@ -490,7 +504,9 @@ export default function FirstPersonWalk({ building, floors, totalFloors, clamped
       if (now - hudTick > 150) {
         hudTick = now;
         const ri = roomAt(layout, p.x, p.z);
-        const room = ri >= 0 ? layout.rooms[ri] : null;
+        const base = ri >= 0 ? layout.rooms[ri] : null;
+        const part = subRoomAt(layout, p.x, p.z);
+        const room = base && part ? { ...base, label: `${base.label} · ${part.label}`, area: Math.round((part.x1 - part.x0) * (part.z1 - part.z0)) } : base;
         const near = nearVertical(layout, p.x, p.z);
         const prev = hudRef.current;
         if ((prev.room?.label || null) !== (room?.label || null) || (prev.near?.label || null) !== (near?.label || null)) {
@@ -502,7 +518,17 @@ export default function FirstPersonWalk({ building, floors, totalFloors, clamped
 
     // Dev-only handle for browser tests (where you are, this floor's layout).
     if (import.meta.env?.DEV) {
-      window.__WALK__ = { player: player.current, layout: () => layoutFor(floorRef.current), floor: () => floorRef.current };
+      window.__WALK__ = {
+        player: player.current,
+        layout: () => layoutFor(floorRef.current),
+        floor: () => floorRef.current,
+        // Blocked cells of the current floor on a 0.25 m grid, for test scripts that plan walks.
+        grid: () => {
+          const l = layoutFor(floorRef.current); const out = [];
+          for (let z = 0.125; z < PLATE_D; z += 0.25) { let row = ''; for (let x = 0.125; x < PLATE_W; x += 0.25) row += collides(l.colliders, x, z) ? '#' : '.'; out.push(row); }
+          return out;
+        },
+      };
     }
 
     const storeys = storeyRef.current;
