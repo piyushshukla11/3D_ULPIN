@@ -2,16 +2,37 @@
 import { useMemo } from 'react';
 
 const LAYER_DEFS = [
-  { id: 'google3d',   label: 'Google Photorealistic 3D', icon: '◒', tag: 'MESH',   desc: 'Global photogrammetric 3D tile mesh', color: '#e5e5e5' },
-  { id: 'tileset3d',  label: '3D Buildings (LoD2 Geometry)', icon: '◈', tag: 'LOD2',   desc: 'OpenStreetMap & municipal LoD2 geometry', color: '#f59e0b' },
-  { id: 'parcels',    label: 'NAKSHA Cadastral Parcels (Class S)', icon: '◻', tag: 'DoLR',   desc: '2D cadastre plots & statutory tolerance anchors', color: '#10b981' },
-  { id: 'buildings',  label: 'LiDAR Envelopes (Class B)', icon: '⬡', tag: 'LiDAR',  desc: 'Airborne LiDAR (E1) extruded envelopes & ULPIN tags', color: '#ffffff' },
-  { id: 'volumes',    label: 'Vertical Storey Slabs (Class L)', icon: '⬢', tag: 'STRATA', desc: 'Volumetric storey plates & strata division bands', color: '#b3b3b3' },
-  { id: 'interior',   label: 'BIM Interior Layout (Class U & C)', icon: '◫', tag: 'openBIM',desc: 'As-built BIM units, corridors & stairwells', color: '#e5e5e5' },
-  { id: 'underground',label: 'Subterranean & Utilities (Class T & I)', icon: '⊗', tag: 'GPR',   desc: 'Deep metro tunnels & underground utility networks', color: '#686868' },
-  { id: 'surveys',    label: 'Drone Surveys (Orthophoto & Mesh)', icon: '◩', tag: 'UAV', desc: 'Your photogrammetry results: orthophoto drape and 3D mesh', color: '#e5e5e5' },
-  { id: 'shadows',    label: 'Sun & Shadow Analysis',    icon: '○', tag: 'SOLAR', desc: 'Real-time solar path & volumetric shadowing', color: '#facc15' },
+  { id: 'google3d',    label: 'Photorealistic 3D Mesh',  tag: 'Google', desc: 'Global photogrammetric 3D tiles' },
+  { id: 'tileset3d',   label: '3D Buildings',            tag: 'LoD2',   desc: 'OpenStreetMap and municipal LoD2 geometry' },
+  { id: 'parcels',     label: 'Cadastral Parcels',       tag: 'DoLR',   desc: 'NAKSHA plots (Class S) and tolerance anchors' },
+  { id: 'buildings',   label: 'Building Envelopes',      tag: 'LiDAR',  desc: 'Airborne LiDAR envelopes (Class B) with ULPIN tags' },
+  { id: 'volumes',     label: 'Storey Slabs',            tag: 'Strata', desc: 'Volumetric storey plates (Class L)' },
+  { id: 'interior',    label: 'BIM Interiors',           tag: 'IFC',    desc: 'Units, corridors and stairwells (Class U and C)' },
+  { id: 'underground', label: 'Underground & Utilities', tag: 'GPR',    desc: 'Metro tunnels and utility networks (Class T and I)' },
+  { id: 'surveys',     label: 'Drone Surveys',           tag: 'UAV',    desc: 'Your orthophotos and 3D meshes' },
+  { id: 'shadows',     label: 'Sun & Shadow',            tag: 'Solar',  desc: 'Solar path and shadow casting' },
 ];
+
+// Line icons, one per layer (24 px grid, drawn with currentColor).
+const LAYER_ICON_PATHS = {
+  google3d:    'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z',
+  tileset3d:   'M4 21V9l5-3v15M9 21V4l6 3v14M15 21v-9l5 2v7M3 21h18',
+  parcels:     'M4 4h16v16H4zM4 12h16M12 4v16',
+  buildings:   'M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zM12 12l8-4.5M12 12v9M12 12L4 7.5',
+  volumes:     'M12 4l9 4-9 4-9-4 9-4zM3 12l9 4 9-4M3 16l9 4 9-4',
+  interior:    'M4 4h16v16H4zM4 10h7v10M11 4v3M15 10h5M15 10v4',
+  underground: 'M3 20h18M5 20v-5a7 7 0 0 1 14 0v5M9 20v-4a3 3 0 0 1 6 0v4',
+  surveys:     'M12 9v6M9 12h6M5 5h3M16 5h3M5 19h3M16 19h3M6.5 5v3M17.5 5v3M6.5 16v3M17.5 16v3M8 8l2.5 2.5M16 8l-2.5 2.5M8 16l2.5-2.5M16 16l-2.5-2.5',
+  shadows:     'M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4',
+};
+
+function LayerIcon({ id }) {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={LAYER_ICON_PATHS[id]} />
+    </svg>
+  );
+}
 
 export default function LayerPanel({
   layers = {},
@@ -127,11 +148,11 @@ export default function LayerPanel({
                 htmlFor={`layer-toggle-${l.id}`}
               >
                 <div className="lp-layer-info">
-                  <span className="lp-layer-icon" style={{ color: l.color }}>{l.icon}</span>
+                  <span className="lp-layer-icon"><LayerIcon id={l.id} /></span>
                   <div style={{ minWidth: 0, flex: 1 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                       <span className="lp-layer-label">{l.label}</span>
-                      <span className="lp-tag" style={{ color: l.color, borderColor: `${l.color}40`, background: `${l.color}15` }}>
+                      <span className="lp-tag">
                         {l.tag}
                       </span>
                     </div>
@@ -165,10 +186,10 @@ export default function LayerPanel({
 
         <div className="lp-city-grid">
           {[
-            { id: 'bengaluru', name: 'Bengaluru', code: 'BLR', desc: 'Urban High-Rise Cadastre', color: '#ffffff' },
-            { id: 'mumbai',    name: 'Mumbai',    code: 'BOM', desc: 'Vertical Density & Podiums', color: '#a8a8a8' },
-            { id: 'netherlands', name: 'Rotterdam (NL)', code: 'RTM', desc: 'BAG 3D & AHN4 LiDAR', color: '#f59e0b' },
-            { id: 'singapore', name: 'Singapore', code: 'SIN', desc: 'Strata Benchmarks & Caverns', color: '#c2c2c2' },
+            { id: 'bengaluru', name: 'Bengaluru', code: 'BLR', desc: 'Urban High-Rise Cadastre' },
+            { id: 'mumbai',    name: 'Mumbai',    code: 'BOM', desc: 'Vertical Density & Podiums' },
+            { id: 'netherlands', name: 'Rotterdam (NL)', code: 'RTM', desc: 'BAG 3D & AHN4 LiDAR' },
+            { id: 'singapore', name: 'Singapore', code: 'SIN', desc: 'Strata Benchmarks & Caverns' },
           ].map(city => (
             <button
               key={city.id}
@@ -177,7 +198,7 @@ export default function LayerPanel({
               title={`Fly to ${city.name}`}
             >
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
-                <span className="lp-pilot-code" style={{ color: city.color }}>{city.code}</span>
+                <span className="lp-pilot-code">{city.code}</span>
                 <span className="lp-pilot-name">{city.name}</span>
               </div>
               <div className="lp-pilot-desc">{city.desc}</div>
@@ -200,11 +221,11 @@ export default function LayerPanel({
                 <div className="lp-stat-lbl">Structures</div>
               </div>
               <div className="lp-stat-card">
-                <div className="lp-stat-val" style={{ color: '#34d399' }}>{stats.valid}</div>
+                <div className="lp-stat-val" style={{ color: '#e5e5e5' }}>{stats.valid}</div>
                 <div className="lp-stat-lbl">VALID</div>
               </div>
               <div className="lp-stat-card">
-                <div className="lp-stat-val" style={{ color: '#fbbf24' }}>{stats.review}</div>
+                <div className="lp-stat-val" style={{ color: '#e5e5e5' }}>{stats.review}</div>
                 <div className="lp-stat-lbl">REVIEW</div>
               </div>
               <div className="lp-stat-card">
@@ -216,9 +237,9 @@ export default function LayerPanel({
             {/* Validation bar */}
             <div style={{ marginTop: '10px' }}>
               <div className="lp-val-bar">
-                <div className="lp-val-fill" style={{ width: `${(stats.valid / stats.total) * 100}%`, background: '#34d399' }} />
-                <div className="lp-val-fill" style={{ width: `${(stats.review / stats.total) * 100}%`, background: '#fbbf24' }} />
-                <div className="lp-val-fill" style={{ width: `${(stats.invalid / stats.total) * 100}%`, background: '#ef4444' }} />
+                <div className="lp-val-fill" style={{ width: `${(stats.valid / stats.total) * 100}%`, background: '#e5e5e5' }} />
+                <div className="lp-val-fill" style={{ width: `${(stats.review / stats.total) * 100}%`, background: '#737373' }} />
+                <div className="lp-val-fill" style={{ width: `${(stats.invalid / stats.total) * 100}%`, background: '#404040' }} />
               </div>
               <div className="lp-val-legend">
                 <span><span className="lp-dot" style={{ background: '#34d399' }} />Valid</span>
@@ -237,23 +258,23 @@ export default function LayerPanel({
         <div className="lp-evidence-list">
           <div className="lp-evidence-row">
             <span>NAKSHA 5% Precedent</span>
-            <span className="lp-evidence-mono" style={{ color: '#34d399' }}>2σ_c = 0.34m</span>
+            <span className="lp-evidence-mono">2σ_c = 0.34m</span>
           </div>
           <div className="lp-evidence-row">
             <span>Airborne LiDAR (E1)</span>
-            <span className="lp-evidence-mono" style={{ color: '#e5e5e5' }}>KPConv / U-Net</span>
+            <span className="lp-evidence-mono">KPConv / U-Net</span>
           </div>
           <div className="lp-evidence-row">
             <span>BIM / As-Built (E4)</span>
-            <span className="lp-evidence-mono" style={{ color: '#d4d4d4' }}>IFC 4.3 Space</span>
+            <span className="lp-evidence-mono">IFC 4.3 Space</span>
           </div>
           <div className="lp-evidence-row">
             <span>SoI CORS Covariance</span>
-            <span className="lp-evidence-mono" style={{ color: '#f59e0b' }}>σ_xy: 2.4cm</span>
+            <span className="lp-evidence-mono">σ_xy: 2.4cm</span>
           </div>
           <div className="lp-evidence-row">
             <span>Subsurface GPR (E5)</span>
-            <span className="lp-evidence-mono" style={{ color: '#686868' }}>Tunnels & Drains</span>
+            <span className="lp-evidence-mono">Tunnels & Drains</span>
           </div>
         </div>
       </div>
@@ -443,11 +464,13 @@ export default function LayerPanel({
         }
 
         .lp-layer-icon {
-          font-size: 15px;
           width: 18px;
-          text-align: center;
+          display: inline-flex;
+          justify-content: center;
           flex-shrink: 0;
+          color: #a1a1aa;
         }
+        .lp-toggle-row--active .lp-layer-icon { color: #f4f4f5; }
 
         .lp-layer-label {
           font-size: 12px;
@@ -460,12 +483,14 @@ export default function LayerPanel({
 
         .lp-tag {
           font-size: 8.5px;
-          font-weight: 700;
+          font-weight: 600;
           padding: 0.5px 4px;
           border-radius: 3px;
-          border: 1px solid transparent;
+          border: 1px solid #3f3f46;
+          color: #a1a1aa;
           text-transform: uppercase;
           letter-spacing: 0.4px;
+          flex-shrink: 0;
         }
 
         .lp-layer-desc {
@@ -565,6 +590,7 @@ export default function LayerPanel({
           font-family: monospace;
           font-size: 9.5px;
           font-weight: 700;
+          color: #a1a1aa;
         }
 
         .lp-pilot-name {
@@ -665,6 +691,7 @@ export default function LayerPanel({
           font-family: monospace;
           font-size: 10px;
           font-weight: 600;
+          color: #d4d4d8;
         }
       `}</style>
     </aside>

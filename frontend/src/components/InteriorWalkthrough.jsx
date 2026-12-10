@@ -292,7 +292,7 @@ export default function InteriorWalkthrough({ building, currentFloorIdx, onFloor
                 <polyline points="2 17 12 22 22 17"/>
                 <polyline points="2 12 12 17 22 12"/>
               </svg>
-              <span>🏢 Whole Building 3D Dissection</span>
+              <span>Whole Building 3D</span>
             </button>
           </div>
 
@@ -372,7 +372,7 @@ export default function InteriorWalkthrough({ building, currentFloorIdx, onFloor
               <div style={{
                 position:'absolute', top:-22, left:'50%', transform:'translateX(-50%)',
                 fontSize:9, fontWeight:800, color:`${accentClr}70`, letterSpacing:'1px',
-              }}>▲ N</div>
+              }}>N</div>
             </div>
           </div>
 
@@ -628,7 +628,6 @@ export default function InteriorWalkthrough({ building, currentFloorIdx, onFloor
 
           {/* Current floor readout */}
           <div className={`ihud-floor-display ${animating ? 'floor-animating' : ''}`}>
-            <div className="ihud-floor-icon" style={{ color: meta?.color }}>{meta?.icon}</div>
             <div className="ihud-floor-info">
               <div className="ihud-floor-label">{currentFloor?.label || `Floor ${clampedIdx + 1}`}</div>
               <div className="ihud-floor-type" style={{ color: meta?.color }}>{meta?.type}</div>
@@ -657,7 +656,7 @@ export default function InteriorWalkthrough({ building, currentFloorIdx, onFloor
                     3D Floor ULPIN (Class L)
                   </span>
                   <span style={{ fontSize: 10, color: '#e5e5e5', fontFamily: "'JetBrains Mono', monospace", fontWeight: 700, letterSpacing: '0.2px' }}>
-                    🔑 {currentFloor?.ulpin || currentFloor?.canonical_rid || getFloorULPIN(building, clampedIdx)}
+                    {currentFloor?.ulpin || currentFloor?.canonical_rid || getFloorULPIN(building, clampedIdx)}
                   </span>
                 </div>
                 <button
@@ -756,7 +755,7 @@ export default function InteriorWalkthrough({ building, currentFloorIdx, onFloor
                     onClick={goUp}
                     disabled={clampedIdx >= totalFloors - 1}
                     title="Go up one floor (↑)"
-                  >▲</button>
+                  ><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="6 15 12 9 18 15" /></svg></button>
 
                   <div className="ihud-shaft">
                     <div className="ihud-shaft-track">
@@ -787,7 +786,7 @@ export default function InteriorWalkthrough({ building, currentFloorIdx, onFloor
                     onClick={goDown}
                     disabled={clampedIdx <= 0}
                     title="Go down one floor (↓)"
-                  >▼</button>
+                  ><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9" /></svg></button>
                 </div>
 
                 {/* Collapsible full floor list */}
@@ -807,7 +806,6 @@ export default function InteriorWalkthrough({ building, currentFloorIdx, onFloor
                             style={fi === clampedIdx ? { borderColor: fm.color, color: fm.color } : {}}
                             onClick={() => doFloorChange(fi)}
                           >
-                            <span>{fm.icon}</span>
                             <span className="ihud-fi-label">{f.label}</span>
                             <span className="ihud-fi-elev">{(floorH * fi).toFixed(0)}m</span>
                           </button>
@@ -1085,7 +1083,6 @@ export default function InteriorWalkthrough({ building, currentFloorIdx, onFloor
           transition: all 0.25s;
         }
         .floor-animating { transform: translateY(-3px); opacity: 0.6; }
-        .ihud-floor-icon { font-size: 26px; flex-shrink: 0; filter: drop-shadow(0 0 6px currentColor); }
         .ihud-floor-info { flex: 1; min-width: 0; }
         .ihud-floor-label { font-size: 14px; font-weight: 700; color: #f5f5f5; letter-spacing: -0.2px; }
         .ihud-floor-type { font-size: 11px; font-weight: 600; letter-spacing: 0.3px; text-transform: uppercase; margin-top: 1px; }

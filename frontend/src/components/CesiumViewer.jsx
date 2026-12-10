@@ -132,69 +132,6 @@ function preloadPilotCities(viewer, baseLayer) {
   } catch {}
 }
 
-// ── Pre-Warm City Views: Silent camera cycling behind landing page ────────────
-// After Google 3D tiles initialize, this function silently positions the camera
-// at each pilot city for ~2s to force Cesium to download city-level 3D mesh tiles
-// and high-res imagery. The landing page (z-index 90) covers the Cesium viewer
-// (z-index 1), so the user sees nothing. After warming all 4 cities, the camera
-// returns to orbit. Result: when the user enters a city, tiles are already cached.
-// Accepts an optional cityRef to bail out if the user navigates to a city mid-warm.
-function preWarmCityViews(viewer, cityRef, mountTimeRef) {
-  if (!Q.prewarm) return;
-  if (!viewer || viewer.isDestroyed()) return;
-  // Skip if the user selected a city within the first 2 s of mounting
-  if (mountTimeRef && performance.now() - mountTimeRef.current < 2000 && cityRef?.current) return;
-
-  const cities = Object.keys(CITY_POSITIONS);
-  let idx = 0;
-  const DWELL_MS = 2200; // ms at each city to allow tile requests to fire
-
-  function warmNext() {
-    // Bail out if user has already selected a city (landing page dismissed)
-    if (cityRef?.current) return;
-    if (idx >= cities.length || viewer.isDestroyed()) {
-      // All cities warmed — return camera to orbit view
-      if (!cityRef?.current) {
-        try {
-          viewer.camera.setView({
-            destination: Cartesian3.fromDegrees(75.0, 19.0, 12500000),
-            orientation: {
-              heading: 0,
-              pitch: CesiumMath.toRadians(-89.9),
-              roll: 0,
-            },
-          });
-        } catch {}
-      }
-      return;
-    }
-
-    const cityKey = cities[idx];
-    const pos = CITY_POSITIONS[cityKey];
-    if (!pos) { idx++; warmNext(); return; }
-
-    try {
-      // Instantly jump camera to city viewpoint (no animation — invisible behind landing page)
-      viewer.camera.setView({
-        destination: Cartesian3.fromDegrees(pos.lon, pos.lat, pos.height),
-        orientation: {
-          heading: CesiumMath.toRadians(pos.headingDeg ?? 0),
-          pitch:   CesiumMath.toRadians(pos.pitchDeg   ?? -24),
-          roll:    0,
-        },
-      });
-      // Force a render frame to trigger tile requests at this position
-      viewer.scene.requestRender();
-    } catch {}
-
-    idx++;
-    setTimeout(warmNext, DWELL_MS);
-  }
-
-  // Start warming after a brief delay to let Google 3D tiles finish initializing
-  setTimeout(warmNext, 800);
-}
-
 // ── Deterministic hash from string ───────────────────────────────────────────
 function strHash(s) {
   let h = 0;
@@ -651,9 +588,8 @@ function addBuildingEntities(viewer, b, { isSelected, currentFloorIdx, layers })
         // ── Cadastral Identifier Label: Name + 3D ULPIN / RID ──────────
         if (layers.buildings) {
           const ulpinCode = b.canonical_rid || b.ulpin || b.prototype_3d_id || 'ULPIN-CADASTRE';
-          const statusBadge = b.validation_status === 'VALID' ? '●' : '▲';
           const labelText = isSelected
-            ? `${b.name}\n${ulpinCode}\n${isUnderground ? `Subsurface · -${absH.toFixed(0)}m` : `↑ ${absH.toFixed(0)}m · ${b.floor_count}F · [${statusBadge} ${b.validation_status}]`}`
+            ? `${b.name}\n${ulpinCode}\n${isUnderground ? `Subsurface · -${absH.toFixed(0)}m` : `${absH.toFixed(0)} m · ${b.floor_count} floors · ${b.validation_status}`}`
             : `${b.name}\n${ulpinCode}`;
 
           const labelHeight = isUnderground ? 6 : absH + 8;
@@ -746,14 +682,13 @@ function removeSurveyFromViewer(viewer, entry) {
 export default function CesiumViewer({
   city, flyTimestamp, buildings, parcels = [], allBuildings, allParcels = [], layers, selectedBuilding, onBuildingClick, onCitySelect, _explodedFloor,
   onFlyToFloorReady, interiorMode, currentFloorIdx = 0, onCameraControlsReady,
-  quality, paused = false, surveys = [],
+  quality, paused = false, surveys = [], prewarm = false,
 }) {
   const containerRef         = useRef(null);
   const viewerRef            = useRef(null);
   const entityMapRef         = useRef({});
   const googleOkRef          = useRef(null); // null = loading, true = ok, false = failed
   const googleInitRef        = useRef(null); // starts the Google tileset on demand
-  const mountTimeRef         = useRef(0); // set to performance.now() on mount for prewarm guard
   // Latest props mirrored into refs so effects can read them without re-running
   const layersRef            = useRef(layers);
   const selectedIdRef        = useRef(selectedBuilding?.building_id ?? null);
@@ -805,6 +740,8 @@ export default function CesiumViewer({
   // Uses preRender-loop frame-by-frame animation for ZERO phase-break stutters.
   // A single continuous animation drives the camera along a bezier altitude arc
   // with no chained flyTo callbacks and no 1-frame pauses between phases.
+  const prewarmRef = useRef(prewarm);
+  useEffect(() => { prewarmRef.current = prewarm; }, [prewarm]);
   const flyToTarget = useCallback((targetCity) => {
     const viewer = viewerRef.current;
     if (!viewer || viewer.isDestroyed()) {
@@ -828,6 +765,13 @@ export default function CesiumViewer({
         viewer.scene.globe.maximumScreenSpaceError = globeSSE;
       }
     };
+
+    if (!targetCity && prewarmRef.current) {
+      // Behind the landing page the city preload owns the camera; it puts
+      // the camera back in orbit when it finishes or is stopped.
+      onFlightEnd();
+      return;
+    }
 
     if (!targetCity) {
       // Back to globe space orbit (12,500 km)
@@ -1102,7 +1046,6 @@ export default function CesiumViewer({
 
     viewerRef.current = viewer;
     window.__CESIUM_VIEWER__ = viewer;
-    mountTimeRef.current = performance.now(); // mark viewer mount time for prewarm guard
 
     // Preemptively pre-warm elevation and satellite tiles for Bengaluru, Mumbai, Rotterdam, Singapore
     preloadPilotCities(viewer, baseLayer);
@@ -1402,14 +1345,8 @@ export default function CesiumViewer({
       return initGoogle3DTiles().finally(() => { googleLoading = false; });
     };
     const googleStart = (layers.google3d ?? Q.google3d) ? googleInitRef.current() : Promise.resolve();
-    googleStart.then(() => {
-      // Once Google 3D tiles are initialized, pre-warm city mesh tiles.
-      // Presets with prewarm only; skip if user already selected a city within 2 s.
-      preWarmCityViews(viewer, cityRef, mountTimeRef);
-    }).catch(() => {
-      // Even if Google tiles fail, still pre-warm imagery and terrain
-      preWarmCityViews(viewer, cityRef, mountTimeRef);
-    });
+    // (City tiles are preloaded behind the landing page: see the prewarm effect.)
+    googleStart.catch(() => {});
 
     // ── 3D Architectural Buildings Layer (OSM) ──────────────────────────────
     async function init3DBuildings() {
@@ -1606,6 +1543,83 @@ export default function CesiumViewer({
     };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // ── Preload the pilot cities while the landing page is up ─────────────────
+  // The globe sits hidden behind the landing page. Visit each city from the
+  // exact viewpoint a city flight ends at, until its terrain and Google 3D
+  // tiles have loaded, so opening a city later finds them cached instead of
+  // streaming them in front of you. Then return to the orbit view.
+  useEffect(() => {
+    if (!prewarm || !Q.prewarm) return undefined;
+    let stop = false;
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    const orbit = (viewer) => {
+      if (!viewer || viewer.isDestroyed() || cityRef.current) return;
+      viewer.camera.setView({
+        destination: Cartesian3.fromDegrees(75.0, 19.0, 12500000),
+        orientation: { heading: 0, pitch: CesiumMath.toRadians(-89.9), roll: 0 },
+      });
+      viewer.scene.globe.maximumScreenSpaceError = Q.globeSseOrbit;
+      viewer.scene.requestRender();
+    };
+    const report = { status: 'waiting', cities: [] };
+    window.__PREWARM__ = report;
+    (async () => {
+      // Wait for the viewer and the Google tileset (or for it to be skipped).
+      for (let i = 0; i < 300 && !stop; i++) {
+        if (viewerRef.current && tileReadyRef.current) break;
+        await sleep(100);
+      }
+      const viewer = viewerRef.current;
+      if (stop || !viewer || viewer.isDestroyed()) return;
+      report.status = 'running';
+      for (const [id, pos] of Object.entries(CITY_POSITIONS)) {
+        if (stop || viewer.isDestroyed()) break;
+        // The viewer starts with a flight to the orbit view; a running flight
+        // would carry the camera away from the city mid-load.
+        viewer.camera.cancelFlight();
+        viewer.camera.setView({
+          destination: Cartesian3.fromDegrees(pos.lon, pos.lat, pos.height),
+          orientation: {
+            heading: CesiumMath.toRadians(pos.headingDeg ?? 0),
+            pitch: CesiumMath.toRadians(pos.pitchDeg ?? -24),
+            roll: 0,
+          },
+        });
+        viewer.scene.globe.maximumScreenSpaceError = Q.globeSseCity;
+        const t0 = performance.now();
+        // Loaded = terrain and every visible tileset idle, after they have
+        // started loading for this view (right after the jump they can still
+        // report idle from the previous one), held for a moment.
+        const idle = () => {
+          if (!viewer.scene.globe.tilesLoaded) return false;
+          const prims = viewer.scene.primitives;
+          for (let i = 0; i < prims.length; i++) {
+            const p = prims.get(i);
+            if (p && p.show && p.tilesLoaded === false) return false;
+          }
+          return true;
+        };
+        let started = false;
+        let idleSince = 0;
+        while (!stop && !viewer.isDestroyed() && performance.now() - t0 < 30000) {
+          viewer.scene.requestRender();
+          await sleep(150);
+          if (!idle()) { started = true; idleSince = 0; continue; }
+          if (!idleSince) idleSince = performance.now();
+          const held = performance.now() - idleSince;
+          if ((started && held > 600) || held > 4000) break;
+        }
+        report.cities.push({ id, ms: Math.round(performance.now() - t0), altitude: Math.round(viewer.camera.positionCartographic.height) });
+      }
+      if (!stop) { report.status = 'done'; orbit(viewer); }
+    })();
+    return () => {
+      stop = true;
+      if (report.status !== 'done') report.status = 'stopped';
+      orbit(viewerRef.current);
+    };
+  }, [prewarm]); // eslint-disable-line react-hooks/exhaustive-deps
+
   // ── Trigger flight when city or flyTimestamp changes ──────────────────────
   useEffect(() => {
     flyToTarget(city);
@@ -1791,7 +1805,7 @@ export default function CesiumViewer({
           viewer.entities.add({
             position: Cartesian3.fromDegrees(centerLon, centerLat, 3),
             label: {
-              text: `⬡ ${p.parcel_id}\n[${p.source_parcel_id || 'DoLR NAKSHA'}]`,
+              text: `${p.parcel_id}\n[${p.source_parcel_id || 'DoLR NAKSHA'}]`,
               font: '700 9.5px Inter, monospace',
               fillColor: Color.fromCssColorString('#ebebeb'),
               outlineColor: Color.fromCssColorString('#0a0a0a'),

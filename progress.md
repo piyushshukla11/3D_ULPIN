@@ -3824,3 +3824,36 @@ Plan, Disputes, Strata, OpenAPI and Export. Lint, build and 21 frontend tests pa
 
 ### Status
 Complete.
+
+## Entry 0113 — 2026-12-11 IST
+
+### Request
+Layers panel (and site): more professional, less colourful, no emojis. Load the cities while the
+landing page is open so opening a city has no rendering problems.
+
+### Changes
+- Layers panel: line icons instead of symbol characters; neutral tags, city codes, stats and
+  evidence values; shorter labels (class details moved to the description) so nothing truncates.
+- Emojis removed site-wide (building, key before every ULPIN) and symbol characters used as icons
+  (floor-type glyphs, status dots on map labels, parcel hexagon); floor up/down use chevron icons.
+  Arrows, close and check marks kept.
+- City preload: the globe is now mounted behind the opaque landing page and visits each pilot
+  city from the exact viewpoint a city flight ends at, waiting until terrain and every visible
+  tileset has loaded (after loading has started, held 0.6 s; 30 s cap per city), then returns to
+  orbit. It stops as soon as you leave the landing page. Only on High and Ultra (Q.prewarm).
+- The old timer-based pre-warm never worked: the globe only mounted after the landing page, so it
+  ran in front of the user (camera jumping between cities for ~9 s after entering) and gave each
+  city 2.2 s whether loaded or not. Removed.
+- While preloading, the start-up "fly to orbit" is skipped; it had been dragging the camera back
+  to space from the first city.
+
+### Measured (headless Chromium with a normal on-disk profile, 1600x900, High)
+- Before: Bengaluru 16.2 s from click to fully loaded, ~620 tile downloads; Mumbai 16.1 s.
+- After a full preload: Bengaluru 10.7 s (211 downloads, 525 from cache), Mumbai 15.2 s (77
+  downloads, 595 from cache). The flight itself is ~5 s. 1.5 s after landing, Bengaluru is
+  almost entirely sharp, against large blurry patches before.
+- The preload takes ~90 s for all four cities. Leaving the landing page earlier keeps whatever
+  was loaded so far.
+
+### Status
+Complete.

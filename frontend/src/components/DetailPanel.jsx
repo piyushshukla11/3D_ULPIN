@@ -729,7 +729,7 @@ function FloorUnitList({ building, explodedFloor, onFloorClick, onEnterInterior 
                     textOverflow: 'ellipsis',
                     whiteSpace: 'nowrap',
                   }}>
-                    🔑 {floorUlpin}
+                    {floorUlpin}
                   </div>
                   <button
                     onClick={(e) => handleCopyFloor(e, floorUlpin)}
@@ -1055,7 +1055,7 @@ export default function DetailPanel({
                     color: { VALID: '#10b981', REVIEW: '#f59e0b', INVALID: '#ef4444' }[shownStatus] || '#a3a3a3',
                   }}
                 >
-                  ● {shownStatus || 'Not validated'} · Review ›
+                  {shownStatus || 'Not validated'} · Review ›
                 </button>
               </div>
               <div>
