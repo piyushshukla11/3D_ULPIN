@@ -38,8 +38,8 @@ export default function LandingPage({ onEnter, isExiting = false }) {
             display: 'inline-block',
             width: 14, height: 14,
             borderRadius: '50%',
-            background: 'radial-gradient(circle at 35% 35%, #ffffff 0%, #38bdf8 40%, #0369a1 80%, #000 100%)',
-            boxShadow: '0 0 8px rgba(56,189,248,0.6)',
+            background: 'radial-gradient(circle at 35% 35%, #ffffff 0%, #e5e5e5 40%, #a3a3a3 80%, #000 100%)',
+            boxShadow: '0 0 8px rgba(229, 229, 229,0.6)',
           }} />
         </div>
 
@@ -50,16 +50,16 @@ export default function LandingPage({ onEnter, isExiting = false }) {
             onClick={() => onEnter()}
             style={{
               padding: '6px 18px', borderRadius: 999,
-              background: '#2563eb',
-              border: '1px solid #2563eb',
-              color: '#ffffff',
+              background: '#e5e5e5',
+              border: '1px solid #e5e5e5',
+              color: '#0a0a0a',
               fontFamily: 'inherit', fontWeight: 700, fontSize: 12,
               cursor: 'pointer', letterSpacing: '0.3px',
               transition: 'all 0.15s',
-              boxShadow: '0 2px 12px rgba(37,99,235,0.4)',
+              boxShadow: '0 2px 12px rgba(229, 229, 229,0.4)',
             }}
-            onMouseEnter={e => { e.currentTarget.style.background = '#1d4ed8'; e.currentTarget.style.boxShadow = '0 2px 20px rgba(37,99,235,0.6)'; }}
-            onMouseLeave={e => { e.currentTarget.style.background = '#2563eb'; e.currentTarget.style.boxShadow = '0 2px 12px rgba(37,99,235,0.4)'; }}
+            onMouseEnter={e => { e.currentTarget.style.background = '#d4d4d4'; e.currentTarget.style.boxShadow = '0 2px 20px rgba(229, 229, 229,0.6)'; }}
+            onMouseLeave={e => { e.currentTarget.style.background = '#e5e5e5'; e.currentTarget.style.boxShadow = '0 2px 12px rgba(229, 229, 229,0.4)'; }}
           >
             LAUNCH
           </button>

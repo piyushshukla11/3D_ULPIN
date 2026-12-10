@@ -12,7 +12,7 @@ export default function Building3DView({
   floorH = 3.5,
   doFloorChange,
   setViewMode,
-  _accentClr = '#38bdf8',
+  _accentClr = '#e5e5e5',
 }) {
   const mountRef = useRef(null);
 
@@ -65,8 +65,8 @@ export default function Building3DView({
     // 1. Scene
     const scene = new THREE.Scene();
     sceneRef.current = scene;
-    scene.background = new THREE.Color(0x030712);
-    scene.fog = new THREE.FogExp2(0x030712, 0.0035);
+    scene.background = new THREE.Color(0x050505);
+    scene.fog = new THREE.FogExp2(0x050505, 0.0035);
 
     // 2. Camera
     const camera = new THREE.PerspectiveCamera(38, width / height, 0.5, 1200);
@@ -98,27 +98,27 @@ export default function Building3DView({
     const ambientLight = new THREE.AmbientLight(0xffffff, 1.2);
     scene.add(ambientLight);
 
-    const dirLight1 = new THREE.DirectionalLight(0x38bdf8, 2.2);
+    const dirLight1 = new THREE.DirectionalLight(0xe5e5e5, 1.2);
     dirLight1.position.set(60, 120, 80);
     scene.add(dirLight1);
 
-    const dirLight2 = new THREE.DirectionalLight(0x818cf8, 1.4);
+    const dirLight2 = new THREE.DirectionalLight(0xb3b3b3, 0.8);
     dirLight2.position.set(-80, 80, -60);
     scene.add(dirLight2);
 
-    const groundGlowLight = new THREE.PointLight(0x06b6d4, 2.0, 180);
+    const groundGlowLight = new THREE.PointLight(0xbdbdbd, 2.0, 180);
     groundGlowLight.position.set(0, -2, 0);
     scene.add(groundGlowLight);
 
     // 6. Ground Grid & Foundation Platform
-    const gridHelper = new THREE.GridHelper(260, 52, 0x06b6d4, 0x1e293b);
+    const gridHelper = new THREE.GridHelper(260, 52, 0xbdbdbd, 0x262626);
     gridHelper.position.y = -0.5;
     scene.add(gridHelper);
 
     // Foundation slab
     const foundGeo = new THREE.BoxGeometry(BLDG_W + 10, 1.2, BLDG_D + 10);
     const foundMat = new THREE.MeshStandardMaterial({
-      color: 0x0f172a,
+      color: 0x171717,
       roughness: 0.8,
       metalness: 0.2,
     });
@@ -130,7 +130,7 @@ export default function Building3DView({
     const foundEdges = new THREE.EdgesGeometry(foundGeo);
     const foundLine = new THREE.LineSegments(
       foundEdges,
-      new THREE.LineBasicMaterial({ color: 0x0ea5e9, transparent: true, opacity: 0.4 })
+      new THREE.LineBasicMaterial({ color: 0xd4d4d4, transparent: true, opacity: 0.4 })
     );
     foundLine.position.y = -0.6;
     scene.add(foundLine);
@@ -141,7 +141,7 @@ export default function Building3DView({
     const bldgTotalH = totalFloors * BASE_FLOOR_H;
     const coreGeo = new THREE.BoxGeometry(CORE_W, bldgTotalH * 2.2, CORE_D);
     const coreMat = new THREE.MeshStandardMaterial({
-      color: 0x1e293b,
+      color: 0x262626,
       roughness: 0.7,
       metalness: 0.3,
       transparent: true,
@@ -155,19 +155,19 @@ export default function Building3DView({
     const coreEdges = new THREE.EdgesGeometry(coreGeo);
     const coreLines = new THREE.LineSegments(
       coreEdges,
-      new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.35 })
+      new THREE.LineBasicMaterial({ color: 0xe5e5e5, transparent: true, opacity: 0.35 })
     );
     coreLines.position.copy(coreMesh.position);
     scene.add(coreLines);
 
     // Animated elevator cabs inside core
     const cabGeo = new THREE.BoxGeometry(2.4, 2.8, 2.4);
-    const cabMat1 = new THREE.MeshBasicMaterial({ color: 0x00f5ff });
+    const cabMat1 = new THREE.MeshBasicMaterial({ color: 0xffffff });
     const cab1 = new THREE.Mesh(cabGeo, cabMat1);
     cab1.position.set(-1.8, 4, 0);
     scene.add(cab1);
 
-    const cabMat2 = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+    const cabMat2 = new THREE.MeshBasicMaterial({ color: 0xe5e5e5 });
     const cab2 = new THREE.Mesh(cabGeo, cabMat2);
     cab2.position.set(1.8, bldgTotalH * 0.7, 0);
     scene.add(cab2);
@@ -181,7 +181,7 @@ export default function Building3DView({
     // A. Glass Shell (4 sides)
     const glassGeo = new THREE.BoxGeometry(BLDG_W + 0.8, shellH, BLDG_D + 0.8);
     const glassMat = new THREE.MeshPhysicalMaterial({
-      color: 0x0284c7,
+      color: 0xd4d4d4,
       roughness: 0.1,
       transmission: 0.85,
       thickness: 1.2,
@@ -198,7 +198,7 @@ export default function Building3DView({
     const shellEdges = new THREE.EdgesGeometry(glassGeo);
     const shellWireframe = new THREE.LineSegments(
       shellEdges,
-      new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.45 })
+      new THREE.LineBasicMaterial({ color: 0xe5e5e5, transparent: true, opacity: 0.45 })
     );
     shellWireframe.position.copy(glassMesh.position);
     scene.add(shellWireframe);
@@ -207,7 +207,7 @@ export default function Building3DView({
     // We create separate planes for back, left, right so front is cut away
     const cutawayGroup = new THREE.Group();
     const cutMat = new THREE.MeshPhysicalMaterial({
-      color: 0x0369a1,
+      color: 0xa3a3a3,
       roughness: 0.1,
       transparent: true,
       opacity: 0.12,
@@ -339,7 +339,7 @@ export default function Building3DView({
 
     // Columns geometry
     const colGeo = new THREE.BoxGeometry(0.7, ROOM_H, 0.7);
-    const colMat = new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.4, roughness: 0.6 });
+    const colMat = new THREE.MeshStandardMaterial({ color: 0x525252, metalness: 0.4, roughness: 0.6 });
 
     // Build each visible floor
     renderedFloors.forEach(({ f, fi }, vIdx) => {
@@ -352,7 +352,7 @@ export default function Building3DView({
 
       // 1. Floor Slab Mesh
       const slabMat = new THREE.MeshStandardMaterial({
-        color: isSelected ? 0x0f2744 : 0x0f172a,
+        color: isSelected ? 0x262626 : 0x171717,
         roughness: 0.6,
         metalness: 0.2,
       });
@@ -363,7 +363,7 @@ export default function Building3DView({
 
       // Slab glowing edge line
       const lineMat = new THREE.LineBasicMaterial({
-        color: isSelected ? 0x38bdf8 : floorColor,
+        color: isSelected ? 0xe5e5e5 : floorColor,
         transparent: true,
         opacity: isSelected ? 1.0 : 0.65,
         linewidth: isSelected ? 2 : 1,
@@ -374,7 +374,7 @@ export default function Building3DView({
 
       // Floor level text indicator / corner beacon
       const beaconGeo = new THREE.BoxGeometry(0.8, 0.8, 0.8);
-      const beaconMat = new THREE.MeshBasicMaterial({ color: isSelected ? 0x00f5ff : floorColor });
+      const beaconMat = new THREE.MeshBasicMaterial({ color: isSelected ? 0xffffff : floorColor });
       const beacon = new THREE.Mesh(beaconGeo, beaconMat);
       beacon.position.set(-BLDG_W / 2 + 0.6, SLAB_THICKNESS / 2 + 0.4, -BLDG_D / 2 + 0.6);
       floorGroup.add(beacon);
@@ -563,7 +563,7 @@ export default function Building3DView({
       position: 'fixed',
       inset: 0,
       zIndex: 140,
-      background: 'radial-gradient(ellipse 90% 90% at 50% 35%, #040916 0%, #010308 100%)',
+      background: 'radial-gradient(ellipse 90% 90% at 50% 35%, #0c0c0c 0%, #040404 100%)',
       overflow: 'hidden',
       display: 'flex',
       flexDirection: 'column',
@@ -600,14 +600,14 @@ export default function Building3DView({
           width: 38,
           height: 38,
           borderRadius: 8,
-          background: 'rgba(15, 23, 42, 0.8)',
-          border: '1px solid rgba(56, 189, 248, 0.35)',
+          background: 'rgba(23, 23, 23, 0.8)',
+          border: '1px solid rgba(229, 229, 229, 0.35)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
           boxShadow: '0 2px 8px rgba(0, 0, 0, 0.4)',
         }}>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" strokeWidth="2">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e5e5e5" strokeWidth="2">
             <polygon points="12 2 2 7 12 12 22 7 12 2" />
             <polyline points="2 17 12 22 22 17" />
             <polyline points="2 12 12 17 22 12" />
@@ -620,7 +620,7 @@ export default function Building3DView({
               fontSize: 10,
               fontWeight: 800,
               letterSpacing: '2px',
-              color: '#38bdf8',
+              color: '#e5e5e5',
               textTransform: 'uppercase',
               fontFamily: "'JetBrains Mono', monospace",
             }}>
@@ -630,18 +630,18 @@ export default function Building3DView({
               fontSize: 9,
               padding: '1px 6px',
               borderRadius: 4,
-              background: 'rgba(56, 189, 248, 0.15)',
-              color: '#38bdf8',
-              border: '1px solid rgba(56, 189, 248, 0.35)',
+              background: 'rgba(229, 229, 229, 0.15)',
+              color: '#e5e5e5',
+              border: '1px solid rgba(229, 229, 229, 0.35)',
               fontWeight: 700,
             }}>
               WHOLE BUILDING INTERIOR
             </span>
           </div>
 
-          <div style={{ fontSize: 16, fontWeight: 700, color: '#f8fafc', marginTop: 3 }}>
+          <div style={{ fontSize: 16, fontWeight: 700, color: '#fafafa', marginTop: 3 }}>
             {building.name}
-            <span style={{ fontSize: 11, fontWeight: 500, color: '#94a3b8', marginLeft: 10 }}>
+            <span style={{ fontSize: 11, fontWeight: 500, color: '#a3a3a3', marginLeft: 10 }}>
               {totalFloors} Floors · {building.height}m Height
             </span>
           </div>
@@ -661,11 +661,11 @@ export default function Building3DView({
         {/* Mode Switcher */}
         <div style={{
           display: 'flex',
-          background: 'rgba(2, 6, 18, 0.85)',
+          background: 'rgba(10, 10, 10, 0.85)',
           backdropFilter: 'blur(20px)',
           padding: 3,
           borderRadius: 10,
-          border: '1px solid rgba(56, 189, 248, 0.30)',
+          border: '1px solid rgba(229, 229, 229, 0.30)',
           boxShadow: '0 4px 20px rgba(0,0,0,0.5)',
         }}>
           <button
@@ -673,9 +673,9 @@ export default function Building3DView({
               padding: '6px 14px',
               borderRadius: 7,
               border: 'none',
-              background: 'rgba(56, 189, 248, 0.22)',
-              color: '#38bdf8',
-              outline: '1px solid rgba(56, 189, 248, 0.45)',
+              background: 'rgba(229, 229, 229, 0.22)',
+              color: '#e5e5e5',
+              outline: '1px solid rgba(229, 229, 229, 0.45)',
               fontSize: 11,
               fontWeight: 700,
               cursor: 'default',
@@ -684,7 +684,7 @@ export default function Building3DView({
               gap: 6,
             }}
           >
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" strokeWidth="2">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#e5e5e5" strokeWidth="2">
               <polygon points="12 2 2 7 12 12 22 7 12 2" />
               <polyline points="2 17 12 22 22 17" />
               <polyline points="2 12 12 17 22 12" />
@@ -700,7 +700,7 @@ export default function Building3DView({
               borderRadius: 7,
               border: 'none',
               background: 'transparent',
-              color: '#94a3b8',
+              color: '#a3a3a3',
               fontSize: 11,
               fontWeight: 700,
               cursor: 'pointer',
@@ -724,7 +724,7 @@ export default function Building3DView({
               borderRadius: 7,
               border: 'none',
               background: 'transparent',
-              color: '#94a3b8',
+              color: '#a3a3a3',
               fontSize: 11,
               fontWeight: 700,
               cursor: 'pointer',
@@ -746,7 +746,7 @@ export default function Building3DView({
         <div style={{
           display: 'flex',
           gap: 4,
-          background: 'rgba(2, 6, 18, 0.85)',
+          background: 'rgba(10, 10, 10, 0.85)',
           backdropFilter: 'blur(20px)',
           padding: 3,
           borderRadius: 10,
@@ -760,7 +760,7 @@ export default function Building3DView({
               borderRadius: 6,
               border: 'none',
               background: 'transparent',
-              color: '#cbd5e1',
+              color: '#d4d4d4',
               fontSize: 10,
               fontWeight: 700,
               cursor: 'pointer',
@@ -776,7 +776,7 @@ export default function Building3DView({
               borderRadius: 6,
               border: 'none',
               background: 'transparent',
-              color: '#cbd5e1',
+              color: '#d4d4d4',
               fontSize: 10,
               fontWeight: 700,
               cursor: 'pointer',
@@ -792,7 +792,7 @@ export default function Building3DView({
               borderRadius: 6,
               border: 'none',
               background: 'transparent',
-              color: '#cbd5e1',
+              color: '#d4d4d4',
               fontSize: 10,
               fontWeight: 700,
               cursor: 'pointer',
@@ -807,8 +807,8 @@ export default function Building3DView({
               padding: '6px 10px',
               borderRadius: 6,
               border: 'none',
-              background: autoRotate ? 'rgba(56, 189, 248, 0.25)' : 'transparent',
-              color: autoRotate ? '#38bdf8' : '#94a3b8',
+              background: autoRotate ? 'rgba(229, 229, 229, 0.25)' : 'transparent',
+              color: autoRotate ? '#e5e5e5' : '#a3a3a3',
               fontSize: 10,
               fontWeight: 700,
               cursor: 'pointer',
@@ -827,12 +827,12 @@ export default function Building3DView({
           top: tooltipPos.y,
           zIndex: 200,
           pointerEvents: 'none',
-          background: 'rgba(2, 6, 23, 0.94)',
+          background: 'rgba(10, 10, 10, 0.94)',
           backdropFilter: 'blur(20px)',
           border: `1px solid ${hoveredFloor.meta.color}80`,
           borderRadius: 8,
           padding: '8px 12px',
-          color: '#f8fafc',
+          color: '#fafafa',
           boxShadow: `0 8px 32px rgba(0,0,0,0.7), 0 0 20px ${hoveredFloor.meta.color}30`,
           minWidth: 170,
         }}>
@@ -845,31 +845,31 @@ export default function Building3DView({
             }}>
               L{hoveredFloor.fi} · {hoveredFloor.label}
             </span>
-            <span style={{ fontSize: 9.5, color: '#94a3b8', fontFamily: 'monospace' }}>
+            <span style={{ fontSize: 9.5, color: '#a3a3a3', fontFamily: 'monospace' }}>
               {hoveredFloor.elev}m AGL
             </span>
           </div>
           <div style={{
             marginTop: 4,
             padding: '3px 6px',
-            background: 'rgba(56, 189, 248, 0.15)',
-            border: '1px solid rgba(56, 189, 248, 0.40)',
+            background: 'rgba(229, 229, 229, 0.15)',
+            border: '1px solid rgba(229, 229, 229, 0.40)',
             borderRadius: 4,
             fontSize: 10,
             fontFamily: "'JetBrains Mono', monospace",
             fontWeight: 700,
-            color: '#38bdf8',
+            color: '#e5e5e5',
             whiteSpace: 'nowrap',
           }}>
             🔑 {hoveredFloor.ulpin || getFloorULPIN(building, hoveredFloor.fi)}
           </div>
-          <div style={{ fontSize: 10, color: '#cbd5e1', marginTop: 4 }}>
+          <div style={{ fontSize: 10, color: '#d4d4d4', marginTop: 4 }}>
             {hoveredFloor.meta.category}
           </div>
           {hoveredFloor.room && (
             <div style={{
               fontSize: 9.5,
-              color: '#38bdf8',
+              color: '#e5e5e5',
               marginTop: 4,
               borderTop: '1px solid rgba(255,255,255,0.08)',
               paddingTop: 3,
@@ -877,7 +877,7 @@ export default function Building3DView({
               Room: {hoveredFloor.room.label} ({hoveredFloor.room.area}m²)
             </div>
           )}
-          <div style={{ fontSize: 8.5, color: '#64748b', marginTop: 4, fontStyle: 'italic' }}>
+          <div style={{ fontSize: 8.5, color: '#737373', marginTop: 4, fontStyle: 'italic' }}>
             Click slab to inspect floor plan
           </div>
         </div>
@@ -946,7 +946,7 @@ export default function Building3DView({
             <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 1 }}>
               <span style={{
                 fontSize: 10,
-                color: '#38bdf8',
+                color: '#e5e5e5',
                 fontFamily: "'JetBrains Mono', monospace",
                 fontWeight: 500,
                 letterSpacing: '0.1px',
@@ -1108,7 +1108,7 @@ export default function Building3DView({
             style={{
               width: 80,
               height: 4,
-              accentColor: '#3b82f6',
+              accentColor: '#e5e5e5',
               cursor: 'pointer',
             }}
           />
@@ -1134,16 +1134,16 @@ export default function Building3DView({
             padding: '6px 12px',
             borderRadius: 8,
             border: 'none',
-            background: '#2563eb',
-            color: '#ffffff',
+            background: '#e5e5e5',
+            color: '#0a0a0a',
             fontSize: 12,
             fontWeight: 600,
             cursor: 'pointer',
             transition: 'background 0.12s ease',
-            boxShadow: '0 1px 3px rgba(37, 99, 235, 0.3)',
+            boxShadow: '0 1px 3px rgba(229, 229, 229, 0.3)',
           }}
-          onMouseEnter={(e) => (e.currentTarget.style.background = '#1d4ed8')}
-          onMouseLeave={(e) => (e.currentTarget.style.background = '#2563eb')}
+          onMouseEnter={(e) => (e.currentTarget.style.background = '#d4d4d4')}
+          onMouseLeave={(e) => (e.currentTarget.style.background = '#e5e5e5')}
         >
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
             <rect x="3" y="3" width="18" height="18" rx="2" />
@@ -1208,7 +1208,7 @@ export default function Building3DView({
                 width: 4,
                 height: 4,
                 borderRadius: '50%',
-                background: isAct ? '#38bdf8' : 'rgba(255,255,255,0.2)',
+                background: isAct ? '#e5e5e5' : 'rgba(255,255,255,0.2)',
               }} />
               <span style={{
                 fontSize: 9.5,

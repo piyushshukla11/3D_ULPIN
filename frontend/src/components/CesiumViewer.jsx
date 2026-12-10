@@ -90,10 +90,10 @@ const CITY_POSITIONS = {
 
 // ── Interactive Pilot City Pins on Earth Space Orbit View ────────────────────
 const PILOT_PINS = [
-  { id: 'bengaluru',   name: 'Bengaluru',      country: 'India',       code: 'BLR', lon: 77.5946,  lat: 12.9716, color: '#00d4ff' },
-  { id: 'mumbai',      name: 'Mumbai',         country: 'India',       code: 'BOM', lon: 72.8270,  lat: 18.9990, color: '#10d97e' },
-  { id: 'netherlands', name: 'Rotterdam (NL)', country: 'Netherlands', code: 'RTM', lon: 4.4871,   lat: 51.9038, color: '#f59e0b' },
-  { id: 'singapore',   name: 'Singapore',      country: 'Singapore',   code: 'SIN', lon: 103.8540, lat: 1.2800,  color: '#a855f7' },
+  { id: 'bengaluru',   name: 'Bengaluru',      country: 'India',       code: 'BLR', lon: 77.5946,  lat: 12.9716, color: '#ffffff' },
+  { id: 'mumbai',      name: 'Mumbai',         country: 'India',       code: 'BOM', lon: 72.8270,  lat: 18.9990, color: '#e5e5e5' },
+  { id: 'netherlands', name: 'Rotterdam (NL)', country: 'Netherlands', code: 'RTM', lon: 4.4871,   lat: 51.9038, color: '#d4d4d4' },
+  { id: 'singapore',   name: 'Singapore',      country: 'Singapore',   code: 'SIN', lon: 103.8540, lat: 1.2800,  color: '#c2c2c2' },
 ];
 
 // ── Preemptive Preloader: Pilot Cities (Bengaluru, Mumbai, Rotterdam, Singapore) ──
@@ -276,7 +276,7 @@ function buildSingleFloorBIM(b, f, fi, viewer) {
     : fi * floorH;
   const progress = fi / Math.max((b.floor_count || 10) - 1, 1);
   const hue = 0.50 + progress * 0.16;
-  const slabFill = Color.fromCssColorString('#f8fafc').withAlpha(0.85);
+  const slabFill = Color.fromCssColorString('#fafafa').withAlpha(0.85);
 
   // Concrete floor slab (0.35m thick)
   const slabPts = [
@@ -295,7 +295,7 @@ function buildSingleFloorBIM(b, f, fi, viewer) {
       extrudedHeightReference: HeightReference.RELATIVE_TO_GROUND,
       material: new ColorMaterialProperty(slabFill),
       outline: true,
-      outlineColor: Color.fromCssColorString('#0284c7').withAlpha(0.75),
+      outlineColor: Color.fromCssColorString('#d4d4d4').withAlpha(0.75),
       outlineWidth: 1.2,
       shadows: ShadowMode.DISABLED,
     },
@@ -318,9 +318,9 @@ function buildSingleFloorBIM(b, f, fi, viewer) {
       extrudedHeight: zBase + floorH - 0.20,
       heightReference: HeightReference.RELATIVE_TO_GROUND,
       extrudedHeightReference: HeightReference.RELATIVE_TO_GROUND,
-      material: new ColorMaterialProperty(Color.fromCssColorString('#fef08a').withAlpha(0.50)),
+      material: new ColorMaterialProperty(Color.fromCssColorString('#f5f5f5').withAlpha(0.40)),
       outline: true,
-      outlineColor: Color.fromCssColorString('#f59e0b').withAlpha(0.90),
+      outlineColor: Color.fromCssColorString('#ffffff').withAlpha(0.90),
       outlineWidth: 1.8,
       shadows: ShadowMode.DISABLED,
     },
@@ -348,9 +348,9 @@ function buildSingleFloorBIM(b, f, fi, viewer) {
             extrudedHeight: zBase + floorH - 0.20,
             heightReference: HeightReference.RELATIVE_TO_GROUND,
             extrudedHeightReference: HeightReference.RELATIVE_TO_GROUND,
-            material: new ColorMaterialProperty(Color.fromCssColorString('#334155').withAlpha(0.95)),
+            material: new ColorMaterialProperty(Color.fromCssColorString('#404040').withAlpha(0.95)),
             outline: true,
-            outlineColor: Color.fromCssColorString('#64748b').withAlpha(0.80),
+            outlineColor: Color.fromCssColorString('#737373').withAlpha(0.80),
             outlineWidth: 1.0,
             shadows: ShadowMode.DISABLED,
           },
@@ -363,14 +363,14 @@ function buildSingleFloorBIM(b, f, fi, viewer) {
     const units = f.strata_units && f.strata_units.length > 0
       ? f.strata_units.slice(0, 4).map((u, i) => {
           const qs = [[-0.55, 0.48], [0.55, 0.48], [-0.55, -0.48], [0.55, -0.48]];
-          const cols = ['#0284c7', '#10b981', '#f59e0b', '#a855f7'];
+          const cols = ['#d4d4d4', '#a3a3a3', '#8f8f8f', '#c2c2c2'];
           return { ...qs[i] ? { dx: qs[i][0], dy: qs[i][1] } : { dx: 0, dy: 0 }, color: cols[i % 4], lot: u.unit_id, name: u.name };
         })
       : [
-          { dx: -0.55, dy:  0.48, color: '#0284c7', lot: `MK01-U${String(fi + 1).padStart(2, '0')}01A`, name: 'Suite A (NW)' },
-          { dx:  0.55, dy:  0.48, color: '#10b981', lot: `MK01-U${String(fi + 1).padStart(2, '0')}02B`, name: 'Suite B (NE)' },
-          { dx: -0.55, dy: -0.48, color: '#f59e0b', lot: `MK01-U${String(fi + 1).padStart(2, '0')}03C`, name: 'Suite C (SW)' },
-          { dx:  0.55, dy: -0.48, color: '#a855f7', lot: `MK01-U${String(fi + 1).padStart(2, '0')}04D`, name: 'Suite D (SE)' },
+          { dx: -0.55, dy:  0.48, color: '#d4d4d4', lot: `MK01-U${String(fi + 1).padStart(2, '0')}01A`, name: 'Suite A (NW)' },
+          { dx:  0.55, dy:  0.48, color: '#a3a3a3', lot: `MK01-U${String(fi + 1).padStart(2, '0')}02B`, name: 'Suite B (NE)' },
+          { dx: -0.55, dy: -0.48, color: '#8f8f8f', lot: `MK01-U${String(fi + 1).padStart(2, '0')}03C`, name: 'Suite C (SW)' },
+          { dx:  0.55, dy: -0.48, color: '#c2c2c2', lot: `MK01-U${String(fi + 1).padStart(2, '0')}04D`, name: 'Suite D (SE)' },
         ];
 
     units.forEach(q => {
@@ -416,9 +416,9 @@ function buildSingleFloorBIM(b, f, fi, viewer) {
           extrudedHeight: zBase + floorH - 0.20,
           heightReference: HeightReference.RELATIVE_TO_GROUND,
           extrudedHeightReference: HeightReference.RELATIVE_TO_GROUND,
-          material: new ColorMaterialProperty(Color.fromCssColorString('#cbd5e1').withAlpha(0.75)),
+          material: new ColorMaterialProperty(Color.fromCssColorString('#d4d4d4').withAlpha(0.75)),
           outline: true,
-          outlineColor: Color.fromCssColorString('#94a3b8').withAlpha(0.90),
+          outlineColor: Color.fromCssColorString('#a3a3a3').withAlpha(0.90),
           outlineWidth: 1.0,
           shadows: ShadowMode.DISABLED,
         },
@@ -442,9 +442,9 @@ function buildSingleFloorBIM(b, f, fi, viewer) {
           extrudedHeight: zBase + floorH - 0.1,
           heightReference: HeightReference.RELATIVE_TO_GROUND,
           extrudedHeightReference: HeightReference.RELATIVE_TO_GROUND,
-          material: new ColorMaterialProperty(Color.fromCssColorString('#7c3aed').withAlpha(0.35)),
+          material: new ColorMaterialProperty(Color.fromCssColorString('#8f8f8f').withAlpha(0.35)),
           outline: true,
-          outlineColor: Color.fromCssColorString('#c084fc').withAlpha(0.95),
+          outlineColor: Color.fromCssColorString('#e5e5e5').withAlpha(0.95),
           outlineWidth: 2.0,
           shadows: ShadowMode.DISABLED,
         },
@@ -472,7 +472,7 @@ function buildSingleFloorBIM(b, f, fi, viewer) {
           extrudedHeightReference: HeightReference.RELATIVE_TO_GROUND,
           material: new ColorMaterialProperty(roomFill),
           outline: true,
-          outlineColor: Color.fromCssColorString('#0284c7').withAlpha(0.70),
+          outlineColor: Color.fromCssColorString('#d4d4d4').withAlpha(0.70),
           outlineWidth: 1.0,
           shadows: ShadowMode.DISABLED,
         },
@@ -487,8 +487,8 @@ function buildSingleFloorBIM(b, f, fi, viewer) {
     label: {
       text: f.label || `F${fi + 1}`,
       font: '600 11px Inter, -apple-system, sans-serif',
-      fillColor: Color.fromCssColorString('#38bdf8'),
-      outlineColor: Color.fromCssColorString('#020617'),
+      fillColor: Color.fromCssColorString('#e5e5e5'),
+      outlineColor: Color.fromCssColorString('#0a0a0a'),
       outlineWidth: 3.0,
       style: LabelStyle.FILL_AND_OUTLINE,
       verticalOrigin: VerticalOrigin.CENTER,
@@ -496,7 +496,7 @@ function buildSingleFloorBIM(b, f, fi, viewer) {
       heightReference: HeightReference.RELATIVE_TO_GROUND,
       disableDepthTestDistance: Number.POSITIVE_INFINITY,
       showBackground: true,
-      backgroundColor: Color.fromCssColorString('#030712').withAlpha(0.85),
+      backgroundColor: Color.fromCssColorString('#050505').withAlpha(0.85),
       backgroundPadding: new Cartesian2(6, 3),
       translucencyByDistance: new NearFarScalar(50, 1.0, 1500, 0.0),
     },
@@ -522,8 +522,8 @@ function addBuildingEntities(viewer, b, { isSelected, currentFloorIdx, layers })
         // Architectural body material — original clean stone beige matching the city's 3D models
         const architecturalColor = Color.fromCssColorString('#ded8c4');
         const outlineColor = isSelected
-          ? Color.fromCssColorString('#00e5ff')
-          : Color.fromCssColorString('#10b981');
+          ? Color.fromCssColorString('#ffffff')
+          : Color.fromCssColorString('#d4d4d4');
 
         if (isUnderground) {
           // Subsurface lot: render subterranean envelope
@@ -535,9 +535,9 @@ function addBuildingEntities(viewer, b, { isSelected, currentFloorIdx, layers })
               height:                  -absH,
               heightReference:         HeightReference.RELATIVE_TO_GROUND,
               extrudedHeightReference: HeightReference.RELATIVE_TO_GROUND,
-              material:                new ColorMaterialProperty(Color.fromCssColorString('#7c3aed').withAlpha(0.25)),
+              material:                new ColorMaterialProperty(Color.fromCssColorString('#8f8f8f').withAlpha(0.25)),
               outline:                 true,
-              outlineColor:            Color.fromCssColorString('#c084fc'),
+              outlineColor:            Color.fromCssColorString('#e5e5e5'),
               outlineWidth:            2.0,
               shadows:                 ShadowMode.DISABLED,
               closeTop:                true,
@@ -568,15 +568,15 @@ function addBuildingEntities(viewer, b, { isSelected, currentFloorIdx, layers })
                 extrudedHeightReference: HeightReference.RELATIVE_TO_GROUND,
                 material:                new ColorMaterialProperty(
                   isFloorActive
-                    ? Color.fromCssColorString('#38bdf8').withAlpha(0.95)
+                    ? Color.fromCssColorString('#e5e5e5').withAlpha(0.95)
                     : fi % 2 === 0
-                      ? Color.fromCssColorString('#0284c7').withAlpha(0.75)
-                      : Color.fromCssColorString('#0369a1').withAlpha(0.75)
+                      ? Color.fromCssColorString('#d4d4d4').withAlpha(0.75)
+                      : Color.fromCssColorString('#a3a3a3').withAlpha(0.75)
                 ),
                 outline:                 true,
                 outlineColor:            isFloorActive
-                  ? Color.fromCssColorString('#00e5ff')
-                  : Color.fromCssColorString('#38bdf8'),
+                  ? Color.fromCssColorString('#ffffff')
+                  : Color.fromCssColorString('#e5e5e5'),
                 outlineWidth:            isFloorActive ? 3.0 : 1.5,
                 shadows:                 ShadowMode.DISABLED,
                 closeTop:                true,
@@ -632,9 +632,9 @@ function addBuildingEntities(viewer, b, { isSelected, currentFloorIdx, layers })
                 extrudedHeight:          zBase + 0.50,
                 heightReference:         HeightReference.RELATIVE_TO_GROUND,
                 extrudedHeightReference: HeightReference.RELATIVE_TO_GROUND,
-                material:                new ColorMaterialProperty(Color.fromCssColorString('#38bdf8').withAlpha(0.55)),
+                material:                new ColorMaterialProperty(Color.fromCssColorString('#e5e5e5').withAlpha(0.55)),
                 outline:                 true,
-                outlineColor:            Color.fromCssColorString('#00e5ff').withAlpha(0.85),
+                outlineColor:            Color.fromCssColorString('#ffffff').withAlpha(0.85),
                 // `high`: no distance limit (slabs visible at any zoom).
                 // `balanced`: hide beyond Q.slabDist for perf.
                 ...(isFinite(Q.slabDist) ? { distanceDisplayCondition: new DistanceDisplayCondition(0, Q.slabDist) } : {}),
@@ -663,9 +663,9 @@ function addBuildingEntities(viewer, b, { isSelected, currentFloorIdx, layers })
               text:          labelText,
               font:          isSelected ? '600 12px Inter, sans-serif' : '500 10.5px Inter, sans-serif',
               fillColor:     isSelected
-                ? Color.fromCssColorString('#38bdf8')
-                : Color.fromCssColorString('#f8fafc'),
-              outlineColor:  Color.fromCssColorString('#020617'),
+                ? Color.fromCssColorString('#e5e5e5')
+                : Color.fromCssColorString('#fafafa'),
+              outlineColor:  Color.fromCssColorString('#0a0a0a'),
               outlineWidth:  2.5,
               style:         LabelStyle.FILL_AND_OUTLINE,
               verticalOrigin:   VerticalOrigin.BOTTOM,
@@ -674,7 +674,7 @@ function addBuildingEntities(viewer, b, { isSelected, currentFloorIdx, layers })
               heightReference:  HeightReference.RELATIVE_TO_GROUND,
               disableDepthTestDistance: Number.POSITIVE_INFINITY,
               showBackground:  true,
-              backgroundColor: Color.fromCssColorString('#0f172a').withAlpha(0.92),
+              backgroundColor: Color.fromCssColorString('#171717').withAlpha(0.92),
               backgroundPadding: new Cartesian2(8, 4),
               translucencyByDistance: new NearFarScalar(150, 1.0, 9500, 0.0),
               // `high`: labels always visible. `balanced`: hide beyond Q.labelDist for perf.
@@ -1209,7 +1209,7 @@ export default function CesiumViewer({
 
     // ── Globe: Balanced photorealistic settings ─────────────────────────────
     const globe = viewer.scene.globe;
-    globe.baseColor                 = Color.fromCssColorString('#02090f');
+    globe.baseColor                 = Color.fromCssColorString('#090909');
     globe.preloadAncestors          = true;
     globe.preloadSiblings           = false;  // Never load off-screen tiles (main cause of stutter)
     globe.tileCacheSize             = Q.tileCacheSize; // preset-driven memory budget
@@ -1732,7 +1732,7 @@ export default function CesiumViewer({
             text: `${pin.code} · ${pin.name}`,
             font: '600 11px Inter, system-ui, sans-serif',
             fillColor: Color.WHITE,
-            outlineColor: Color.fromCssColorString('#020617'),
+            outlineColor: Color.fromCssColorString('#0a0a0a'),
             outlineWidth: 3.0,
             style: LabelStyle.FILL_AND_OUTLINE,
             verticalOrigin: VerticalOrigin.BOTTOM,
@@ -1767,20 +1767,20 @@ export default function CesiumViewer({
             polygon: {
               hierarchy: new ConstantProperty(new PolygonHierarchy(coords)),
               classificationType: ClassificationType.BOTH,
-              material: new ColorMaterialProperty(Color.fromCssColorString('#f59e0b').withAlpha(0.18)),
+              material: new ColorMaterialProperty(Color.fromCssColorString('#ffffff').withAlpha(0.12)),
               heightReference: HeightReference.CLAMP_TO_GROUND,
               shadows: ShadowMode.DISABLED,
             },
             properties: { parcel_id: p.parcel_id, is_parcel: true }
           });
 
-          // Ground-clamped neon amber border
+          // Ground-clamped white border
           viewer.entities.add({
             polyline: {
               positions: [...coords, coords[0]],
               clampToGround: true,
               width: 2.5,
-              material: Color.fromCssColorString('#fbbf24'),
+              material: Color.fromCssColorString('#e5e5e5'),
             },
             properties: { parcel_id: p.parcel_id, is_parcel: true }
           });
@@ -1793,8 +1793,8 @@ export default function CesiumViewer({
             label: {
               text: `⬡ ${p.parcel_id}\n[${p.source_parcel_id || 'DoLR NAKSHA'}]`,
               font: '700 9.5px Inter, monospace',
-              fillColor: Color.fromCssColorString('#fef08a'),
-              outlineColor: Color.fromCssColorString('#020617'),
+              fillColor: Color.fromCssColorString('#ebebeb'),
+              outlineColor: Color.fromCssColorString('#0a0a0a'),
               outlineWidth: 3.0,
               style: LabelStyle.FILL_AND_OUTLINE,
               verticalOrigin: VerticalOrigin.CENTER,
@@ -1802,7 +1802,7 @@ export default function CesiumViewer({
               heightReference: HeightReference.CLAMP_TO_GROUND,
               disableDepthTestDistance: Number.POSITIVE_INFINITY,
               showBackground: true,
-              backgroundColor: Color.fromCssColorString('#020617').withAlpha(0.85),
+              backgroundColor: Color.fromCssColorString('#0a0a0a').withAlpha(0.85),
               backgroundPadding: new Cartesian2(6, 3),
               translucencyByDistance: new NearFarScalar(100, 1.0, 4500, 0.0),
               // `high`: parcel labels always visible. `balanced`: hide beyond Q.labelDist.
@@ -1969,7 +1969,7 @@ export default function CesiumViewer({
         left:   0,
         right:  0,
         bottom: 0,
-        background: '#020611',
+        background: '#080808',
       }}
     />
   );

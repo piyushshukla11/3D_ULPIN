@@ -121,8 +121,8 @@ export default function ConflictWorkflowModal({ onClose, onTriggerScenario }) {
                 textAlign: 'left',
                 padding: '10px',
                 cursor: 'pointer',
-                border: selectedId === s.id ? '1px solid #38bdf8' : '1px solid rgba(255,255,255,0.08)',
-                background: selectedId === s.id ? 'rgba(56, 189, 248, 0.08)' : '#090a0f'
+                border: selectedId === s.id ? '1px solid #e5e5e5' : '1px solid rgba(255,255,255,0.08)',
+                background: selectedId === s.id ? 'rgba(229, 229, 229, 0.08)' : '#0b0b0b'
               }}
               onClick={() => setSelectedId(s.id)}
             >
@@ -138,10 +138,10 @@ export default function ConflictWorkflowModal({ onClose, onTriggerScenario }) {
         </div>
 
         {/* Active Scenario Details */}
-        <div className="card" style={{ background: '#07080d', border: '1px solid rgba(255,255,255,0.08)' }}>
+        <div className="card" style={{ background: '#090909', border: '1px solid rgba(255,255,255,0.08)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '10px' }}>
             <div>
-              <h3 style={{ margin: 0, fontSize: '16px', color: '#f8fafc' }}>{current.name}</h3>
+              <h3 style={{ margin: 0, fontSize: '16px', color: '#fafafa' }}>{current.name}</h3>
               <div style={{ fontSize: '12px', color: 'var(--text-secondary)', marginTop: '2px' }}>{current.subtitle}</div>
             </div>
             <span className={`badge badge-${current.severity.toLowerCase()}`} style={{ fontSize: '11px' }}>
@@ -164,7 +164,7 @@ export default function ConflictWorkflowModal({ onClose, onTriggerScenario }) {
             </div>
             <div>
               <div style={{ color: 'var(--text-secondary)', fontSize: '11px' }}>Statutory Authority & Act:</div>
-              <div style={{ fontWeight: 500, marginTop: '4px', color: '#38bdf8' }}>{current.statute}</div>
+              <div style={{ fontWeight: 500, marginTop: '4px', color: '#e5e5e5' }}>{current.statute}</div>
             </div>
           </div>
 
@@ -172,9 +172,9 @@ export default function ConflictWorkflowModal({ onClose, onTriggerScenario }) {
             <div style={{ fontWeight: 600, fontSize: '11px', color: 'var(--text-secondary)', textTransform: 'uppercase', marginBottom: '6px' }}>
               Execution Pipeline & Query Resolution:
             </div>
-            <div className="mono" style={{ background: 'rgba(0,0,0,0.5)', padding: '10px', borderRadius: '6px', fontSize: '11px', lineHeight: 1.6, color: '#e2e8f0' }}>
+            <div className="mono" style={{ background: 'rgba(0,0,0,0.5)', padding: '10px', borderRadius: '6px', fontSize: '11px', lineHeight: 1.6, color: '#e5e5e5' }}>
               {current.pipelineSteps.map((step, idx) => (
-                <div key={idx} style={{ color: step.includes('FAIL') ? '#ef4444' : step.includes('WARN') ? '#f59e0b' : '#38bdf8' }}>
+                <div key={idx} style={{ color: step.includes('FAIL') ? '#ef4444' : step.includes('WARN') ? '#f59e0b' : '#e5e5e5' }}>
                   {step}
                 </div>
               ))}

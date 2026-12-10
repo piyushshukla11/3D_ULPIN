@@ -141,10 +141,10 @@ export default function BuildingSearchQuery({
           alignItems: 'center',
           gap: 8,
           background: '#202024',
-          border: open ? '1px solid #38bdf8' : '1px solid #27272a',
+          border: open ? '1px solid #e5e5e5' : '1px solid #27272a',
           borderRadius: 8,
           padding: '6px 12px',
-          boxShadow: open ? '0 0 12px rgba(56, 189, 248, 0.25)' : '0 2px 8px rgba(0, 0, 0, 0.4)',
+          boxShadow: open ? '0 0 12px rgba(229, 229, 229, 0.25)' : '0 2px 8px rgba(0, 0, 0, 0.4)',
           transition: 'all 0.15s ease',
         }}
       >
@@ -156,7 +156,7 @@ export default function BuildingSearchQuery({
             style={{
               background: 'none',
               border: 'none',
-              color: '#38bdf8',
+              color: '#e5e5e5',
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
@@ -249,7 +249,7 @@ export default function BuildingSearchQuery({
               borderRadius: 4,
               background: '#27272a',
               color: '#71717a',
-              border: '1px solid #3f3f46',
+              border: '1px solid #414141',
               userSelect: 'none',
             }}
           >
@@ -295,7 +295,7 @@ export default function BuildingSearchQuery({
               style={{
                 background: 'none',
                 border: 'none',
-                color: '#38bdf8',
+                color: '#e5e5e5',
                 fontSize: '11.5px',
                 fontWeight: 600,
                 cursor: 'pointer',
@@ -349,7 +349,7 @@ export default function BuildingSearchQuery({
                     borderRadius: 5,
                     fontSize: 10.5,
                     fontWeight: 500,
-                    border: active ? '1px solid #ffffff' : '1px solid #3f3f46',
+                    border: active ? '1px solid #ffffff' : '1px solid #414141',
                     background: active ? '#f4f4f5' : '#27272a',
                     color: active ? '#18181b' : '#a1a1aa',
                     cursor: 'pointer',
@@ -417,7 +417,7 @@ export default function BuildingSearchQuery({
                           fontWeight: 600,
                           color: '#a1a1aa',
                           background: '#202024',
-                          border: '1px solid #3f3f46',
+                          border: '1px solid #414141',
                           padding: '1px 5px',
                           borderRadius: 4,
                           flexShrink: 0,
@@ -455,7 +455,7 @@ export default function BuildingSearchQuery({
                         style={{
                           fontFamily: 'ui-monospace, SFMono-Regular, monospace',
                           fontSize: 10,
-                          color: '#38bdf8',
+                          color: '#e5e5e5',
                           overflow: 'hidden',
                           textOverflow: 'ellipsis',
                           whiteSpace: 'nowrap',
@@ -468,7 +468,7 @@ export default function BuildingSearchQuery({
                         title="Copy ULPIN"
                         style={{
                           background: isCopied ? '#10b981' : 'transparent',
-                          border: isCopied ? 'none' : '1px solid #3f3f46',
+                          border: isCopied ? 'none' : '1px solid #414141',
                           color: isCopied ? '#ffffff' : '#a1a1aa',
                           padding: '1px 6px',
                           borderRadius: 3,
@@ -493,10 +493,10 @@ export default function BuildingSearchQuery({
                         style={{
                           flex: 1,
                           padding: '4px 8px',
-                          background: '#0284c7',
+                          background: '#d4d4d4',
                           border: 'none',
                           borderRadius: 4,
-                          color: '#ffffff',
+                          color: '#0a0a0a',
                           fontSize: 10,
                           fontWeight: 600,
                           cursor: 'pointer',
@@ -516,7 +516,7 @@ export default function BuildingSearchQuery({
                         style={{
                           padding: '4px 8px',
                           background: '#27272a',
-                          border: '1px solid #3f3f46',
+                          border: '1px solid #414141',
                           borderRadius: 4,
                           color: '#d4d4d8',
                           fontSize: 10,
@@ -571,7 +571,7 @@ export default function BuildingSearchQuery({
                                 </div>
                                 <div
                                   style={{
-                                    color: '#38bdf8',
+                                    color: '#e5e5e5',
                                     fontFamily: 'monospace',
                                     fontSize: 9,
                                     marginTop: 1,
@@ -587,7 +587,7 @@ export default function BuildingSearchQuery({
                                 onClick={(e) => copyFloorULPIN(e, floorUlpin)}
                                 style={{
                                   background: isCopiedF ? '#10b981' : 'transparent',
-                                  border: '1px solid #3f3f46',
+                                  border: '1px solid #414141',
                                   color: isCopiedF ? '#ffffff' : '#a1a1aa',
                                   padding: '1px 5px',
                                   borderRadius: 3,
@@ -634,7 +634,7 @@ export default function BuildingSearchQuery({
             }}
           >
             <span>↑↓ Navigate • ↵ Select • Esc Close</span>
-            <span style={{ color: '#38bdf8' }}>3D Cadastre Query</span>
+            <span style={{ color: '#e5e5e5' }}>3D Cadastre Query</span>
           </div>
         </div>
       )}

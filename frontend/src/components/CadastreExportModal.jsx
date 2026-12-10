@@ -180,7 +180,7 @@ export default function CadastreExportModal({ building, onClose }) {
           maxHeight: '380px',
           overflowY: 'auto',
           border: '1px solid var(--border)',
-          color: '#38bdf8',
+          color: '#e5e5e5',
           lineHeight: 1.5
         }}>
           {jsonString}

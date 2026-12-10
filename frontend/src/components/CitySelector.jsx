@@ -95,7 +95,7 @@ export default function CitySelector({ city, onChange }) {
         }
         .city-active-dot {
           width: 5px; height: 5px; border-radius: 50%;
-          background: #38bdf8;
+          background: #e5e5e5;
         }
       `}</style>
     </div>

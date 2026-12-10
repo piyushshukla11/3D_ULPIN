@@ -3797,3 +3797,30 @@ similar), actually build the rooms.
 
 ### Status
 Complete.
+
+## Entry 0112 — 2026-12-10 IST
+
+### Request
+Change the whole site from black and blue to black and light white.
+
+### Changes
+- One colour map applied across the app (not the drone studio, which already has its own
+  gray/white theme with the pink/blue status chips the user chose): blue/cyan accents -> white
+  and light grays; indigo/violet -> grays of different lightness; blue-tinted slate and navy
+  backgrounds -> neutral black/grays. Covers CSS variables, inline styles, the Cesium globe
+  (selected building floors, outlines, parcels, city pins), and the Three.js dissection and
+  first-person scenes (glass, mullions, grid, lights).
+- Decorative category colours (floor types, room types, cadastral class legend, strata zones)
+  are grays too. Kept on purpose: green/amber/red for Verified/Review/Fail and validation
+  status, and red for fire exits / fire equipment.
+- Light buttons (primary actions, "Walk Inside 3D", CTA) use black text.
+- Scene lights dimmed now they are white, not blue; floor zone tint fainter.
+- .input-search (API sandbox, search fields) was never defined, so those fields showed the
+  browser's white default: now dark with light text; color-scheme: dark for native controls.
+
+### Verification
+Screenshots of landing, globe, city, selected building, Whole Building 3D, First Person, Floor
+Plan, Disputes, Strata, OpenAPI and Export. Lint, build and 21 frontend tests pass.
+
+### Status
+Complete.

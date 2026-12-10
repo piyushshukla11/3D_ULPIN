@@ -87,7 +87,7 @@ export default function ValidationConsole({ building, onClose, _onSelectExplain 
         return <span className="badge badge-invalid">FAIL</span>;
       case 'UNVERIFIABLE':
       default:
-        return <span className="badge badge-draft" style={{ background: '#64748b' }}>UNVERIFIABLE</span>;
+        return <span className="badge badge-draft" style={{ background: '#737373' }}>UNVERIFIABLE</span>;
     }
   };
 
@@ -111,7 +111,7 @@ export default function ValidationConsole({ building, onClose, _onSelectExplain 
         </div>
 
         {/* Evidence Sufficiency Banner — Zero Silent PASS Upgrades doctrine */}
-        <div className="card" style={{ margin: '14px 0', borderLeft: '3px solid #f59e0b', background: '#090a0f' }}>
+        <div className="card" style={{ margin: '14px 0', borderLeft: '3px solid #f59e0b', background: '#0b0b0b' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '8px' }}>
             <div>
               <div style={{ fontWeight: 600, fontSize: '12px', color: '#f59e0b', textTransform: 'uppercase' }}>
@@ -232,7 +232,7 @@ export default function ValidationConsole({ building, onClose, _onSelectExplain 
 
           {/* Selected Explain Object Inspector */}
           {selectedFinding && (
-            <div className="card anim-fade-in" style={{ marginTop: '16px', background: '#090a0f', border: '1px solid var(--accent)' }}>
+            <div className="card anim-fade-in" style={{ marginTop: '16px', background: '#0b0b0b', border: '1px solid var(--accent)' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                 <div>
                   <span className="badge badge-primary">EXPLAIN OBJECT (Section 7.5)</span>
@@ -252,7 +252,7 @@ export default function ValidationConsole({ building, onClose, _onSelectExplain 
                   <div className="mono" style={{ fontWeight: 600 }}>{selectedFinding.rule?.rule_id}</div>
                   <div style={{ fontSize: '11px', marginTop: '2px' }}>{selectedFinding.rule?.description}</div>
                   {selectedFinding.rule?.policy_reference && (
-                    <div style={{ marginTop: '4px', color: '#38bdf8', fontSize: '11px' }}>
+                    <div style={{ marginTop: '4px', color: '#e5e5e5', fontSize: '11px' }}>
                       <strong>Policy Ref:</strong> {selectedFinding.rule.policy_reference}
                     </div>
                   )}
