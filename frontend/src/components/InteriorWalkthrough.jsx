@@ -145,9 +145,9 @@ export default function InteriorWalkthrough({ building, currentFloorIdx, onFloor
   })();
 
 
-  // ── viewMode: 'walk' = first-person inside the building (default),
-  // 'section' = whole building 3D dissection, 'floor' = single floor plan ─
-  const [viewMode, setViewMode] = useState('walk');
+  // ── viewMode: 'section' = whole building 3D dissection (default),
+  // 'walk' = first-person inside the building, 'floor' = single floor plan ─
+  const [viewMode, setViewMode] = useState('section');
 
   // ── Architectural Floor Plate Generator ──────────────────────────────────────
   // Produces a realistic floor plan (core + corridors + units) based on building archetype
@@ -522,6 +522,26 @@ export default function InteriorWalkthrough({ building, currentFloorIdx, onFloor
               background: 'rgba(0,0,0,0.30)', borderRadius: 8, padding: 3,
             }}>
               <button
+                onClick={() => setViewMode('section')}
+                title="3D Cuboid Building Dissection & Whole Building Interior"
+                style={{
+                  flex: 1, padding: '4px 8px', borderRadius: 6, border: 'none',
+                  background: viewMode === 'section' ? 'rgba(56,189,248,0.20)' : 'transparent',
+                  color: viewMode === 'section' ? '#38bdf8' : '#64748b',
+                  fontSize: 10, fontWeight: 700, fontFamily: 'inherit',
+                  cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 5,
+                  outline: viewMode === 'section' ? '1px solid rgba(56,189,248,0.40)' : 'none',
+                  transition: 'all 0.15s',
+                }}
+              >
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                  <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+                  <polyline points="2 17 12 22 22 17"/>
+                  <polyline points="2 12 12 17 22 12"/>
+                </svg>
+                Whole Building 3D
+              </button>
+              <button
                 onClick={() => setViewMode('walk')}
                 title="Walk inside the building in first person"
                 style={{
@@ -558,26 +578,6 @@ export default function InteriorWalkthrough({ building, currentFloorIdx, onFloor
                   <path d="M3 9h18M9 21V9M15 21V9"/>
                 </svg>
                 Floor Plan
-              </button>
-              <button
-                onClick={() => setViewMode('section')}
-                title="3D Cuboid Building Dissection & Whole Building Interior"
-                style={{
-                  flex: 1, padding: '4px 8px', borderRadius: 6, border: 'none',
-                  background: viewMode === 'section' ? 'rgba(56,189,248,0.20)' : 'transparent',
-                  color: viewMode === 'section' ? '#38bdf8' : '#64748b',
-                  fontSize: 10, fontWeight: 700, fontFamily: 'inherit',
-                  cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 5,
-                  outline: viewMode === 'section' ? '1px solid rgba(56,189,248,0.40)' : 'none',
-                  transition: 'all 0.15s',
-                }}
-              >
-                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                  <polygon points="12 2 2 7 12 12 22 7 12 2"/>
-                  <polyline points="2 17 12 22 22 17"/>
-                  <polyline points="2 12 12 17 22 12"/>
-                </svg>
-                Whole Building 3D
               </button>
             </div>
 

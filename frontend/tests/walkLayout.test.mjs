@@ -95,3 +95,35 @@ test('walls stop you and you slide along them', () => {
   assert.ok(nz < w.z0, 'did not pass through the wall');
   assert.ok(nx > x, 'slid sideways');
 });
+
+test('every staircase can be walked onto and climbed to the top', async () => {
+  const { atStairTop, isStair } = await import('../src/utils/walkLayout.js');
+  let checked = 0;
+  for (const [name, fi, rooms] of allFloors()) {
+    const l = buildWalkLayout(rooms);
+    const ok = reachable(l);
+    rooms.forEach((r, i) => {
+      if (!isStair(r)) return;
+      const rc = l.rects[i];
+      let top = false;
+      for (let x = rc.x0; x < rc.x1; x += 0.1) {
+        for (let z = rc.z0; z < rc.z1; z += 0.1) {
+          if (ok(x, z) && atStairTop(l, x, z)) top = true;
+        }
+      }
+      assert.ok(top, `${name} floor ${fi}: cannot reach the top of ${r.label}`);
+      // Walk straight up the middle of the flight from the bottom tread.
+      const along = rc.z1 - rc.z0 >= rc.x1 - rc.x0;
+      let px = along ? (rc.x0 + rc.x1) / 2 : rc.x0 + 0.5;
+      let pz = along ? rc.z0 + 0.5 : (rc.z0 + rc.z1) / 2;
+      for (let k = 0; k < 400 && !atStairTop(l, px, pz); k++) {
+        [px, pz] = moveWithCollisions(l.colliders, px, pz, along ? 0 : 0.05, along ? 0.05 : 0);
+      }
+      assert.ok(atStairTop(l, px, pz), `${name} floor ${fi}: ${r.label} flight is blocked at ${px.toFixed(2)},${pz.toFixed(2)}`);
+      const st = l.stairs.find((s) => s.roomIndex === i);
+      assert.ok(ok(st.entry.x, st.entry.z), `${name} floor ${fi}: arrival point of ${r.label} is boxed in`);
+      checked++;
+    });
+  }
+  assert.ok(checked > 10, `only ${checked} staircases checked`);
+});

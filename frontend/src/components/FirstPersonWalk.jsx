@@ -5,7 +5,7 @@ import { floorMeta, getFloorRooms, typeColor } from '../utils/floorLayouts.js';
 import { getFloorULPIN } from '../utils/ulpinGenerator.js';
 import {
   PLATE_W, PLATE_D, STOREY_H, SLAB_T, CEILING_H, DOOR_H,
-  buildWalkLayout, moveWithCollisions, nearestFree, roomAt, nearVertical, stepHeightAt, isLiftCore,
+  buildWalkLayout, moveWithCollisions, nearestFree, roomAt, nearVertical, stepHeightAt, atStairTop, isLiftCore,
 } from '../utils/walkLayout.js';
 
 // First-person walk through a building, floor by floor. Same look as the
@@ -274,6 +274,7 @@ export default function FirstPersonWalk({ building, floors, totalFloors, clamped
   const layoutCache = useRef(new Map()); // fi -> layout
   const player = useRef({ x: 0, z: 0, yaw: -Math.PI / 2, pitch: 0, eyeY: EYE_H, bob: 0 });
   const ride = useRef(null); // { from, to, t0, dur }
+  const stairArrival = useRef(null); // label of the staircase being climbed
   const floorRef = useRef(clampedIdx);
   const keys = useRef(new Set());
   const [hud, setHud] = useState({ room: null, near: null, locked: false, riding: null });
@@ -425,6 +426,12 @@ export default function FirstPersonWalk({ building, floors, totalFloors, clamped
         const dz = (-cos * mz - sin * mx) * speed;
         [p.x, p.z] = moveWithCollisions(layout.colliders, p.x, p.z, dx, dz);
         p.bob += dt * (k.has('shift') ? 13 : 9);
+        // Reached the top of a flight: you are on the floor above.
+        if (fi < floors.length - 1 && stairArrival.current === null && atStairTop(layout, p.x, p.z)) {
+          const ri = roomAt(layout, p.x, p.z);
+          stairArrival.current = ri >= 0 ? layout.rooms[ri].label : '';
+          changeFloor.current(fi + 1);
+        }
       }
 
       // Height: lift ride, or standing on the floor / stair treads.
@@ -493,8 +500,14 @@ export default function FirstPersonWalk({ building, floors, totalFloors, clamped
     };
     raf = requestAnimationFrame(loop);
 
+    // Dev-only handle for browser tests (where you are, this floor's layout).
+    if (import.meta.env?.DEV) {
+      window.__WALK__ = { player: player.current, layout: () => layoutFor(floorRef.current), floor: () => floorRef.current };
+    }
+
     const storeys = storeyRef.current;
     return () => {
+      if (import.meta.env?.DEV) delete window.__WALK__;
       cancelAnimationFrame(raf);
       window.removeEventListener('resize', onResize);
       canvas.removeEventListener('pointerdown', onDown);
@@ -526,10 +539,20 @@ export default function FirstPersonWalk({ building, floors, totalFloors, clamped
     const p = player.current;
     const layout = layoutFor(clampedIdx);
     if (prev !== clampedIdx) {
-      [p.x, p.z] = nearestFree(layout.colliders, p.x, p.z);
       const to = floorBase(clampedIdx) + SLAB_T + EYE_H;
-      ride.current = { from: p.eyeY, to, t0: performance.now(), dur: Math.min(2600, 700 + Math.abs(clampedIdx - prev) * 90) };
-      setHud((h) => ({ ...h, riding: floors[clampedIdx]?.label || `Floor ${clampedIdx}` }));
+      const climbed = stairArrival.current;
+      stairArrival.current = null;
+      if (climbed !== null && layout.stairs.length) {
+        // Came up the stairs: step out at the bottom of this floor's flight,
+        // the same staircase if it exists here.
+        const st = layout.stairs.find((q) => q.label === climbed) || layout.stairs[0];
+        p.x = st.entry.x; p.z = st.entry.z;
+        ride.current = { from: p.eyeY, to, t0: performance.now(), dur: 250 };
+      } else {
+        [p.x, p.z] = nearestFree(layout.colliders, p.x, p.z);
+        ride.current = { from: p.eyeY, to, t0: performance.now(), dur: Math.min(2600, 700 + Math.abs(clampedIdx - prev) * 90) };
+        setHud((h) => ({ ...h, riding: floors[clampedIdx]?.label || `Floor ${clampedIdx}` }));
+      }
     }
     const want = new Map();
     for (const fi of [clampedIdx - 1, clampedIdx, clampedIdx + 1]) {
@@ -600,7 +623,7 @@ export default function FirstPersonWalk({ building, floors, totalFloors, clamped
           padding: '8px 14px', borderRadius: 10, background: 'rgba(2, 6, 18, 0.88)', border: '1px solid rgba(56,189,248,0.5)',
           color: '#e2e8f0', fontSize: 12, display: 'flex', gap: 12, alignItems: 'center',
         }}>
-          <span style={{ color: '#38bdf8', fontWeight: 700 }}>{hud.near.kind === 'lift' ? 'Lift' : 'Stairs'}</span>
+          <span style={{ color: '#38bdf8', fontWeight: 700 }}>{hud.near.kind === 'lift' ? 'Lift' : 'Stairs · walk up, or'}</span>
           <button type="button" disabled={clampedIdx >= totalFloors - 1} onClick={() => doFloorChange(clampedIdx + 1)} style={promptBtn}>
             <kbd style={kbd}>E</kbd> Up
           </button>
@@ -642,7 +665,7 @@ export default function FirstPersonWalk({ building, floors, totalFloors, clamped
         <span style={{ color: '#e2e8f0' }}>{hud.locked ? 'Esc releases the mouse' : 'Click to look around, or drag'}</span>
         <span><kbd style={kbd}>W</kbd><kbd style={kbd}>A</kbd><kbd style={kbd}>S</kbd><kbd style={kbd}>D</kbd> walk</span>
         <span><kbd style={kbd}>Shift</kbd> run</span>
-        <span><kbd style={kbd}>E</kbd>/<kbd style={kbd}>Q</kbd> lift at the core</span>
+        <span><kbd style={kbd}>E</kbd>/<kbd style={kbd}>Q</kbd> up/down at lift or stairs</span>
         <span><kbd style={kbd}>PgUp</kbd>/<kbd style={kbd}>PgDn</kbd> any floor</span>
       </div>
     </div>

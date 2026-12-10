@@ -75,9 +75,14 @@ function doorCandidates(i, rooms, rects) {
   const cx = PLATE_W / 2;
   const cz = PLATE_D / 2;
   const out = [];
+  const stair = isStair(rooms[i]);
+  const alongZ = r.z1 - r.z0 >= r.x1 - r.x0;
   for (const s of sidesOf(r)) {
     const len = s.b - s.a;
     if (len < DOOR_W + 0.4) continue;
+    // A staircase is open along one long side, so you can step onto the
+    // bottom of the flight and off it anywhere.
+    if (stair && (s.axis === 'z') !== alongZ) continue;
     // Try a few spots along the side; prefer the middle.
     const n = 7;
     for (let k = 0; k < n; k++) {
@@ -99,7 +104,10 @@ function doorCandidates(i, rooms, rects) {
 const chooseDoor = (i, rooms, rects) => doorCandidates(i, rooms, rects)[0] || null;
 
 // Split one wall side into solid pieces around its door gaps.
+// A gap of OPEN_SIDE removes the whole side (the open side of a staircase).
+export const OPEN_SIDE = 'all';
 function splitSide(s, gaps) {
+  if (gaps.includes(OPEN_SIDE)) return [];
   const pieces = [];
   let cur = s.a;
   [...gaps].sort((g, h) => g - h).forEach((g) => {
@@ -205,15 +213,17 @@ function furnitureFor(room, r, door) {
   });
 }
 
-// Steps for a staircase room, running along its long side.
+// Steps for a staircase room: one flight along its long side, climbing a full
+// storey, so walking to the top takes you to the floor above.
+export const STAIR_STEPS = 16;
 function stairSteps(r) {
   const W = r.x1 - r.x0;
   const D = r.z1 - r.z0;
   const alongZ = D >= W;
   const run = (alongZ ? D : W) - 0.6;
-  const n = 12;
+  const n = STAIR_STEPS;
   const tread = run / n;
-  const rise = STOREY_H / 2 / n; // half a storey to the landing
+  const rise = STOREY_H / n;
   const steps = [];
   for (let k = 0; k < n; k++) {
     if (alongZ) {
@@ -236,7 +246,7 @@ function assemble(rooms, rects, gapsByRoomSide) {
     sidesOf(r).forEach((s) => {
       const gaps = gapsByRoomSide.get(`${i}:${s.side}`) || [];
       splitSide(s, gaps).forEach(([a, b]) => walls.push({ ...boxForSegment(s, a, b, 0, CEILING_H), roomIndex: i }));
-      gaps.forEach((t) => {
+      gaps.filter((t) => t !== OPEN_SIDE).forEach((t) => {
         const a = Math.max(s.a, t - DOOR_W / 2);
         const b = Math.min(s.b, t + DOOR_W / 2);
         lintels.push({ ...boxForSegment(s, a, b, DOOR_H, CEILING_H), roomIndex: i });
@@ -255,7 +265,31 @@ function assemble(rooms, rects, gapsByRoomSide) {
       }
     }
   });
-  return { walls, lintels, liftDoors };
+  // Some plans overlap a neighbour onto a staircase; the flight wins, so
+  // cut other rooms' walls where they cross it.
+  const stairRects = rects.filter((r, i) => isStair(rooms[i]));
+  const clear = (list) => list.flatMap((w) => {
+    if (isStair(rooms[w.roomIndex])) return [w];
+    let pieces = [w];
+    for (const r of stairRects) {
+      pieces = pieces.flatMap((p) => {
+        const hit = p.x1 > r.x0 && p.x0 < r.x1 && p.z1 > r.z0 && p.z0 < r.z1;
+        if (!hit) return [p];
+        const alongX = p.x1 - p.x0 >= p.z1 - p.z0;
+        const out = [];
+        if (alongX) {
+          if (r.x0 - p.x0 > 0.05) out.push({ ...p, x1: r.x0 });
+          if (p.x1 - r.x1 > 0.05) out.push({ ...p, x0: r.x1 });
+        } else {
+          if (r.z0 - p.z0 > 0.05) out.push({ ...p, z1: r.z0 });
+          if (p.z1 - r.z1 > 0.05) out.push({ ...p, z0: r.z1 });
+        }
+        return out;
+      });
+    }
+    return pieces;
+  });
+  return { walls: clear(walls), lintels: clear(lintels), liftDoors };
 }
 
 function collidersFor(rooms, rects, walls, furniture) {
@@ -326,7 +360,7 @@ export function buildWalkLayout(rooms = []) {
   const addDoor = (i, d) => {
     const key = `${i}:${d.side}`;
     if (!gapsByRoomSide.has(key)) gapsByRoomSide.set(key, []);
-    gapsByRoomSide.get(key).push(d.t);
+    gapsByRoomSide.get(key).push(isStair(rooms[i]) ? OPEN_SIDE : d.t);
     const s = sidesOf(rects[i]).find((q) => q.side === d.side);
     const [x, z] = pointOnSide(s, d.t);
     doors.push({ roomIndex: i, side: d.side, t: d.t, x, z });
@@ -349,7 +383,9 @@ export function buildWalkLayout(rooms = []) {
   rooms.forEach((room, i) => {
     if (isStair(room)) { steps.push(...stairSteps(rects[i]).map((s) => ({ ...s, roomIndex: i }))); return; }
     const door = doors.find((d) => d.roomIndex === i) || null;
-    furnitureFor(room, rects[i], door).forEach((f) => furniture.push({ ...f, roomIndex: i }));
+    furnitureFor(room, rects[i], door)
+      .filter((f) => !rects.some((r, j) => isStair(rooms[j]) && f.x1 > r.x0 && f.x0 < r.x1 && f.z1 > r.z0 && f.z0 < r.z1))
+      .forEach((f) => furniture.push({ ...f, roomIndex: i }));
   });
 
   let parts = assemble(rooms, rects, gapsByRoomSide);
@@ -368,7 +404,7 @@ export function buildWalkLayout(rooms = []) {
       for (const c of doorCandidates(i, rooms, rects)) {
         const trial = new Map([...gapsByRoomSide].map(([k, v]) => [k, [...v]]));
         const key = `${i}:${c.side}`;
-        trial.set(key, [...(trial.get(key) || []), c.t]);
+        trial.set(key, [...(trial.get(key) || []), isStair(rooms[i]) ? OPEN_SIDE : c.t]);
         if (c.probe.kind === 'walled') {
           const fk = `${c.probe.i}:${{ N: 'S', S: 'N', W: 'E', E: 'W' }[c.side]}`;
           trial.set(fk, [...(trial.get(fk) || []), c.t]);
@@ -387,7 +423,28 @@ export function buildWalkLayout(rooms = []) {
     }
   }
 
-  return { rooms, rects, doors, ...parts, furniture, steps, colliders, spawn };
+  // Where you arrive when you climb a staircase from the floor below: just
+  // outside its open side, by the bottom step, facing up the flight.
+  const stairs = [];
+  rooms.forEach((room, i) => {
+    if (!isStair(room)) return;
+    const r = rects[i];
+    const alongZ = r.z1 - r.z0 >= r.x1 - r.x0;
+    const open = doors.find((d) => d.roomIndex === i);
+    let ex; let ez;
+    if (open && alongZ) { ex = open.side === 'W' ? r.x0 - 0.6 : r.x1 + 0.6; ez = r.z0 + 0.8; }
+    else if (open) { ez = open.side === 'N' ? r.z0 - 0.6 : r.z1 + 0.6; ex = r.x0 + 0.8; }
+    else { ex = (r.x0 + r.x1) / 2; ez = (r.z0 + r.z1) / 2; }
+    [ex, ez] = nearestFree(colliders, ex, ez);
+    stairs.push({ roomIndex: i, label: room.label, alongZ, entry: { x: ex, z: ez }, yaw: alongZ ? Math.PI : -Math.PI / 2 });
+  });
+
+  return { rooms, rects, doors, ...parts, furniture, steps, stairs, colliders, spawn };
+}
+
+// True when standing on the top tread of a flight (time to arrive upstairs).
+export function atStairTop(layout, x, z) {
+  return stepHeightAt(layout, x, z) >= STOREY_H * (1 - 1.5 / STAIR_STEPS);
 }
 
 export function collides(colliders, x, z, r = PLAYER_R) {
@@ -445,15 +502,19 @@ export function roomAt(layout, x, z) {
 
 // Within reach of a lift or staircase (to change floors with E / Q).
 export function nearVertical(layout, x, z, reach = 2.2) {
+  let best = null;
   for (let i = 0; i < layout.rooms.length; i++) {
     const room = layout.rooms[i];
     if (!isLiftCore(room) && !isStair(room)) continue;
     const r = layout.rects[i];
     const nx = Math.max(r.x0, Math.min(x, r.x1));
     const nz = Math.max(r.z0, Math.min(z, r.z1));
-    if (Math.hypot(nx - x, nz - z) <= reach) return { index: i, kind: isLiftCore(room) ? 'lift' : 'stairs', label: room.label };
+    const dist = Math.hypot(nx - x, nz - z);
+    if (dist <= reach && (!best || dist < best.dist)) {
+      best = { index: i, kind: isLiftCore(room) ? 'lift' : 'stairs', label: room.label, dist };
+    }
   }
-  return null;
+  return best;
 }
 
 // Height of the stair treads under a point (0 when not on a stair).

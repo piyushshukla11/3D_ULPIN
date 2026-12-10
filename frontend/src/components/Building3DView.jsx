@@ -669,6 +669,30 @@ export default function Building3DView({
           boxShadow: '0 4px 20px rgba(0,0,0,0.5)',
         }}>
           <button
+            style={{
+              padding: '6px 14px',
+              borderRadius: 7,
+              border: 'none',
+              background: 'rgba(56, 189, 248, 0.22)',
+              color: '#38bdf8',
+              outline: '1px solid rgba(56, 189, 248, 0.45)',
+              fontSize: 11,
+              fontWeight: 700,
+              cursor: 'default',
+              display: 'flex',
+              alignItems: 'center',
+              gap: 6,
+            }}
+          >
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" strokeWidth="2">
+              <polygon points="12 2 2 7 12 12 22 7 12 2" />
+              <polyline points="2 17 12 22 22 17" />
+              <polyline points="2 12 12 17 22 12" />
+            </svg>
+            Whole Building 3D
+          </button>
+
+          <button
             onClick={() => setViewMode('walk')}
             title="Walk inside the building in first person"
             style={{
@@ -715,30 +739,6 @@ export default function Building3DView({
               <path d="M3 9h18M9 21V9M15 21V9" />
             </svg>
             Single Floor Plan
-          </button>
-
-          <button
-            style={{
-              padding: '6px 14px',
-              borderRadius: 7,
-              border: 'none',
-              background: 'rgba(56, 189, 248, 0.22)',
-              color: '#38bdf8',
-              outline: '1px solid rgba(56, 189, 248, 0.45)',
-              fontSize: 11,
-              fontWeight: 700,
-              cursor: 'default',
-              display: 'flex',
-              alignItems: 'center',
-              gap: 6,
-            }}
-          >
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" strokeWidth="2">
-              <polygon points="12 2 2 7 12 12 22 7 12 2" />
-              <polyline points="2 17 12 22 22 17" />
-              <polyline points="2 12 12 17 22 12" />
-            </svg>
-            Whole Building 3D
           </button>
         </div>
 

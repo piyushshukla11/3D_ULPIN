@@ -3731,3 +3731,30 @@ walking, collisions, lift ride, mode switching, Esc; 60 fps on Karle Town Centre
 
 ### Status
 Complete.
+
+## Entry 0110 — 2026-12-10 IST
+
+### Request
+Stairs could not be used and you could not get out of them. Make Whole Building 3D the default,
+then First Person, then Floor Plan, in that order.
+
+### Cause
+Some floor plans overlap a neighbouring room onto the staircase (e.g. Apt D over Staircase A), so
+that room's wall cut across the flight. The flight also only rose half a storey to a dead end, and
+its doorway sat mid-flight under a 2.2 m lintel.
+
+### Changes
+- Staircases are open along one long side (step on at the bottom, off anywhere) and climb a full
+  storey; walking to the top takes you to the floor above, arriving beside the bottom of the same
+  staircase. Q/E still ride down/up. Walls and furniture of overlapping rooms are cut where they
+  cross a staircase. The prompt names the nearest of lift and stairs.
+- Entering a building opens Whole Building 3D; mode buttons read Whole Building 3D, First Person,
+  Floor Plan in both switchers.
+
+### Verification
+New test walks every flight on every floor of five building types from the bottom tread to the top
+(fails with the old walls). 16 frontend tests, lint and build pass. In the browser: default view,
+order, climbing floor 1 -> 2, and stepping off a flight sideways.
+
+### Status
+Complete.
