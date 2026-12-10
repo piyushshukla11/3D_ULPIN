@@ -3701,3 +3701,99 @@ browser against the restarted API (default = high).
 
 ### Status
 Complete.
+
+## Entry 0109 — 2026-12-10 IST
+
+### Request
+Real 3D floors you can walk through in first person, so it feels like being inside the building,
+keeping the current translucent look and colours.
+
+### Changes
+- New First Person mode (default when you enter a building; also in the mode switchers next to
+  Floor Plan and Whole Building 3D). Three.js scene, loaded on demand.
+- utils/walkLayout.js turns each floor's room plan into walls with door openings (doors face the
+  corridor; a flood fill adds a second door to any room you could not reach), furniture by room
+  type, stair treads, lift doors and collision boxes. Pure data, tested in Node.
+- Look: same palette as the dissection view and the globe. Rooms are translucent walls in their
+  plan colours, translucent slabs show the floors above and below, blue glass curtain wall with
+  mullions, translucent blue city around.
+- Controls: click for mouse-look (or drag), WASD/arrows to walk with wall sliding, Shift to run,
+  E/Q at the lift or stairs to ride up or down, PgUp/PgDn for any floor. Minimap, current room,
+  floor ULPIN. Arrow keys no longer change floor while walking; the Esc that releases the mouse
+  does not close the building.
+- Fix: "Walk Inside 3D" in the building list needed two clicks (it entered before the selection
+  had updated).
+
+### Verification
+Lint, build and 15 frontend tests pass (4 new: spawn is free, every room has a door, every room
+is reachable on every floor of five building types, walls stop you). Checked in the browser:
+walking, collisions, lift ride, mode switching, Esc; 60 fps on Karle Town Centre (42 floors).
+
+### Status
+Complete.
+
+## Entry 0110 — 2026-12-10 IST
+
+### Request
+Stairs could not be used and you could not get out of them. Make Whole Building 3D the default,
+then First Person, then Floor Plan, in that order.
+
+### Cause
+Some floor plans overlap a neighbouring room onto the staircase (e.g. Apt D over Staircase A), so
+that room's wall cut across the flight. The flight also only rose half a storey to a dead end, and
+its doorway sat mid-flight under a 2.2 m lintel.
+
+### Changes
+- Staircases are open along one long side (step on at the bottom, off anywhere) and climb a full
+  storey; walking to the top takes you to the floor above, arriving beside the bottom of the same
+  staircase. Q/E still ride down/up. Walls and furniture of overlapping rooms are cut where they
+  cross a staircase. The prompt names the nearest of lift and stairs.
+- Entering a building opens Whole Building 3D; mode buttons read Whole Building 3D, First Person,
+  Floor Plan in both switchers.
+
+### Verification
+New test walks every flight on every floor of five building types from the bottom tread to the top
+(fails with the old walls). 16 frontend tests, lint and build pass. In the browser: default view,
+order, climbing floor 1 -> 2, and stepping off a flight sideways.
+
+### Status
+Complete.
+
+## Entry 0111 — 2026-12-10 IST
+
+### Request
+Travel the whole floor by hand and fix every part you cannot reach; where a flat says 3BHK (or
+similar), actually build the rooms.
+
+### Found
+- The generated plans overlap rooms: hotel Room x05/x10 over Housekeeping (its wall ran through
+  the room's door, so both rooms were sealed), flats over the lift core and staircase.
+- North flats on residential floors ended 0.5 m short of the core, leaving a slot nobody fits
+  through, so Apt xB had no usable entrance.
+- Walking straight into a door jamb stopped you dead (a zero sideways slide counted as a move).
+- A wardrobe boxed in the floor beside the bed.
+
+### Changes
+- walkLayout: overlapping rooms are trimmed apart (stairs and lift cores keep their space, then the
+  cut that loses least); walls of other rooms never cross a staircase.
+- Flats are split by their name: living/dining and kitchen by the front door, then a row of
+  bedrooms (Master Bedroom, Bedroom 2, ...) and bathrooms behind, each with its own door and
+  furniture (beds, bedside tables, wardrobes, WC, basin, shower, counter, fridge, sofa). 3BHK = 3
+  bedrooms, Penthouse = 3; a narrow flat drops its second bathroom before a bedroom. Hotel rooms
+  get an ensuite. The HUD shows e.g. "Apt 2A — 3BHK · Master Bedroom", names hang in each room and
+  the flat's name over its front door.
+- Movement: walking into a jamb slides you into the doorway; walker 0.5 m wide.
+- floorLayouts: a 1 m lobby corridor in front of the north flats (flats 0.5 m shallower); hotel
+  rooms 5.6 m wide so they clear the service rooms.
+
+### Verification
+- New tests over every distinct floor plan of every building in the app plus extra floor types
+  (8 plans): no standable area out of reach; a frame-by-frame walk with the app's movement code
+  gets into all 123 rooms and flat rooms; flats have the bedrooms their names promise, plus
+  kitchen, living and bathroom, all reachable; hotel rooms have an ensuite; jamb sliding.
+  21 frontend tests, lint and build pass.
+- In the browser, steering with real key presses: Karle Town Centre floor 2 reached 39/39
+  places, The Leela Palace Hotel floor 1 reached 23/23.
+
+### Status
+Complete.

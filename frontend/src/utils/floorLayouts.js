@@ -63,12 +63,14 @@ export function getFloorRooms(building, floor, floorIndex, totalFloors) {
       { x: 23, z: 10,  w: 2, d: 4,  label: 'Staircase B',         area: 8,   color: '#475569', type: 'stair' },
       { x: 1,  z: 10,  w: 12, d: 2.5, label: 'Corridor (North)',  area: 30,  color: '#334155', type: 'corridor' },
       { x: 25, z: 10,  w: 12, d: 2.5, label: 'Corridor (South)', area: 30,  color: '#334155', type: 'corridor' },
-      { x: 1,  z: 0.5, w: 13, d: 9,  label: `Apt ${aptSuffix('A')} — 3BHK (NE Wing)`, area: 117, color: '#a78bfa', type: 'apt' },
-      { x: 16, z: 0.5, w: 10, d: 9,  label: `Apt ${aptSuffix('B')} — 2BHK (NW Wing)`, area: 90,  color: '#818cf8', type: 'apt' },
+      { x: 1,  z: 0.5, w: 13, d: 8.5, label: `Apt ${aptSuffix('A')} — 3BHK (NE Wing)`, area: 111, color: '#a78bfa', type: 'apt' },
+      // Lobby corridor along the north flats, so every front door opens onto it.
+      { x: 1,  z: 9,   w: 36, d: 1,  label: 'Lift Lobby Corridor', area: 36, color: '#334155', type: 'corridor' },
+      { x: 16, z: 0.5, w: 10, d: 8.5, label: `Apt ${aptSuffix('B')} — 2BHK (NW Wing)`, area: 85,  color: '#818cf8', type: 'apt' },
       { x: 1,  z: 13,  w: 10, d: 9,  label: `Apt ${aptSuffix('C')} — 2BHK (SE Wing)`, area: 90,  color: '#c084fc', type: 'apt' },
       { x: 14, z: 13,  w: 9,  d: 9,  label: `Apt ${aptSuffix('D')} — 1BHK (SW Wing)`, area: 81,  color: '#a855f7', type: 'apt' },
       { x: 25, z: 13,  w: 12, d: 9,  label: `Apt ${aptSuffix('E')} — 3BHK (Corner)`, area: 108, color: '#7c3aed', type: 'apt' },
-      { x: 25, z: 0.5, w: 12, d: 9,  label: `Apt ${aptSuffix('F')} — Penthouse Suite`, area: 108, color: '#6366f1', type: 'apt' },
+      { x: 25, z: 0.5, w: 12, d: 8.5, label: `Apt ${aptSuffix('F')} — Penthouse Suite`, area: 102, color: '#6366f1', type: 'apt' },
       { x: 13, z: 14.5,w: 2, d: 7.5, label: 'Service Shaft',      area: 15,  color: '#1e293b', type: 'service' },
       { x: 23, z: 14.5,w: 2, d: 7.5, label: 'Utility Room',       area: 15,  color: '#1e293b', type: 'service' },
     ];
@@ -76,13 +78,14 @@ export function getFloorRooms(building, floor, floorIndex, totalFloors) {
 
   // 2. Hotel Floor Plate
   if (isHotel && !isGround && !isRoof) {
+    // Five rooms a side, 5.6 m wide, clear of the service rooms at x = 33.
     const rooms = [];
     rooms.push({ x: 1, z: 10, w: 36, d: 3, label: 'Main Corridor', area: 108, color: '#334155', type: 'corridor' });
     ['101','102','103','104','105'].forEach((rnum, i) => {
-      rooms.push({ x: 2 + i * 7, z: 1, w: 6, d: 8, label: `Room ${F}${rnum.slice(1)}`, area: 48, color: '#a78bfa', type: 'room' });
+      rooms.push({ x: 2 + i * 6.2, z: 1, w: 5.6, d: 8, label: `Room ${F}${rnum.slice(1)}`, area: 45, color: '#a78bfa', type: 'room' });
     });
     ['106','107','108','109','110'].forEach((rnum, i) => {
-      rooms.push({ x: 2 + i * 7, z: 14, w: 6, d: 8, label: `Room ${F}${rnum.slice(1)}`, area: 48, color: '#818cf8', type: 'room' });
+      rooms.push({ x: 2 + i * 6.2, z: 14, w: 5.6, d: 8, label: `Room ${F}${rnum.slice(1)}`, area: 45, color: '#818cf8', type: 'room' });
     });
     rooms.push({ x: 33, z: 1,  w: 4, d: 8,  label: 'Housekeeping', area: 32, color: '#475569', type: 'service' });
     rooms.push({ x: 33, z: 14, w: 4, d: 8,  label: 'Linen Store',   area: 32, color: '#334155', type: 'service' });

@@ -322,13 +322,18 @@ export default function App() {
   }, [city, handleCitySelect]);
 
   // Interior walkthrough handlers
-  const handleEnterInterior = useCallback(() => {
-    if (!selectedBuilding) return;
+  // `bld` is passed when the button also selects the building in the same
+  // click, before selectedBuilding has updated. Buttons wired straight to this
+  // handler pass a click event instead, which is ignored.
+  const handleEnterInterior = useCallback((bld) => {
+    const target = bld?.building_id ? bld : selectedBuilding;
+    if (!target) return;
+    if (target !== selectedBuilding) setSelected(target);
     setInteriorActive(true);
     setCurrentFloorIdx(0);
     // buildFullFloorList synthesizes ALL floors from floor_count, not just named key floors
-    const floorList = buildFullFloorList(selectedBuilding);
-    flyToFloorFnRef.current?.(selectedBuilding, 0, floorList);
+    const floorList = buildFullFloorList(target);
+    flyToFloorFnRef.current?.(target, 0, floorList);
   }, [selectedBuilding]);
 
   const handleExitInterior = useCallback(() => {
