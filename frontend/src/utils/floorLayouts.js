@@ -4,17 +4,17 @@ import { getFloorULPIN } from './ulpinGenerator.js';
 
 export function floorMeta(label = '', idx = 0, total = 1) {
   const l = (label || '').toLowerCase();
-  if (l.includes('ground') || idx === 0)         return { icon: '◫', type: 'Ground Floor', color: '#919191', category: 'Ground & Lobby' };
-  if (l.includes('roof') || idx === total - 1)   return { icon: '▲', type: 'Rooftop',      color: '#a6a6a6', category: 'Rooftop & Sky' };
-  if (l.includes('park') || l.includes('car'))   return { icon: 'P', type: 'Parking',      color: '#737373', category: 'Parking' };
-  if (l.includes('mech') || l.includes('plant')) return { icon: '◈', type: 'Mechanical',   color: '#a3a3a3', category: 'Mechanical & Plant' };
-  if (l.includes('lobby') || l.includes('recep'))return { icon: '◫', type: 'Lobby',        color: '#bdbdbd', category: 'Entrance Lobby' };
-  if (l.includes('sky') || l.includes('observ')) return { icon: '▲', type: 'Sky Level',    color: '#c2c2c2', category: 'Sky Lounge' };
-  if (l.includes('pool') || l.includes('club'))  return { icon: '◈', type: 'Amenity',      color: '#d4d4d4', category: 'Amenities & Club' };
-  if (l.includes('base') || l.includes('sub') || idx < 0) return { icon: '▼', type: 'Basement', color: '#525252', category: 'Basement' };
-  if (idx < total * 0.25) return { icon: '◆', type: 'Commercial', color: '#d4d4d4', category: 'Retail & Commercial' };
-  if (idx < total * 0.55) return { icon: '■', type: 'Office',     color: '#a3a3a3', category: 'Commercial Office' };
-  return { icon: '●', type: 'Residential', color: '#c2c2c2', category: 'Residential Suites' };
+  if (l.includes('ground') || idx === 0)         return { type: 'Ground Floor', color: '#919191', category: 'Ground & Lobby' };
+  if (l.includes('roof') || idx === total - 1)   return { type: 'Rooftop',      color: '#a6a6a6', category: 'Rooftop & Sky' };
+  if (l.includes('park') || l.includes('car'))   return { type: 'Parking',      color: '#737373', category: 'Parking' };
+  if (l.includes('mech') || l.includes('plant')) return { type: 'Mechanical',   color: '#a3a3a3', category: 'Mechanical & Plant' };
+  if (l.includes('lobby') || l.includes('recep'))return { type: 'Lobby',        color: '#bdbdbd', category: 'Entrance Lobby' };
+  if (l.includes('sky') || l.includes('observ')) return { type: 'Sky Level',    color: '#c2c2c2', category: 'Sky Lounge' };
+  if (l.includes('pool') || l.includes('club'))  return { type: 'Amenity',      color: '#d4d4d4', category: 'Amenities & Club' };
+  if (l.includes('base') || l.includes('sub') || idx < 0) return { type: 'Basement', color: '#525252', category: 'Basement' };
+  if (idx < total * 0.25) return { type: 'Commercial', color: '#d4d4d4', category: 'Retail & Commercial' };
+  if (idx < total * 0.55) return { type: 'Office',     color: '#a3a3a3', category: 'Commercial Office' };
+  return { type: 'Residential', color: '#c2c2c2', category: 'Residential Suites' };
 }
 
 export function typeColor(type) {

@@ -139,13 +139,6 @@ export default function App() {
   const [showLanding, setShowLanding]     = useState(true);
   const [landingExiting, setLandingExiting] = useState(false);
 
-  // Prefetch CesiumViewer chunk while landing page is visible without creating a WebGL context
-  useEffect(() => {
-    const id = typeof requestIdleCallback !== 'undefined'
-      ? requestIdleCallback(() => import('./components/CesiumViewer.jsx'))
-      : setTimeout(() => import('./components/CesiumViewer.jsx'), 1500);
-    return () => (typeof cancelIdleCallback !== 'undefined' ? cancelIdleCallback(id) : clearTimeout(id));
-  }, []);
   // Interior walkthrough state
   const [interiorActive, setInteriorActive] = useState(false);
   const [currentFloorIdx, setCurrentFloorIdx] = useState(0);
@@ -407,9 +400,12 @@ export default function App() {
 
       {/* 3. Full-Bleed 3D Cesium Engine (Earth Globe) */}
       <div style={{ width: '100%', height: '100%' }}>
-        {(!showLanding || landingExiting) && (
+        {/* Mounted behind the (opaque) landing page too, so it can load the
+            pilot cities' 3D tiles before you open one. */}
+        {(
           <Suspense fallback={<div style={{ width: '100%', height: '100%', background: '#0a0a0a' }} />}>
             <CesiumViewer
+              prewarm={showLanding && !landingExiting}
               city={city}
               flyTimestamp={flyTimestamp}
               buildings={buildings}

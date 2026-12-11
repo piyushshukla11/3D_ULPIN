@@ -861,7 +861,7 @@ export default function Building3DView({
             color: '#e5e5e5',
             whiteSpace: 'nowrap',
           }}>
-            🔑 {hoveredFloor.ulpin || getFloorULPIN(building, hoveredFloor.fi)}
+            {hoveredFloor.ulpin || getFloorULPIN(building, hoveredFloor.fi)}
           </div>
           <div style={{ fontSize: 10, color: '#d4d4d4', marginTop: 4 }}>
             {hoveredFloor.meta.category}
