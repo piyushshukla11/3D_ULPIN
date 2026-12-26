@@ -48,4 +48,4 @@ def from_decision(tier: str, predicate: str, decision: Decision, rid_a: str, rid
     return ExplainObject(tier, predicate, decision.status, rid_a, rid_b, rounded(decision.value) or 0.0,
                          limit=rounded(decision.limit), sigma=rounded(decision.sigma), probability=rounded(decision.p_met),
                          smallest_provable=rounded(decision.smallest_provable), sigma_needed=rounded(decision.sigma_needed),
-                         recommendation=f"{text} {decision.reason}".strip(), **extra)
+                         recommendation=f"{text} {decision.explain(extra.get('unit', ''))}".strip(), **extra)

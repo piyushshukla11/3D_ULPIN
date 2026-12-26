@@ -1,18 +1,20 @@
 # Research behind 3D ULPIN
 
 This folder holds the evidence for the project: what was read, what data exists, what the law says, what other
-teams have built, and what is wrong with our own code. The `backtobasics` branch acts on it.
+teams have built, and what is wrong with our own code. The code in `src/` acts on it.
 
 | Start here | |
 |---|---|
 | [`novelty.md`](novelty.md) | What the paper may and may not claim |
 | [`audit/`](audit/) | 37 findings about our own project, each with a check you can run: 0 pass on the old code, 37 on the new |
 | [`legal/statutes.md`](legal/statutes.md) | Which laws apply, checked at source |
-| [`literature_matrix.csv`](literature_matrix.csv) | 77 references: main finding, how we use it, how much was read |
+| [`literature_matrix.csv`](literature_matrix.csv) | 79 references: main finding, how we use it, how much was read |
 | [`notes/`](notes/) | Reading notes with exact quotes |
 | [`similar_projects.md`](similar_projects.md) | 73 other public projects on the same problem |
 | [`datasets/`](datasets/) | Every dataset and model considered, with licences and small samples |
 | [`repos.md`](repos.md) | Related open-source tools |
+| [`citations_check.md`](citations_check.md) | Every source of the paper, what we say about it, and the passage behind it |
+| [`conferences.md`](conferences.md) | Where the paper could go: deadlines, formats and rules |
 | [`recheck.md`](recheck.md) | What we got wrong and corrected |
 | [`progress.md`](progress.md) | Log of the work on this folder |
 

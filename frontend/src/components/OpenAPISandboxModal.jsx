@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { allocateULPIN, verifyCandidateGeometry, getLineage, validateObject, addSurvey } from '../mock/api.js';
 import { OBJECT_CLASSES } from '../utils/grammar.js';
 import { boxSolid } from '../utils/geometry.js';
+import { failureName } from '../utils/registryClient.js';
+import { READ_ONLY_NOTE, useReadOnly } from '../utils/useReadOnly.js';
 import { FlatFinder } from './FlatFinder.jsx';
 import { SurveyForm, Tier } from './SurveyCheck.jsx';
 
@@ -35,7 +37,7 @@ function Failure({ error }) {
   if (!error) return null;
   return (
     <div className="card anim-fade-in" role="alert" style={{ marginTop: '16px', border: '1px solid var(--border)' }}>
-      <span className="badge badge-invalid">{error.status ? `HTTP ${error.status}` : 'NO SERVER'}</span>
+      <span className="badge badge-invalid">{failureName(error)}</span>
       <div style={{ marginTop: '8px', fontSize: '12px' }}>{error.message}</div>
     </div>
   );
@@ -67,6 +69,7 @@ export default function OpenAPISandboxModal({ onClose }) {
   const [boundary, setBoundary] = useState('INNER_FACE');
   const [box, setBox] = useState(START_BOX);
   const [rid, setRid] = useState('');
+  const readOnly = useReadOnly();
 
   const allocate = useRequest(allocateULPIN);
   const verify = useRequest(verifyCandidateGeometry);
@@ -114,7 +117,7 @@ export default function OpenAPISandboxModal({ onClose }) {
 
         <div style={{ marginTop: '16px', maxHeight: '440px', overflowY: 'auto' }}>
           <p style={{ fontSize: '12px', color: 'var(--text-secondary)', margin: '0 0 12px' }}>
-            Every answer comes from the registry server. IDs created here are test records, not official ULPINs.
+            Every answer comes from the registry server. {readOnly ? READ_ONLY_NOTE : 'IDs created here are test records, not official ULPINs.'}
           </p>
 
           {tab === 'flats' && <FlatFinder ulpin={ulpin} building={building} />}

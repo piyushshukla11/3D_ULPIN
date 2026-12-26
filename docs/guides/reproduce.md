@@ -35,7 +35,8 @@ which depend on the computer and even on its power settings. The first attempt f
 * Random numbers have fixed seeds. Training, validation and test parts are chosen by a hash of the site or city block, so they never change.
 * New York and OpenStreetMap change every day. `experiments/fetch.py` tells whether a file is the one we used; otherwise expect small differences in E5 and E6.
 * The models are stored in `models/`. Training them again gives similar, not identical ones: `E05_floors/run.py --train` for M4; for M3 the scripts `train_trees.py`,
-  `train_network.py` (also with `--plain`), `choose_share.py` and `fit_confidence.py` in `E07_units/`, in this order.
+  `train_network.py` (also with `--plain`), `choose_share.py` and `fit_confidence.py` in `E07_units/`, in this order. `repeat.py` measures how much another random start changes; its
+  trainings take 10 to 20 minutes each, so `make reproduce` does not repeat them.
 
 ## High-end mode
 

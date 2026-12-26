@@ -26,7 +26,7 @@ say in which cells the corners are.
 ## Results
 
 On 2,700 real flat outlines, 94.6% of the keys survive a survey error of 2 cm and 86.5% one of 5 cm. A wall moved by 50 cm is noticed in 99.6% of cases, one moved by
-1 m always. Rounding to 10 cm, as another project does, survives in 1.8% and 0.04%. A key from the centre and size of a flat survives as often as ours up to an error of 5 cm, and more
+1 m always. Rounding to 10 cm survives in 1.8% and 0.04%. A key from the centre and size of a flat survives as often as ours up to an error of 5 cm, and more
 often at 10 cm (76.6% against 46.0%), but it notices only 22.4% of the 50 cm changes.
 
 ## Limits

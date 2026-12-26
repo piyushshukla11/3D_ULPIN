@@ -4116,3 +4116,79 @@ Let the new version run beside an older copy on the same computer.
 
 ### Status
 Complete.
+
+## Entry 0123 — 2026-12-26 IST
+
+### Request
+Be ready for a conference before its name, date and format are known: paper, talk and live demo. The team agreed on Apache-2.0. Testing a real Indian building comes later.
+
+### Changes
+- **Licence:** Apache-2.0, with `NOTICE` for everything that keeps other terms (problem statement, paper, stored papers, data). Ten unused pictures without a known source removed.
+- **Paper:** all 36 sources checked against their text (`research/citations_check.md`, `research/tools/check_quotes.py`), objections of a strict reviewer (`paper/review.md`), an anonymous version
+  (`paper/anonymous.tex`), a list of conferences (`research/conferences.md`).
+- **Talk:** `talk/slides.pptx` built by `scripts/slides.py` from the result files, with notes and six backup slides; `talk/questions.md`. `scripts/check_claims.py` now reads slides and notes too.
+- **Demo:** `run.sh --demo` (finished build, empty registry, own ports), the route in `talk/demo.md`, and `scripts/demo_check.py`, which walks it in a browser, also without internet, and records it.
+- **Read-only server:** `ULPIN_READ_ONLY`, on by default in the hosting commands. Every write request is refused except three calculations; SQLite refuses to write too.
+- **E7 repeated:** `experiments/E07_units/repeat.py` trains the networks from other random starts.
+
+### Errors and corrections
+- **A claim of ours was mostly luck.** We had said that varied training plans decide whether M3 works on plans drawn in another way (75.7% against 96.9%). Trained again, the network without them gave 75.7,
+  97.7 and 92.8 percent, and M3 between 87.7 and 98.0. What holds: a better worst case, and a clear gain from bare shapes. Paper, documents and slides now give ranges.
+- Five statements about other work were wrong or too strong. Acar widens the outlines of the base map, not the roofs. STRATA rounds positions to about 1 cm, not 10. The quote about vertical property is by two members of
+  the Survey of India, not by the agency. The minimal detectable bias is now cited from a source we read. The ULPIN has 14 characters, not digits.
+- `GET /validate` writes to the log, so refusing only write requests would not have made the server read-only. In read-only mode it no longer stores anything.
+- The test for leaked tokens still named folders that had been moved, and skipped the whole server. It now reads every file.
+- The 3D view and the first-person walk did not say that their rooms are invented; an earlier clean-up had missed them. Basements of residential towers held flats.
+- Only 2 of 31 demonstration buildings agree with a second source on height or floors. Documented in `limitations.md`, with a test; the demo uses one of the two.
+- Without internet the globe was black. The camera flew too close to buildings. "A violation of 0.41 or more" named no unit.
+- On battery one click of the demo took more than 90 seconds: the globe went on loading behind the open window. It now pauses while a window covers it, and the same click took 5.
+- The commands of the GPU notebook, run in a clean environment, showed that the newest ONNX Runtime needs CUDA 13 and driver 580. `scripts/nvidia_runtime.py` now picks the version that fits.
+
+### Verified
+- 421 backend tests, 36 site tests, lint, build, links, locked documents. The audit: 37 of 37.
+- The demo route walked with and without internet, on battery in power-saver mode, and recorded. The read-only server tried in a browser: registration refused with a reason, search for flats still works.
+- 214 numbers match their result files, 48 quotes are in their sources. The paper has 6 pages without overfull lines. Every slide was looked at.
+- The notebook up to the point where it needs a card: installation, conversion of the small model, refusal without a card.
+
+### Open
+- From the team: conference, names of the authors, their statement on AI tools, one Indian building, a run of the notebook on an NVIDIA card, revoking the old Cesium token.
+- Averaging several trained networks should make M3 steadier. Not tried.
+
+### Status
+Complete, except for the open points.
+
+## Entry 0124 — 2026-12-26 IST
+
+### Request
+A README that looks like that of a professional open-source project, with community files, a neutral tab title, and a city picture.
+
+### Plan
+- The globe hides the credits of Google, Cesium and Esri: `creditContainer` is an element that is never put on the page. Show them first, then take pictures.
+- New README with pictures in `docs/images/`, taken by `scripts/demo_check.py`. Security policy, code of conduct, templates, fuller contributing guide. `scripts/check_docs.py` learns to check pictures, HTML links and links to headings.
+
+### Changes
+- **Site:** the credits of the map stand in a line at the bottom of the globe; the buttons and panels moved up for it. Neutral tab title and an icon of our own. Two unused pictures of the site template removed.
+- **README:** pictures, the reason for the project, results with their limits, quick start for Linux, macOS and Windows, two short examples, diagram, roadmap, how to cite.
+- **Community files:** `SECURITY.md`, `CODE_OF_CONDUCT.md` (Contributor Covenant 2.1), templates for issues and pull requests, a fuller `CONTRIBUTING.md`. Private vulnerability reporting is on for the fork, so no address
+  has to be published.
+- **Checks:** `scripts/check_docs.py` also follows pictures, HTML links and links to headings; `scripts/demo_check.py` stops when something covers the credits, and `--pictures` takes the pictures of the README.
+
+### Errors and corrections
+- The credits had been hidden since the first version of the globe. Google, Cesium and Esri require them to be visible. `frontend/tests/mapCredits.test.mjs` keeps them on the page.
+- `frontend/package-lock.json` did not name the licence, so the first `./run.sh` in a new copy changed the file.
+- A draft of the README said that the model marks its own mistake as probably wrong. Checked against the true flats: two of its four proposals are wrong, with 71 and 3 percent, its two lowest values. The caption now
+  says that it is least sure about those two.
+
+### Verified
+- 424 backend tests, 38 site tests, lint, links, 214 numbers.
+- Credits read in all four cities on a wide and a narrow window, and once without a Cesium token (Esri): nothing covers them.
+- The demo route with and without internet, and recorded again with the credits.
+- A new copy from GitHub: `./run.sh` had the site and the server up after 73 seconds, and both examples of the README gave what it says.
+- The README looked at on GitHub in light and dark mode and at the width of a phone.
+
+### Open
+- The Windows steps were only read, not run.
+- The start page loads the four cities in advance. Google forbids fetching map content in advance except in limited cases; whether this is one of them is not settled.
+
+### Status
+Complete, except for the open points.

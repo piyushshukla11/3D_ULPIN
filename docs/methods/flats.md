@@ -25,8 +25,11 @@ The result is a proposal. An examiner confirms it.
 On 10,066 flats at Swiss sites the models had not seen, 93.0% are recovered exactly when the plan shows labels and doors, and 77.0% from room shapes alone. The best simple rule
 reaches 54.3% and 10.2%. The optimiser adds 10.5 to 12.4 points.
 
-On 1,220 flats of 400 invented tower storeys, drawn in another style than the Swiss plans, 96.9% are recovered with labels and doors and 87.4% from shapes alone. The same network, trained
-on the Swiss plans only as they are, reaches 75.7% there: how the training data is varied decides whether the method travels.
+On 1,220 flats of 400 invented tower storeys, drawn in another style than the Swiss plans, the result depends on the random start of the training. Five trainings recover between 87.7 and
+98.0 percent there with labels and doors, and between 83.4 and 87.4 percent from shapes alone. At home it hardly changes: 91.5 to 93.3 percent.
+
+A network trained on the Swiss plans only as they are looks as good at home. On the invented storeys three trainings gave anything from 75.7 to 97.7 percent, and 47.7 to 81.6 percent from
+shapes. So varied training plans, together with the trees, do little for the best result and much for the worst.
 
 **Never measured on Indian plans.**
 

@@ -28,6 +28,7 @@ from fastapi.responses import RedirectResponse, Response
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
+from ulpin3d.api.access import ReadOnlyGuard, read_only
 from ulpin3d.api.schemas import (
     AllocateRequest, AllocateResponse, PublicResponse, StoreyRequest, ProposeResponse, ProposedUnitModel,
     ResolveResponse, CurrentNK, LegacyId, StatutoryAnchorModel,
@@ -112,7 +113,7 @@ def get_registry_store() -> RegistryStore:
     global _REGISTRY_STORE
     if _REGISTRY_STORE is None:
         db_path = os.getenv("REGISTRY_DB_PATH", "registry.db")
-        _REGISTRY_STORE = RegistryStore(db_path=db_path)
+        _REGISTRY_STORE = RegistryStore(db_path=db_path, read_only=read_only())
     return _REGISTRY_STORE
 
 
@@ -146,6 +147,7 @@ def geometry_to_mesh(geom: GeometryModel) -> trimesh.Trimesh:
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    read_only()  # stops here when the setting has a typing error
     # Startup: ensure stores are initialized
     get_registry_store()
     get_rrr_store()
@@ -169,6 +171,7 @@ app = FastAPI(
 # CORS: the frontend sends no cookies or auth headers, so credentials stay off.
 # "*" with credentials on would let any website make credentialed calls.
 # Restrict origins in production with CORS_ORIGINS="https://app.example.org,https://other".
+app.add_middleware(ReadOnlyGuard)  # inside CORS, so that a browser may read the refusal
 _cors_origins = [o.strip() for o in os.environ.get("CORS_ORIGINS", "*").split(",") if o.strip()]
 app.add_middleware(
     CORSMiddleware,
@@ -265,6 +268,7 @@ def health_check():
         "service": "3d-ulpin-backend",
         "version": __version__,
         "cadastral_registry": "active",
+        "read_only": read_only(),
         "endpoints": [
             "/units/propose", "/allocate", "/resolve/{rid}", "/public/{public_id}", "/verify", "/lineage/{rid}",
             "/cover", "/explain/{finding_id}", "/validate/{rid}", "/observe/{rid}",
@@ -546,20 +550,24 @@ def validate_rid(
     rid: str = Path(..., description="The ID to check"),
     tiers: str = Query(",".join(TIERS), description="Comma-separated tier list"),
 ):
-    """Every requested tier reports. A check without the evidence it needs says UNVERIFIABLE and names what is missing."""
+    """Every requested tier reports. A check without the evidence it needs says UNVERIFIABLE and names what is missing.
+
+    The result goes into the log, unless the server is read-only."""
     wanted = [t.strip().upper() for t in tiers.split(",") if t.strip()]
     if not wanted or set(wanted) - set(TIERS):
         raise HTTPException(status_code=422, detail=f"tiers must be a selection of {','.join(TIERS)}")
     store = get_registry_store()
     version = _registered(rid)["current_nk"]["version"]
     result = ObjectChecker(store, get_rrr_store(), rid).run(wanted)
-    with store.transaction():
-        for tier in result["tier_results"]:
-            for f in tier["findings"]:
-                _FINDINGS_CACHE[f.finding_id] = f
+    findings = [f for tier in result["tier_results"] for f in tier["findings"]]
+    for f in findings:
+        _FINDINGS_CACHE[f.finding_id] = f
+    if not read_only():
+        with store.transaction():
+            for f in findings:
                 store.append_audit_log(rid, f"VALIDATE_{f.tier}", "API", f.to_dict(), f.finding_id)
-        if set(wanted) == set(TIERS):
-            store.save_validation(rid, version, result["overall_status"], {t["tier"]: t["status"] for t in result["tier_results"]})
+            if set(wanted) == set(TIERS):
+                store.save_validation(rid, version, result["overall_status"], {t["tier"]: t["status"] for t in result["tier_results"]})
     return ValidateResponse(rid=rid, overall_status=result["overall_status"],
                             tier_results=[_tier_result(t) for t in result["tier_results"]],
                             evidence_sufficiency=EvidenceSufficiency(**result["evidence_sufficiency"]))

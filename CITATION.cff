@@ -6,6 +6,7 @@ authors:
   - name: The 3D ULPIN Team        # to be replaced by the names of all contributors
 version: 2.0.0.dev0
 date-released: "2026-12-25"
+license: Apache-2.0
 repository-code: https://github.com/piyushshukla11/3D_ULPIN
 abstract: >-
   A research prototype that gives flats, floors, parking levels and tunnels a proposed 3D identifier and tells what the

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
-import { createRegistry, RegistryError } from '../src/utils/registryClient.js';
+import { createRegistry, failureName, RegistryError } from '../src/utils/registryClient.js';
 import { boxSolid, signedVolume } from '../src/utils/geometry.js';
 
 async function withServer(handler, run) {
@@ -50,4 +50,10 @@ test('the sandbox box is closed, points outwards and sits where it was asked to'
   const edges = new Map();
   for (const [a, b, c] of box.faces) for (const [p, q] of [[a, b], [b, c], [c, a]]) edges.set(`${p}-${q}`, true);
   for (const key of edges.keys()) assert.ok(edges.has(key.split('-').reverse().join('-')));
+});
+
+test('a failure gets a short name', () => {
+  assert.equal(failureName({ status: 0 }), 'NO SERVER');
+  assert.equal(failureName({ status: 403 }), 'READ-ONLY');
+  assert.equal(failureName({ status: 422 }), 'HTTP 422');
 });

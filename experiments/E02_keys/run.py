@@ -54,7 +54,7 @@ def version_1(o, low, high, stored=None):
 
 
 def rounded_10_cm(o, low, high, stored=None):
-    """Corners rounded to 10 cm, as the STRATA project does."""
+    """Corners rounded to 10 cm. The STRATA project rounds heights so and positions to about 1 cm, which survives even less."""
     p = without_details(o, 0.10)
     return text(sorted(np.round(p * 10).astype(int).tolist()), round(low * 10), round(high * 10)), None
 

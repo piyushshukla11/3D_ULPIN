@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useMemo } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { floorMeta, getFloorRooms, typeColor } from '../utils/floorLayouts.js';
+import { floorKind, getFloorRooms, typeColor } from '../utils/floorLayouts.js';
 import { getFloorULPIN } from '../utils/ulpinGenerator.js';
 
 export default function Building3DView({
@@ -343,7 +343,7 @@ export default function Building3DView({
 
     // Build each visible floor
     renderedFloors.forEach(({ f, fi }, vIdx) => {
-      const meta = floorMeta(f.label, fi, totalFloors);
+      const meta = floorKind(building, f, fi, totalFloors);
       const isSelected = fi === clampedIdx;
       const floorColor = new THREE.Color(meta.color);
 
@@ -482,7 +482,7 @@ export default function Building3DView({
       setHoveredFloor({
         fi: uData.fi,
         label: uData.f?.label || `Level ${uData.fi}`,
-        meta: floorMeta(uData.f?.label, uData.fi, totalFloors),
+        meta: floorKind(building, uData.f, uData.fi, totalFloors),
         elev: (floorH * Math.max(0, uData.fi)).toFixed(0),
         room: uData.type === 'room' ? uData.room : null,
         ulpin: uData.f?.ulpin || uData.f?.canonical_rid || getFloorULPIN(building, uData.fi),
@@ -635,7 +635,7 @@ export default function Building3DView({
               border: '1px solid rgba(229, 229, 229, 0.35)',
               fontWeight: 700,
             }}>
-              WHOLE BUILDING INTERIOR
+              INVENTED ROOMS, NOT A SURVEY
             </span>
           </div>
 

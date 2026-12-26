@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { INVENTED, REAL } from '../data/exampleStoreys.js';
 import { allocateULPIN, proposeUnits } from '../mock/api.js';
+import { failureName } from '../utils/registryClient.js';
 import { isRight, storeyRequest } from '../utils/storeyRequest.js';
 
 const STOREYS = {
@@ -85,7 +86,7 @@ export function FlatFinder({ ulpin, building }) {
       <div style={{ ...small, marginTop: '4px' }}>{storey.rooms.length} rooms. Source: {source}.</div>
 
       {error && <div className="card" role="alert" style={{ marginTop: '10px', fontSize: '12px' }}>
-        <span className="badge badge-invalid">{error.status ? `HTTP ${error.status}` : 'NO SERVER'}</span> {error.message}</div>}
+        <span className="badge badge-invalid">{failureName(error)}</span> {error.message}</div>}
 
       {answer && (
         <div className="card anim-fade-in" style={{ marginTop: '10px', fontSize: '12px' }}>

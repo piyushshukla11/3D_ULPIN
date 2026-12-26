@@ -16,6 +16,8 @@
 | How to repeat everything | [guides/reproduce.md](guides/reproduce.md) |
 | How to choose Normal or High-end mode | [guides/gpu_modes.md](guides/gpu_modes.md) |
 | The paper | [paper/](../paper/README.md) |
+| The talk, the live demo and likely questions | [talk/](../talk/README.md) |
+| How to contribute, and how to report a security problem | [CONTRIBUTING.md](../CONTRIBUTING.md), [SECURITY.md](../SECURITY.md) |
 | How to work on the code | [guides/development.md](guides/development.md), [guides/testing.md](guides/testing.md), [guides/dependencies.md](guides/dependencies.md) |
 
-Literature, law, similar projects and the audit of the code are on the `research` branch.
+Literature, law, similar projects and the audit of the code are in [research/](../research/README.md).

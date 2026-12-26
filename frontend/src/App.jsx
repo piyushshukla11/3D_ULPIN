@@ -30,7 +30,7 @@ function IonNotice() {
   if (ION_ENABLED || hidden) return null;
   return (
     <div role="status" style={{
-      position: 'fixed', right: 24, bottom: 76, zIndex: 95, maxWidth: 340, padding: '10px 12px',
+      position: 'fixed', right: 24, bottom: 'calc(var(--credit-line) + 66px)', zIndex: 95, maxWidth: 340, padding: '10px 12px',
       borderRadius: 10, background: 'rgba(12, 12, 12, 0.95)', border: '1px solid #404040',
       color: '#d4d4d4', fontSize: 12, lineHeight: 1.45, boxShadow: '0 8px 24px rgba(0,0,0,.5)',
     }}>
@@ -414,7 +414,8 @@ export default function App() {
               currentFloorIdx={currentFloorIdx}
               onCameraControlsReady={handleCameraControlsReady}
               quality={quality.id}
-              paused={showPhotogrammetryPage}
+              // A window covers the globe. Loading tiles behind it would only make the window slow.
+              paused={showPhotogrammetryPage || showValidation || showConflicts || showStrata || showSandbox || showExport}
               surveys={surveyLayers}
             />
           </Suspense>
@@ -567,7 +568,7 @@ export default function App() {
         /* City intro banner */
         .city-banner {
           position: fixed;
-          bottom: 80px; left: 50%; transform: translateX(-50%);
+          bottom: calc(var(--credit-line) + 70px); left: 50%; transform: translateX(-50%);
           z-index: 150;
           background: rgba(12, 12, 12,0.92);
           backdrop-filter: blur(20px);

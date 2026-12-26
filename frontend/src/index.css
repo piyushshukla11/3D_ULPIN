@@ -8,6 +8,8 @@
 
 /* ── Design Tokens ─────────────────────────────────────────── */
 :root {
+  --credit-line:   28px;   /* kept free at the bottom of the globe for the credits of the map */
+
   /* Voyage-matched backgrounds */
   --bg-void:       #050505;
   --bg-deep:       #0a0a0a;
@@ -412,12 +414,33 @@ h3 {
   to { opacity: 1; transform: scale(1); }
 }
 
+/* ── Credits of the map: Google, Cesium and Esri require them to be visible ── */
+#map-credits {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 60;
+  min-height: var(--credit-line);
+  padding: 2px 24px;
+  display: flex;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.72);
+}
+#map-credits .cesium-widget-credits {
+  position: static;
+  color: #d4d4d4;
+  font-size: 10px;
+  line-height: 12px;
+}
+#map-credits a { color: #fafafa; }
+#map-credits .cesium-credit-expand-link { margin-left: 10px; }
+#map-credits img { height: 18px; width: auto; vertical-align: middle; }
+
 /* ── Detail Panel Sidebar (Google Maps / Apple Maps style) ── */
 .detail-panel {
   position: fixed;
   top: 60px;
   right: 16px;
-  bottom: 16px;
+  bottom: calc(var(--credit-line) + 10px);
   width: 380px;
   max-width: calc(100vw - 32px);
   display: flex;

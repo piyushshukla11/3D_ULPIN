@@ -5,7 +5,7 @@
 | Code | Checks passed | Output |
 |---|---|---|
 | Old: `pro1`, commit `b1cea38` | **0 of 37** | [`results_pro1.json`](results_pro1.json) |
-| New: `backtobasics` | **37 of 37** | [`results_backtobasics.json`](results_backtobasics.json) |
+| New: version 2, commit `5de734c` | **37 of 37** | [`results_backtobasics.json`](results_backtobasics.json) |
 
 ```bash
 python research/audit/run.py                 # all checks, on this checkout
@@ -62,4 +62,4 @@ code, and 24 checks passed wrongly.
 | A36 | Every building in two lists carried a green "Verified". A real tower in Singapore had invented lease terms, shares and a survey plan number | The same harm as A17; our own clean-up had missed it |
 | A37 | An old console showed "Cryptographic Sign-Off Recorded" without contacting the server | A pretended signature |
 
-The fixes and their tests are on `backtobasics`, in `tests/regression/`.
+The fixes and their tests are in `tests/regression/`.

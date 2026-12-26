@@ -1,0 +1,21 @@
+name: An idea
+description: A new check, a data source, a law we missed, or a better way to do something
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is missing today?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What do you suggest?
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Sources
+      description: For laws, standards and data, a link to the official page and the licence. The project does not accept facts without a source.

@@ -1,0 +1,37 @@
+name: Something is wrong
+description: An error, a wrong result, or a document that does not match the program
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Security problems do not belong here. Please use the private form named in SECURITY.md."
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we repeat it?
+      description: Commands or clicks, and the input. Leave out names, addresses and other private data.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The commit, from `git rev-parse --short HEAD`
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: System
+      placeholder: Ubuntu 24.04, Python 3.12, Node 22, Chrome
+  - type: textarea
+    id: log
+    attributes:
+      label: Messages in the terminal or browser
+      render: text

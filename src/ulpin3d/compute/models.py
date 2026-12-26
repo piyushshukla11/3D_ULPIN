@@ -67,6 +67,8 @@ def providers(device: str) -> List[Tuple[str, Dict[str, str]]]:
 @lru_cache(maxsize=16)
 def _session(path: str, device: str):
     import onnxruntime
+    if device == "cuda" and hasattr(onnxruntime, "preload_dlls"):
+        onnxruntime.preload_dlls()        # the CUDA libraries that pip installed; the system need not have any
     options = onnxruntime.SessionOptions()
     options.log_severity_level = 3
     options.intra_op_num_threads = int(os.environ.get("ULPIN_THREADS", 0))      # 0: all cores

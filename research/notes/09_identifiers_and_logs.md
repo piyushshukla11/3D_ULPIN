@@ -8,7 +8,7 @@
 **Dodis et al. 2008** (key sections). A *secure sketch* publishes helper data that "allows exact recovery of w
 given another value that is close to w". Our stored grid shift is a simple, non-secret case of this.
 
-**Similar projects:** STRATA hashes geometry with heights rounded to 10 cm; others hash rounded centroids or
+**Similar projects:** STRATA hashes geometry with positions rounded to about 1 cm and heights to 10 cm (read again in its code on 26 December 2026); others hash rounded centroids or
 exact coordinates. See `../similar_projects.md`.
 
 **Crosby & Wallach 2009** (key sections). A log is not tamper-evident if nobody checks its commitments. A

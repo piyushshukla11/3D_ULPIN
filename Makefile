@@ -1,7 +1,7 @@
 PY ?= .venv/bin/python
 export TMPDIR := $(CURDIR)/runs/.tmp
 
-.PHONY: setup setup-nvidia setup-intel test test-backend test-site lint run data models experiments tables reproduce
+.PHONY: slides setup setup-nvidia setup-intel test test-backend test-site lint run demo demo-check data models experiments tables reproduce
 setup:
 	test -x $(PY) || python3 -m venv .venv
 	$(PY) -m pip install -q -e ".[dev]"
@@ -9,8 +9,9 @@ setup:
 
 # The builds of ONNX Runtime replace each other; only one can be installed.
 setup-nvidia: setup
+	$(PY) scripts/nvidia_runtime.py
 	$(PY) -m pip uninstall -q -y onnxruntime onnxruntime-openvino
-	$(PY) -m pip install -q onnxruntime-gpu
+	$(PY) -m pip install -q "$$($(PY) scripts/nvidia_runtime.py)"
 
 setup-intel: setup
 	$(PY) -m pip uninstall -q -y onnxruntime onnxruntime-gpu
@@ -30,10 +31,20 @@ lint:
 	$(PY) scripts/check_docs.py
 	$(PY) scripts/results_page.py --check
 	$(PY) scripts/check_claims.py
+	$(PY) research/tools/check_quotes.py
 	cd frontend && npm run lint
 
 run:
 	./run.sh
+
+# Showing the project live: talk/demo.md
+demo:
+	./run.sh --demo
+
+# In a second terminal, while `make demo` runs. OFFLINE=1 cuts the internet off.
+demo-check:
+	$(PY) -c "import playwright" 2>/dev/null || ($(PY) -m pip install -q -e ".[demo]" && $(PY) -m playwright install chromium)
+	$(PY) scripts/demo_check.py $(if $(OFFLINE),--offline --wait 5)
 
 # --- Repeating the experiments: docs/guides/reproduce.md ---------------------------------------------------------------
 # COMPUTE=high runs E8 and E11 on an NVIDIA card and writes to results/high/.
@@ -65,6 +76,11 @@ experiments: data models
 	$(RUN)/E09_ranking/run.py
 	$(RUN)/E10_speed/run.py
 	$(RUN)/E11_modes/run.py --mode $(COMPUTE)
+
+# Slides of the talk. Overwrites changes made in PowerPoint.
+slides:
+	$(PY) -c "import pptx" 2>/dev/null || $(PY) -m pip install -q -e ".[talk]"
+	$(PY) scripts/slides.py
 
 tables:
 	$(PY) scripts/results_page.py

@@ -1,0 +1,222 @@
+{
+ "experiment": "E07_repeat",
+ "question": "How much does the result of M3 depend on the random start of the training?",
+ "data": "test homes and drawn storeys of E7",
+ "trainings": {
+  "M3": 5,
+  "network, Swiss plans only + optimiser": 3
+ },
+ "results": {
+  "M3": {
+   "real homes": {
+    "labels and doors": {
+     "by_seed": {
+      "0": 0.9302,
+      "1": 0.9229,
+      "2": 0.9148,
+      "3": 0.9326,
+      "4": 0.9275
+     },
+     "lowest": 0.9148,
+     "highest": 0.9326,
+     "mean": 0.9256,
+     "deviation": 0.007
+    },
+    "labels only": {
+     "by_seed": {
+      "0": 0.8477,
+      "1": 0.8425,
+      "2": 0.8457,
+      "3": 0.8514,
+      "4": 0.8449
+     },
+     "lowest": 0.8425,
+     "highest": 0.8514,
+     "mean": 0.8464,
+     "deviation": 0.0033
+    },
+    "doors only": {
+     "by_seed": {
+      "0": 0.8907,
+      "1": 0.8727,
+      "2": 0.8755,
+      "3": 0.8966,
+      "4": 0.8912
+     },
+     "lowest": 0.8727,
+     "highest": 0.8966,
+     "mean": 0.8853,
+     "deviation": 0.0106
+    },
+    "shapes only": {
+     "by_seed": {
+      "0": 0.7702,
+      "1": 0.7773,
+      "2": 0.7674,
+      "3": 0.7813,
+      "4": 0.7704
+     },
+     "lowest": 0.7674,
+     "highest": 0.7813,
+     "mean": 0.7733,
+     "deviation": 0.0058
+    }
+   },
+   "invented tower storeys": {
+    "labels and doors": {
+     "by_seed": {
+      "0": 0.9689,
+      "1": 0.877,
+      "2": 0.9344,
+      "3": 0.9803,
+      "4": 0.9016
+     },
+     "lowest": 0.877,
+     "highest": 0.9803,
+     "mean": 0.9324,
+     "deviation": 0.0437
+    },
+    "labels only": {
+     "by_seed": {
+      "0": 0.9393,
+      "1": 0.982,
+      "2": 0.9049,
+      "3": 0.959,
+      "4": 0.9197
+     },
+     "lowest": 0.9049,
+     "highest": 0.982,
+     "mean": 0.941,
+     "deviation": 0.0307
+    },
+    "doors only": {
+     "by_seed": {
+      "0": 0.918,
+      "1": 0.8738,
+      "2": 0.8787,
+      "3": 0.9393,
+      "4": 0.8328
+     },
+     "lowest": 0.8328,
+     "highest": 0.9393,
+     "mean": 0.8885,
+     "deviation": 0.0414
+    },
+    "shapes only": {
+     "by_seed": {
+      "0": 0.8738,
+      "1": 0.8574,
+      "2": 0.8344,
+      "3": 0.8607,
+      "4": 0.8443
+     },
+     "lowest": 0.8344,
+     "highest": 0.8738,
+     "mean": 0.8541,
+     "deviation": 0.0152
+    }
+   }
+  },
+  "network, Swiss plans only + optimiser": {
+   "real homes": {
+    "labels and doors": {
+     "by_seed": {
+      "0": 0.9256,
+      "1": 0.9186,
+      "2": 0.9024
+     },
+     "lowest": 0.9024,
+     "highest": 0.9256,
+     "mean": 0.9155,
+     "deviation": 0.0119
+    },
+    "labels only": {
+     "by_seed": {
+      "0": 0.8546,
+      "1": 0.8478,
+      "2": 0.8167
+     },
+     "lowest": 0.8167,
+     "highest": 0.8546,
+     "mean": 0.8397,
+     "deviation": 0.0202
+    },
+    "doors only": {
+     "by_seed": {
+      "0": 0.8663,
+      "1": 0.8747,
+      "2": 0.8537
+     },
+     "lowest": 0.8537,
+     "highest": 0.8747,
+     "mean": 0.8649,
+     "deviation": 0.0106
+    },
+    "shapes only": {
+     "by_seed": {
+      "0": 0.7753,
+      "1": 0.7758,
+      "2": 0.7368
+     },
+     "lowest": 0.7368,
+     "highest": 0.7758,
+     "mean": 0.7626,
+     "deviation": 0.0224
+    }
+   },
+   "invented tower storeys": {
+    "labels and doors": {
+     "by_seed": {
+      "0": 0.7574,
+      "1": 0.977,
+      "2": 0.9279
+     },
+     "lowest": 0.7574,
+     "highest": 0.977,
+     "mean": 0.8874,
+     "deviation": 0.1153
+    },
+    "labels only": {
+     "by_seed": {
+      "0": 0.7311,
+      "1": 0.9639,
+      "2": 0.9492
+     },
+     "lowest": 0.7311,
+     "highest": 0.9639,
+     "mean": 0.8814,
+     "deviation": 0.1304
+    },
+    "doors only": {
+     "by_seed": {
+      "0": 0.5295,
+      "1": 0.8803,
+      "2": 0.6443
+     },
+     "lowest": 0.5295,
+     "highest": 0.8803,
+     "mean": 0.6847,
+     "deviation": 0.1789
+    },
+    "shapes only": {
+     "by_seed": {
+      "0": 0.477,
+      "1": 0.8164,
+      "2": 0.6738
+     },
+     "lowest": 0.477,
+     "highest": 0.8164,
+     "mean": 0.6557,
+     "deviation": 0.1704
+    }
+   }
+  }
+ },
+ "environment": {
+  "date": "2026-12-25",
+  "commit": "8bacc8a",
+  "python": "3.12.15",
+  "machine": "x86_64",
+  "system": "Linux"
+ }
+}

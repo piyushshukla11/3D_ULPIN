@@ -7,6 +7,9 @@ export class RegistryError extends Error {
   }
 }
 
+/** What to call a failure in one or two words. Only a read-only server answers with 403. */
+export const failureName = ({ status }) => (!status ? 'NO SERVER' : status === 403 ? 'READ-ONLY' : `HTTP ${status}`);
+
 export async function fetchWithTimeout(url, options = {}, timeoutMs = 800) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);

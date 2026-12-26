@@ -15,7 +15,7 @@ Two models answer together: `network.onnx` and the pair `trees_same_flat.onnx`, 
 | Training data | [Swiss Dwellings v3.0.0](https://doi.org/10.5281/zenodo.7788422), CC BY 4.0: 9,248 storeys. Validation and test homes come from other sites |
 | Training | `experiments/E07_units/`: `train_trees.py`, `train_network.py` (seed 0, 20 minutes on a laptop processor), `choose_share.py`, `fit_confidence.py`, in this order. Labels and doors are hidden at random; for the network, walls, sizes and labels are varied too |
 | Test | 10,066 flats on 2,872 storeys at 300 unseen sites. Flats recovered exactly: 93.0% with labels and doors, 84.8% with labels only, 89.1% with doors only, 77.0% with shapes only (`results/E07_units.json`) |
-| Second test | 400 invented tower storeys with 1,220 flats, drawn in another style: 96.9% with labels and doors |
+| Second test | 400 invented tower storeys with 1,220 flats, drawn in another style. Five trainings from other random starts: 87.7 to 98.0 percent with labels and doors; on the real homes 91.5 to 93.3 percent (`results/E07_repeat.json`) |
 | Limits | Trained on Swiss homes only; **never measured on Indian plans**. Plans without wall thickness get no confidence value. Weakest where one flat fills the whole storey |
 
 `network_plain.onnx` is a baseline of the experiment: the same network, trained without varied plans. `confidence.json` turns scores into the measured share of proposals that were exactly right.

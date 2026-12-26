@@ -225,9 +225,11 @@ export const proposeUnits = (storey) => registry('/units/propose', storey);
 export const verifyCandidateGeometry = (rid, geometry) => registry('/verify', { rid, geometry });
 /** Building record in an open format: 'cityjson' or 'ladm'. */
 export const exportBuilding = (buildingId, format) => registry(`/api/buildings/${id(buildingId)}/export?format=${format}`);
-/** GET /lineage/{rid}: all recorded versions. */
+/** GET /health: version of the server, and whether it stores anything. */
+export const getServer = () => registry('/health');
 /** GET /api/compute: the hardware of the server and the mode a job would get. */
 export const getCompute = (requested) => registry(`/api/compute?requested=${id(requested)}`);
+/** GET /lineage/{rid}: all recorded versions. */
 export const getLineage = (rid) => registry(`/lineage/${id(rid)}`);
 /** GET /validate/{rid}: all checks T0 to T4. */
 export const validateObject = (rid) => registry(`/validate/${id(rid)}`);

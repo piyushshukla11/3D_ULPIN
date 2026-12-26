@@ -47,6 +47,9 @@ The three builds of ONNX Runtime cannot be installed side by side, so each comma
 processor for now. Intel graphics need the driver `intel-compute-runtime`. Without it OpenVINO uses the processor, with the
 same results.
 
+For an NVIDIA card, `make setup-nvidia` looks at the driver first: from version 1.27 on ONNX Runtime needs CUDA 13 and so driver 580 or newer. With an older
+driver it installs the last version for CUDA 12. The CUDA libraries come along with pip.
+
 A device counts only after it has really run a model. ONNX Runtime itself would continue on the processor with nothing but a
 warning.
 

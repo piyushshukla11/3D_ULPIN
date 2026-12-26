@@ -259,7 +259,7 @@ export default function LayerPanel({
           position: fixed;
           top: 60px;
           left: 16px;
-          bottom: 68px;
+          bottom: calc(var(--credit-line) + 58px);
           width: 340px;
           max-width: calc(100vw - 32px);
           display: flex;

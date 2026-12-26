@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, useMemo } from 'react';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { floorMeta, getFloorRooms, typeColor } from '../utils/floorLayouts.js';
+import { floorKind, getFloorRooms, typeColor } from '../utils/floorLayouts.js';
 import { getFloorULPIN } from '../utils/ulpinGenerator.js';
 import {
   PLATE_W, PLATE_D, STOREY_H, SLAB_T, CEILING_H, DOOR_H,
@@ -201,7 +201,7 @@ function buildShell(floors, building) {
   const slabEdges = new THREE.EdgesGeometry(slabGeo).attributes.position.array;
   const edgeColors = [];
   for (let i = 0; i <= n; i++) {
-    const c = new THREE.Color(i === n ? '#f59e0b' : floorMeta(floors[i]?.label, i, n).color);
+    const c = new THREE.Color(i === n ? '#f59e0b' : floorKind(building, floors[i], i, n).color);
     for (let k = 0; k < slabEdges.length; k += 3) {
       edgePts.push(slabEdges[k], slabEdges[k + 1] + floorBase(i) + SLAB_T / 2, slabEdges[k + 2]);
       edgeColors.push(c.r, c.g, c.b);
@@ -600,7 +600,7 @@ export default function FirstPersonWalk({ building, floors, totalFloors, clamped
   }, [clampedIdx, floors, layoutFor, building]);
 
   const floor = floors[clampedIdx];
-  const meta = floorMeta(floor?.label, clampedIdx, totalFloors);
+  const meta = floorKind(building, floor, clampedIdx, totalFloors);
   const ulpin = floor?.ulpin || floor?.canonical_rid || getFloorULPIN(building, clampedIdx);
   const accent = meta.color;
 
@@ -615,7 +615,7 @@ export default function FirstPersonWalk({ building, floors, totalFloors, clamped
             First-Person Walk
           </span>
           <span style={{ fontSize: 9, padding: '1px 6px', borderRadius: 4, background: 'rgba(229, 229, 229, 0.15)', color: '#e5e5e5', border: '1px solid rgba(229, 229, 229, 0.35)', fontWeight: 700 }}>
-            INSIDE THE BUILDING
+            INVENTED ROOMS, NOT A SURVEY
           </span>
         </div>
         <div style={{ fontSize: 16, fontWeight: 700, color: '#fafafa', marginTop: 3 }}>{building.name}</div>

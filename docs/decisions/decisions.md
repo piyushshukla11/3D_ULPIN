@@ -12,7 +12,7 @@ What was decided, why, and what would make us change our mind. Older decisions a
 | 5 | Natural key with 50 cm cells and one stored offset per corner | Best of six in E2: it survives surveys and still notices moved walls | A survey of Indian buildings shows larger errors |
 | 6 | Volumes are compared at map coordinates in double precision | The old way turned a true overlap of 1.2 m³ into 5.6 m³, and called two flats that share a wall an overlap of 5.2 m³ | – |
 | 7 | Rooms are grouped by two small models and an optimiser | 93.0% of flats instead of 54.3% for the best simple rule (E7). Runs on any processor | Indian plans show other results |
-| 7b | The training plans of the network are varied: walls, sizes, missing labels and doors | Trained on the Swiss plans as they are, it was as good at home but recovered only 75.7% of the flats on storeys drawn in another style (E7) | – |
+| 7b | The training plans of the network are varied: walls, sizes, missing labels and doors | Trained on the Swiss plans as they are, it is as good at home, but on storeys drawn in another style three trainings gave 75.7 to 97.7 percent, and 47.7 to 81.6 percent from shapes, against 83.4 to 87.4 percent (E7, repeated) | – |
 | 7c | What a model proposes is registered only with the name of a person | Confidence is an average, not a promise for one flat | – |
 | 8 | A floor count is a range, or no answer | A single number was wrong for one building in five and did not say so | A plan or facade photo is available: then use that |
 | 9 | Two GPU modes. They change speed and proposals, never rules | Asked for by the team. A verdict must not depend on a graphics card | – |

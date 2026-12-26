@@ -3,7 +3,7 @@ import Building3DView from './Building3DView.jsx';
 
 // Three.js walk scene, loaded when first opened.
 const FirstPersonWalk = lazy(() => import('./FirstPersonWalk.jsx'));
-import { floorMeta, getFloorRooms, buildFullFloorList } from '../utils/floorLayouts.js';
+import { floorKind, getFloorRooms, buildFullFloorList } from '../utils/floorLayouts.js';
 import { getFloorULPIN } from '../utils/ulpinGenerator.js';
 
 export default function InteriorWalkthrough({ building, currentFloorIdx, onFloorChange, onEnter, onExit, isActive }) {
@@ -22,7 +22,7 @@ export default function InteriorWalkthrough({ building, currentFloorIdx, onFloor
   const totalFloors  = floors.length;
   const clampedIdx   = Math.min(Math.max(currentFloorIdx ?? 0, 0), totalFloors - 1);
   const currentFloor = floors[clampedIdx];
-  const meta = currentFloor ? floorMeta(currentFloor.label, clampedIdx, totalFloors) : null;
+  const meta = currentFloor ? floorKind(building, currentFloor, clampedIdx, totalFloors) : null;
 
   const absH   = Math.abs(building?.height || 40);
   const floorH = absH / Math.max(totalFloors, 1);
@@ -798,7 +798,7 @@ export default function InteriorWalkthrough({ building, currentFloorIdx, onFloor
                     <div className="ihud-floor-list">
                       {[...floors].reverse().map((f, ri) => {
                         const fi = totalFloors - 1 - ri;
-                        const fm = floorMeta(f.label, fi, totalFloors);
+                        const fm = floorKind(building, f, fi, totalFloors);
                         return (
                           <button
                             key={f.floor_id}

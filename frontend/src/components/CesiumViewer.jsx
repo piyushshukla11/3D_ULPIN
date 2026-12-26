@@ -3,7 +3,7 @@ import { useEffect, useRef, useCallback, useMemo } from 'react';
 import { buildFullFloorList } from '../utils/floorLayouts.js';
 import { ensureBuildingULPIN, getFloorULPIN } from '../utils/ulpinGenerator.js';
 import {
-  Viewer, Ion, ArcGisMapServerImageryProvider, Cartesian3, Cartographic, Color, HeightReference,
+  Viewer, Ion, Credit, ArcGisMapServerImageryProvider, Cartesian3, Cartographic, Color, HeightReference,
   VerticalOrigin, HorizontalOrigin, LabelStyle, Cartesian2,
   ScreenSpaceEventHandler, ScreenSpaceEventType,
   createOsmBuildingsAsync, createGooglePhotorealistic3DTileset,
@@ -18,6 +18,7 @@ import {
   GoogleMaps,
   DistanceDisplayCondition,
   SingleTileImageryProvider, Rectangle, Matrix4, Ellipsoid,
+  TileMapServiceImageryProvider, EllipsoidTerrainProvider, buildModuleUrl,
 } from 'cesium';
 import 'cesium/Build/Cesium/Widgets/widgets.css';
 
@@ -97,6 +98,24 @@ const PILOT_PINS = [
 ];
 
 // ── Preemptive Preloader: Pilot Cities (Bengaluru, Mumbai, Rotterdam, Singapore) ──
+// Without internet Cesium draws no globe at all: it waits for terrain and imagery. After a failure, or when nothing has
+// come for a while, the ground becomes smooth and shows the small world map that CesiumJS brings along. Both give way
+// if the real ones still arrive.
+const PATIENCE_MS = 8000;
+function showGlobeWhenOffline(viewer, baseLayer, terrain) {
+  const once = (missing, act) => {
+    let done = false;
+    return () => { if (!done && !viewer.isDestroyed() && missing()) { done = true; act(); } };
+  };
+  const ownMap = once(() => !baseLayer.ready, () => viewer.imageryLayers.add(ImageryLayer.fromProviderAsync(
+    TileMapServiceImageryProvider.fromUrl(buildModuleUrl('Assets/Textures/NaturalEarthII'))), 0));
+  // Set on the globe itself: the setter of the viewer would stop waiting for the real terrain.
+  const smoothGround = once(() => !viewer.terrainProvider, () => { viewer.scene.globe.terrainProvider = new EllipsoidTerrainProvider(); });
+  baseLayer.errorEvent.addEventListener(ownMap);
+  terrain?.errorEvent.addEventListener(smoothGround);
+  setTimeout(() => { ownMap(); smoothGround(); }, PATIENCE_MS);
+}
+
 // Pre-warms high-res terrain elevation & satellite imagery tiles for the 4 focal zones,
 // while letting the rest of the planet render with coarse/lightweight SSE (3.5).
 function preloadPilotCities(viewer, baseLayer) {
@@ -685,6 +704,7 @@ export default function CesiumViewer({
   quality, paused = false, surveys = [], prewarm = false,
 }) {
   const containerRef         = useRef(null);
+  const creditsRef = useRef(null);
   const viewerRef            = useRef(null);
   const entityMapRef         = useRef({});
   const googleOkRef          = useRef(null); // null = loading, true = ok, false = failed
@@ -1005,7 +1025,9 @@ export default function CesiumViewer({
     // Delivers 30cm to 1m per-pixel crisp optical satellite photography worldwide (including Bengaluru, Mumbai, Netherlands, Singapore)
     const baseLayer = ION_ENABLED
       ? ImageryLayer.fromWorldImagery({ style: IonWorldImageryStyle.AERIAL })
-      : ImageryLayer.fromProviderAsync(ArcGisMapServerImageryProvider.fromUrl(ARCGIS_WORLD_IMAGERY));
+      : ImageryLayer.fromProviderAsync(ArcGisMapServerImageryProvider.fromUrl(ARCGIS_WORLD_IMAGERY, {
+          credit: new Credit('Powered by <a href="https://www.esri.com" target="_blank" rel="noreferrer">Esri</a>', true),
+        }));
 
     // 3D elevation terrain with realistic water masking (ion only; else the ellipsoid)
     const terrain = ION_ENABLED
@@ -1027,7 +1049,7 @@ export default function CesiumViewer({
       selectionIndicator:   false,
       timeline:             false,
       shadows:              false,
-      creditContainer:      document.createElement('div'),
+      creditContainer:      creditsRef.current,   // the providers of map and models require it to be visible
       baseLayer,
       terrain,
       // ── Performance: render on-demand, but always render during camera movement ──
@@ -1048,6 +1070,7 @@ export default function CesiumViewer({
     window.__CESIUM_VIEWER__ = viewer;
 
     // Preemptively pre-warm elevation and satellite tiles for Bengaluru, Mumbai, Rotterdam, Singapore
+    showGlobeWhenOffline(viewer, baseLayer, terrain);
     preloadPilotCities(viewer, baseLayer);
 
     // ── Resolution scaling (preset-driven) ────────────────────────────────────
@@ -1290,6 +1313,7 @@ export default function CesiumViewer({
           dynamicScreenSpaceErrorFactor:  4.0,
           // maximumMemoryUsage was removed in Cesium 1.110 (silently ignored). Use cacheBytes.
           cacheBytes:                     Q.googleCacheMb * MB,
+          showCreditsOnScreen:            true,  // Google wants its sources in a line, not behind a link
           maximumCacheOverflowBytes:      (Q.googleCacheMb / 2) * MB,
         };
 
@@ -1354,6 +1378,7 @@ export default function CesiumViewer({
       try {
         const osmTileset = await createOsmBuildingsAsync({
           defaultColor: Color.fromCssColorString('#ded8c4'),
+          showCreditsOnScreen: true,
         });
         if (isCancelled || viewer.isDestroyed() || !osmTileset) return;
 
@@ -1915,22 +1940,6 @@ export default function CesiumViewer({
     const b   = selectedBuilding;
     const absH = Math.max(Math.abs(b.height || 40), 20);
 
-    // First priority: If building entity exists in the 3D scene, fly directly to it
-    const targetEntity = viewer.entities.values.find(e =>
-      e.properties?.building_id?.getValue?.() === b.building_id && e.polygon
-    );
-    if (targetEntity) {
-      viewer.flyTo(targetEntity, {
-        duration: 2.2,
-        offset: new HeadingPitchRange(
-          CesiumMath.toRadians(32),
-          CesiumMath.toRadians(-28),
-          Math.max(absH * 1.8, 120)
-        ),
-      });
-      return;
-    }
-
     const carto = Cartographic.fromDegrees(b.lon, b.lat);
     let groundElev = viewer.scene.globe.getHeight(carto);
     if (groundElev === undefined || groundElev === null || isNaN(groundElev) || groundElev < -50) {
@@ -1951,14 +1960,12 @@ export default function CesiumViewer({
     const sphereRadius = Math.max(absH * 0.65, 50);
     const sphere = new BoundingSphere(center, sphereRadius);
 
-    // Orbit offset: oblique side view at heading 32° (northeast-facing),
-    // pitch -28° (slight downward angle to show the top)
-    // range scales with building size — taller = pulled back further
-    const rangeMultiplier = b.is_underground ? 1.2 : 1.6;
-    const range = Math.max(absH * rangeMultiplier, 80);
+    // Far enough back to show the whole height, and steep enough to look over the neighbours in a dense city.
+    const rangeMultiplier = b.is_underground ? 1.2 : 2.3;
+    const range = Math.max(absH * rangeMultiplier, 180);
     const offset = new HeadingPitchRange(
       CesiumMath.toRadians(32),   // heading: camera is SSW of building, looking NNE
-      CesiumMath.toRadians(-28),  // pitch: slight downward gaze to show the roof
+      CesiumMath.toRadians(-42),
       range,
     );
 
@@ -1970,17 +1977,20 @@ export default function CesiumViewer({
   }, [selectedBuilding, interiorMode]);
 
   return (
-    <div
-      ref={containerRef}
-      id="cesium-viewer"
-      style={{
-        position: 'fixed',
-        top:    0,
-        left:   0,
-        right:  0,
-        bottom: 0,
-        background: '#080808',
-      }}
-    />
+    <>
+      <div
+        ref={containerRef}
+        id="cesium-viewer"
+        style={{
+          position: 'fixed',
+          top:    0,
+          left:   0,
+          right:  0,
+          bottom: 0,
+          background: '#080808',
+        }}
+      />
+      <div ref={creditsRef} id="map-credits" aria-label="Sources of the map" />
+    </>
   );
 }

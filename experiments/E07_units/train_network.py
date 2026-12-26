@@ -139,10 +139,11 @@ def main():
     p.add_argument("--width", type=int, default=96)
     p.add_argument("--depth", type=int, default=5)
     p.add_argument("--plain", action="store_true", help="the baseline without varied plans; writes network_plain.onnx")
+    p.add_argument("--seed", type=int, default=0, help="another start, order and variation of the plans; repeat.py measures how much that changes")
     a = p.parse_args()
     name = "network_plain" if a.plain else "network"
-    torch.manual_seed(0)
-    rng = np.random.default_rng(0)
+    torch.manual_seed(a.seed)
+    rng = np.random.default_rng(a.seed)
     parts = {"train": [], "validation": []}
     for site, _, _, g in pickle.load(open(a.data, "rb")):
         if split(site) in parts and len(g.pairs):
@@ -200,7 +201,7 @@ def main():
         raise RuntimeError(f"the exported file differs from the trained network by {gap}")
     (target / f"{name}_training.json").write_text(json.dumps({
         "storeys": {k: len(v) for k, v in parts.items()}, "parameters": sum(v.numel() for v in net.parameters()), "width": a.width,
-        "depth": a.depth, "epochs": a.epochs, "device": a.device, "seconds": round(time.time() - start), "largest_export_difference": gap,
+        "depth": a.depth, "epochs": a.epochs, "seed": a.seed, "device": a.device, "seconds": round(time.time() - start), "largest_export_difference": gap,
         "history": {"columns": ["epoch", "pair_loss", "common_loss", "pairs_right"], "rows": history}}, indent=1) + "\n")
 
 

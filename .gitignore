@@ -57,5 +57,11 @@ runs/
 # Downloaded datasets and models: fetched by script, never committed
 data/external/
 
+# Files that LaTeX leaves behind, and the anonymous version, which has to be built fresh
+paper/*.blg
+paper/*.log
+paper/main.pdf
+paper/anonymous.pdf
+
 # Large models: fetched and converted by `ulpin3d-models`
 models/photo/

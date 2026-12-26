@@ -262,7 +262,7 @@ export default function WorkbenchCockpit({
 
       {/* ── Bottom Controls ─────────────────────────────────────── */}
       {/* Bottom Left: Layers + Graphics quality */}
-      <div style={{ position: 'fixed', left: 24, bottom: 20, zIndex: 90, display: 'flex', gap: 8 }}>
+      <div style={{ position: 'fixed', left: 24, bottom: 'calc(var(--credit-line) + 10px)', zIndex: 90, display: 'flex', gap: 8 }}>
         <button
           onClick={onToggleLayerPanel}
           style={{
@@ -292,7 +292,7 @@ export default function WorkbenchCockpit({
 
       {/* Bottom Right: Zoom & Orientation Controls */}
       <div style={{
-        position: 'fixed', right: rightOffset, bottom: 20, zIndex: 90,
+        position: 'fixed', right: rightOffset, bottom: 'calc(var(--credit-line) + 10px)', zIndex: 90,
         display: 'flex', alignItems: 'center', gap: 2,
         background: '#0b0b0b',
         backdropFilter: 'blur(16px)',

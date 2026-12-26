@@ -113,7 +113,7 @@ The optimiser adds 11.8 points (labels and doors), 11.7 points (labels only), 12
 
 ### On plans drawn in another way
 
-**Data label: SYNTHETIC.** 1,220 flats on 400 invented storeys of residential towers with a landing, stairs and two or four flats (`experiments/E07_units/drawn.py`). They were never used for training, and they were drawn after all choices had been made. They show whether the method survives another drawing style, not how well it works in India. The network that saw the Swiss plans only as they are fails on many of them; trained on varied versions of the same plans, with other walls, sizes and labels, it does not.
+**Data label: SYNTHETIC.** 1,220 flats on 400 invented storeys of residential towers with a landing, stairs and two or four flats (`experiments/E07_units/drawn.py`). They were never used for training, and they were drawn after all choices had been made. They show whether the method survives another drawing style, not how well it works in India. Two kinds of network are compared: one saw the Swiss plans only as they are, the other varied versions with other walls, sizes and labels.
 
 | Method | Plan shows labels and doors | Plan shows labels only | Plan shows doors only | Plan shows shapes only |
 |---|---|---|---|---|
@@ -124,6 +124,29 @@ The optimiser adds 11.8 points (labels and doors), 11.7 points (labels only), 12
 | network + optimiser | 96.2% | 93.4% | 86.7% | 83.4% |
 | both models | 84.8% | 82.0% | 78.4% | 68.7% |
 | **M3: both models + optimiser** | 96.9% | 93.9% | 91.8% | 87.4% |
+
+### Is it luck?
+
+The networks were trained again from other random starts, with everything else unchanged. Seed 0 is the one we use and the one in the tables above. On real homes the start hardly matters. **On the invented storeys it matters a lot**, so read those numbers as a range. For the network that saw the Swiss plans only, seed 0 was the worst of three; for M3 it was the second best of five.
+
+| Method | Test | Seed 0 | Seed 1 | Seed 2 | Seed 3 | Seed 4 | Range |
+|---|---|---|---|---|---|---|---|
+| **M3** | real homes, plan shows labels and doors | 93.0% | 92.3% | 91.5% | 93.3% | 92.8% | 91.5% to 93.3% |
+| **M3** | real homes, plan shows labels only | 84.8% | 84.2% | 84.6% | 85.1% | 84.5% | 84.2% to 85.1% |
+| **M3** | real homes, plan shows doors only | 89.1% | 87.3% | 87.5% | 89.7% | 89.1% | 87.3% to 89.7% |
+| **M3** | real homes, plan shows shapes only | 77.0% | 77.7% | 76.7% | 78.1% | 77.0% | 76.7% to 78.1% |
+| **M3** | invented tower storeys, plan shows labels and doors | 96.9% | 87.7% | 93.4% | 98.0% | 90.2% | 87.7% to 98.0% |
+| **M3** | invented tower storeys, plan shows labels only | 93.9% | 98.2% | 90.5% | 95.9% | 92.0% | 90.5% to 98.2% |
+| **M3** | invented tower storeys, plan shows doors only | 91.8% | 87.4% | 87.9% | 93.9% | 83.3% | 83.3% to 93.9% |
+| **M3** | invented tower storeys, plan shows shapes only | 87.4% | 85.7% | 83.4% | 86.1% | 84.4% | 83.4% to 87.4% |
+| network, Swiss plans only + optimiser | real homes, plan shows labels and doors | 92.6% | 91.9% | 90.2% | – | – | 90.2% to 92.6% |
+| network, Swiss plans only + optimiser | real homes, plan shows labels only | 85.5% | 84.8% | 81.7% | – | – | 81.7% to 85.5% |
+| network, Swiss plans only + optimiser | real homes, plan shows doors only | 86.6% | 87.5% | 85.4% | – | – | 85.4% to 87.5% |
+| network, Swiss plans only + optimiser | real homes, plan shows shapes only | 77.5% | 77.6% | 73.7% | – | – | 73.7% to 77.6% |
+| network, Swiss plans only + optimiser | invented tower storeys, plan shows labels and doors | 75.7% | 97.7% | 92.8% | – | – | 75.7% to 97.7% |
+| network, Swiss plans only + optimiser | invented tower storeys, plan shows labels only | 73.1% | 96.4% | 94.9% | – | – | 73.1% to 96.4% |
+| network, Swiss plans only + optimiser | invented tower storeys, plan shows doors only | 52.9% | 88.0% | 64.4% | – | – | 52.9% to 88.0% |
+| network, Swiss plans only + optimiser | invented tower storeys, plan shows shapes only | 47.7% | 81.6% | 67.4% | – | – | 47.7% to 81.6% |
 
 **Not measured:** Indian plans. No open set of Indian floor plans with known flats was found.
 

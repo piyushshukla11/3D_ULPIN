@@ -1,7 +1,7 @@
 name: CI
 on:
   push:
-    branches: [pro1, backtobasics]
+    branches: [pro1]
   pull_request:
 
 permissions:
@@ -24,6 +24,8 @@ jobs:
       - run: python scripts/check_docs.py
       - name: Numbers in the documents and the paper match the result files
         run: python scripts/results_page.py --check && python scripts/check_claims.py
+      - name: Every source of the paper is in the table of checked citations
+        run: python research/tools/check_quotes.py
       - run: python -m pytest -q
       - name: Locked documents are unchanged
         run: sha256sum --check docs/problem/SHA256SUMS

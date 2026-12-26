@@ -57,3 +57,19 @@ def test_placeholder_data_is_not_labelled_real():
         assert json.loads((DATA / "metadata" / f"bhuvan_dem_{z}.json").read_text())["data_provenance"] == "METADATA_ONLY"
     index = json.loads((DATA / "PROVENANCE_INDEX.json").read_text())
     assert all(e["data_provenance"] != "REAL" for e in index if "_placeholder_footprints" in e["file_path"])
+
+
+def test_the_limitations_page_tells_how_often_a_second_source_disagrees():
+    """docs/evaluation/limitations.md names both numbers, and the live demo shows a building on which the sources agree."""
+    second = {f["properties"]["building_id"]: f["properties"] for f in
+              json.loads((DATA / "reference" / "pilot_footprints_overture.geojson").read_text(encoding="utf-8"))["features"]}
+    agree, compared = [], 0
+    for b in (b for bs in store.BUILDINGS_DB.values() for b in bs):
+        other = second.get(b["building_id"], {})
+        pairs = [(other[theirs], b[ours]) for theirs, ours in (("num_floors", "floor_count"), ("height_m", "height")) if other.get(theirs)]
+        compared += bool(pairs)
+        if pairs and all(abs(x - y) <= 0.15 * max(x, y) for x, y in pairs):
+            agree.append(b["name"])
+    text = " ".join((DATA.parent / "docs" / "evaluation" / "limitations.md").read_text(encoding="utf-8").split())
+    assert f"For {compared} of them" in text and f"only {len(agree)} agree within 15%" in text
+    assert "Marina One — East Tower (Residences)" in agree

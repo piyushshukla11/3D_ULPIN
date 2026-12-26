@@ -1,4 +1,5 @@
 """Security-relevant configuration of the API and the repository."""
+import re
 import subprocess
 from pathlib import Path
 
@@ -17,8 +18,10 @@ def test_cors_allows_origins_without_credentials():
     assert "access-control-allow-credentials" not in r.headers
 
 
-def test_no_cesium_or_jwt_tokens_in_tracked_source():
-    files = subprocess.run(["git", "ls-files", "frontend/src", "backend", "photogrammetry", "services"],
-                           cwd=REPO, capture_output=True, text=True, check=True).stdout.split()
-    offenders = [f for f in files if (REPO / f).is_file() and "eyJhbGciOi" in (REPO / f).read_text(errors="ignore")]
-    assert offenders == []
+def test_no_cesium_or_jwt_tokens_in_tracked_files():
+    """Searches every file. An earlier version named folders that had since been moved, and so skipped the whole server."""
+    files = subprocess.run(["git", "ls-files", "-z"], cwd=REPO, capture_output=True, text=True, check=True).stdout.split("\0")
+    files = [f for f in files if f and (REPO / f).is_file()]
+    token = re.compile(rb"eyJ[\w-]{10,}\.[\w-]{10,}\.[\w-]{10,}")
+    assert {"src/ulpin3d/api/main.py", "frontend/index.html", "progress.md"} <= set(files)
+    assert [f for f in files if token.search((REPO / f).read_bytes())] == []

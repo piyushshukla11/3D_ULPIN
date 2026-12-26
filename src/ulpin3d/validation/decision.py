@@ -42,6 +42,17 @@ class Decision:
     def to_dict(self) -> Dict[str, Any]:
         return asdict(self)
 
+    def explain(self, unit: str = "") -> str:
+        """The reason, and for an open case what the survey could prove and what would settle it."""
+        if self.status != "UNVERIFIABLE" or self.smallest_provable is None:
+            return self.reason
+        unit = f" {unit}" if unit else ""
+        text = f"{self.reason} Only a violation of {self.smallest_provable:.2f}{unit} or more could be proven with this survey."
+        if self.sigma_needed:
+            needed = f"{self.sigma_needed:.2g}" if self.sigma_needed < 1 else f"{self.sigma_needed:.1f}"
+            text += f" A standard error of {needed}{unit} would settle it."
+        return text
+
 
 def smallest_provable(sigma: float, p_fail: float = P_FAIL, power: float = POWER) -> float:
     """Smallest excess over a limit that ends in FAIL with probability `power`."""
@@ -65,10 +76,7 @@ def _judge(value: float, limit: float, sigma: float, p_met: float, p_broken: flo
     if p_broken >= 1 - p_fail:
         return Decision("FAIL", p_met, value, limit, sigma, provable, None,
                         f"The rule is broken with {_percent(p_broken)} probability.")
-    reason = f"The evidence cannot tell. Only a violation of {provable:.2f} or more could be proven with this survey."
-    if needed:
-        reason += f" A standard error of {needed:.2g} would settle it." if needed < 1 else f" A standard error of {needed:.1f} would settle it."
-    return Decision("UNVERIFIABLE", p_met, value, limit, sigma, provable, needed, reason)
+    return Decision("UNVERIFIABLE", p_met, value, limit, sigma, provable, needed, "The evidence cannot tell.")
 
 
 def _unusable(value: Optional[float], limit: float, sigma: Optional[float]) -> Optional[Decision]:

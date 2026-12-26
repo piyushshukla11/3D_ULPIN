@@ -7,6 +7,8 @@
 | Server | `pip install -e .` | See below |
 | Development | `.[dev]` | pytest, ruff, jsonschema |
 | Converting the photo models, once | `.[convert]` | PyTorch, segmentation-models-pytorch |
+| Building the slides | `.[talk]` | python-pptx |
+| Checking the live demo | `.[demo]` | Playwright, a browser that runs by script |
 | Repeating the experiments, drawing the figures | `.[experiments]` | pandas, matplotlib |
 | Training the small models again | `.[train]` | PyTorch, skl2onnx |
 | NVIDIA or Intel cards | `make setup-nvidia`, `make setup-intel` | Another build of ONNX Runtime |

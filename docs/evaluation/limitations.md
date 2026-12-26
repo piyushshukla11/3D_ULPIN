@@ -10,7 +10,7 @@ We found no open dataset with an approved plan **and** a survey of the same Indi
 |---|---|---|
 | Decision rule (M1), E3 and E4 | Simulated surveys | Errors are drawn from a normal distribution, with one common shift per survey. Real surveys also have gross errors and errors that change from place to place |
 | Natural key (M2), E2 | Real Swiss outlines, simulated surveys | A survey that finds another number of corners changes the key |
-| Rooms to flats (M3), E7 | Real Swiss homes at unseen sites; invented tower storeys | Indian plans may differ in wall thickness, shafts, corridors and in how much they show. On the invented storeys 96.9% of the flats are recovered |
+| Rooms to flats (M3), E7 | Real Swiss homes at unseen sites; invented tower storeys | Indian plans may differ in wall thickness, shafts, corridors and in how much they show. On the invented storeys, five trainings that differ only in their random start recover between 87.7 and 98.0 percent. How well it works on a new kind of plan is partly luck, and a test at home does not show it |
 | Floor count (M4), E5 and E6 | New York; a small volunteer sample from Mumbai and Bengaluru | The promised 95% fell to 84.2% in India. The Indian entries themselves are unchecked. In New York it holds on average, but only in 89.7% for 6 to 10 floors |
 | Buildings from photos, E8 | 16 Dutch squares, aerial photos at 20 cm per pixel | Indian roofs, dense settlements and drone photos |
 | Ranking of findings, E9 | Simulated decisions | Whether real examiners would agree with it |
@@ -18,6 +18,10 @@ We found no open dataset with an approved plan **and** a survey of the same Indi
 | High-end mode, E11 | Not run | Everything that needs an NVIDIA card |
 
 No land office, surveyor or lawyer has tried the system yet.
+
+**The demonstration buildings are not data.** Their heights and floor counts were compiled by the team without noting the source, and the site calls them unverified. For 31 of them
+Overture Maps also gives a height or a floor count, and only 2 agree within 15%. Some of its values clearly describe a low part of the building, others may be right where ours are
+wrong. We did not settle this, and no result in this project uses these records.
 
 ## What the checks cannot do
 
@@ -44,7 +48,7 @@ No land office, surveyor or lawyer has tried the system yet.
 
 ## Not ready for real records
 
-**The server has no login.** Anyone who can reach it can register objects and record decisions under any name. The log proves what was written, not who wrote it. Before real use it
+**The server has no login.** Anyone who can reach it can read everything and, unless it runs in read-only mode, register objects and record decisions under any name. The log proves what was written, not who wrote it. Before real use it
 needs accounts with roles, encryption of personal data, backups and a security review.
 
 ## Not official

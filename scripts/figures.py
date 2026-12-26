@@ -95,20 +95,25 @@ def natural_key():
 
 
 def flats():
-    d = result("E07_units")
+    d, repeated = result("E07_units"), result("E07_repeat")["results"]
+    again = {"M3: both models + optimiser": repeated["M3"], "network, Swiss plans only + optimiser": repeated["network, Swiss plans only + optimiser"]}
     plans = {"labels and doors": "Labels and doors", "doors only": "Doors only", "labels only": "Labels only", "shapes only": "Room shapes only"}
     simple = ("every neighbour", "doors and openings", "thin walls and doors")
     series = (("best simple rule", GREY, "Best simple rule"), ("trees + optimiser", ORANGE, "Trees + optimiser"),
               ("network, Swiss plans only + optimiser", AQUA, "Network, trained on Swiss plans only"),
               ("M3: both models + optimiser", BLUE, "This work (M3)"))
-    fig, axes = plt.subplots(1, 2, figsize=(7.1, 1.95), sharey=True, gridspec_kw={"wspace": 0.08})
-    for ax, table, title in ((axes[0], d["results"], "Real homes at unseen Swiss sites"), (axes[1], d["invented_storeys"]["results"], "Invented tower storeys")):
+    fig, axes = plt.subplots(1, 2, figsize=(7.1, 2.3), sharey=True, gridspec_kw={"wspace": 0.08})
+    for ax, table, title, test in ((axes[0], d["results"], "Real homes at unseen Swiss sites", "real homes"),
+                                   (axes[1], d["invented_storeys"]["results"], "Invented tower storeys", "invented tower storeys")):
         for k, plan in enumerate(plans):
             values = {m: v["flats_recovered"] for m, v in table[plan].items()}
             values["best simple rule"] = max(values[m] for m in simple)
             ax.plot([min(values[m] for m, *_ in series), max(values[m] for m, *_ in series)], [k, k], color=GRID, lw=3, solid_capstyle="round", zorder=1)
             for method, colour, _ in series:
                 ours = method.startswith("M3")
+                if method in again:      # lowest and highest of several trainings
+                    row, spread = k + (0.2 if ours else 0.36), again[method][test][plan]
+                    ax.plot([spread["lowest"], spread["highest"]], [row, row], color=colour, lw=2.2, solid_capstyle="butt", zorder=3)
                 ax.plot(values[method], k, "o", ms=8 if ours else 6.5, mfc=colour, mec="white", mew=1.2, zorder=4 + ours)
             ax.annotate(f"{values[series[-1][0]]:.0%}", (values[series[-1][0]], k), xytext=(0, 7), textcoords="offset points", ha="center", fontsize=7.5, fontweight="bold", color=INK)
         ax.set_yticks(range(4), plans.values(), color=INK)
@@ -119,7 +124,7 @@ def flats():
         ax.grid(axis="y", visible=False)
         ax.spines["left"].set_visible(False)
         ax.set_title(title, loc="left", fontsize=8.5, fontweight="bold", pad=6)
-        ax.set_xlabel("Flats recovered exactly")
+        ax.set_xlabel("Flats recovered exactly. Bars: lowest to highest of several trainings" if ax is axes[1] else "Flats recovered exactly")
     marks = [plt.Line2D([], [], marker="o", ls="", ms=6.5, mfc=c, mec="white") for _, c, _ in series]
     fig.legend(marks, [t for *_, t in series], loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=4, frameon=False, handletextpad=0.2, columnspacing=1.4, fontsize=7.5)
     save(fig, "flats")

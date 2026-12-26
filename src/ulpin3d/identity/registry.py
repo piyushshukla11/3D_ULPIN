@@ -156,8 +156,9 @@ def audit_hash(prev_hash: str, rid: str, action: str, actor: str, finding_id: Op
 
 
 class RegistryStore:
-    def __init__(self, db_path: str = "registry.db"):
+    def __init__(self, db_path: str = "registry.db", read_only: bool = False):
         self.db_path = db_path
+        self.read_only = False  # an older database is upgraded first
         self._local = threading.local()
         with self._connection() as conn:
             conn.execute("PRAGMA journal_mode = WAL")
@@ -180,6 +181,8 @@ class RegistryStore:
                              "WHERE json_extract(geometry_json, '$.origin') IS NULL)")
                 conn.execute("UPDATE binding_versions SET min_x = NULL, max_x = NULL, min_y = NULL, max_y = NULL "
                              "WHERE json_extract(geometry_json, '$.origin') IS NULL")
+        self.close()
+        self.read_only = read_only
 
     # ------------------------------------------------------------------ connections
     @contextmanager
@@ -191,6 +194,8 @@ class RegistryStore:
             conn.row_factory = sqlite3.Row
             conn.execute("PRAGMA synchronous = NORMAL")
             conn.execute("PRAGMA foreign_keys = ON")
+            if self.read_only:
+                conn.execute("PRAGMA query_only = ON")
             self._local.conn = conn
         yield conn
 

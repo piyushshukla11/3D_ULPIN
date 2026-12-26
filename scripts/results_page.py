@@ -112,13 +112,21 @@ def e07():
     x = d["invented_storeys"]
     drawn = [(f"**{m}**" if m.startswith("M3") else m, *(pct(v[m]["flats_recovered"]) for v in x["results"].values()))
              for m in order[2:]]
+    r = result("E07_repeat")
+    seeds = list(r["results"]["M3"]["real homes"]["labels and doors"]["by_seed"])
+    again = [(f"**{kind}**" if kind == "M3" else kind, f"{test}, plan shows {plan}", *(pct(x["by_seed"][s]) if s in x["by_seed"] else "–" for s in seeds),
+              f"{pct(x['lowest'])} to {pct(x['highest'])}") for kind, tests in r["results"].items() for test, plans in tests.items() for plan, x in plans.items()]
     return (f"{d['flats']:,} real flats on {d['storeys']:,} storeys at {d['sites']} Swiss sites the models had not seen. A flat counts only when exactly its rooms are found; one on two storeys counts once on each. "
             "In brackets: 95% interval.\n\n" + table(["Method", *(f"Plan shows {p}" for p in d["results"])], rows) + "\n\n![Flats recovered exactly](figures/flats.svg)\n\n"
             "The optimiser adds " + ", ".join(f"{100 * g['gain']:.1f} points ({p})" for p, g in gain.items()) + ".\n\n"
             f"### On plans drawn in another way\n\n**Data label: {x['label']}.** {x['flats']:,} flats on {x['storeys']} invented storeys of residential towers with a landing, stairs and two "
             "or four flats (`experiments/E07_units/drawn.py`). They were never used for training, and they were drawn after all choices had been made. They show whether the method survives another drawing style, "
-            "not how well it works in India. The network that saw the Swiss plans only as they are fails on many of them; trained on varied versions of the same plans, with "
-            "other walls, sizes and labels, it does not.\n\n" + table(["Method", *(f"Plan shows {p}" for p in x["results"])], drawn) + "\n\n"
+            "not how well it works in India. Two kinds of network are compared: one saw the Swiss plans only as they are, the other varied versions with "
+            "other walls, sizes and labels.\n\n" + table(["Method", *(f"Plan shows {p}" for p in x["results"])], drawn) + "\n\n"
+            "### Is it luck?\n\nThe networks were trained again from other random starts, with everything else unchanged. Seed 0 is the one we use and the one in the tables above. "
+            "On real homes the start hardly matters. **On the invented storeys it matters a lot**, so read those numbers as a range. For the network that saw the Swiss plans only, seed 0 was "
+            "the worst of three; for M3 it was the second best of five.\n\n"
+            + table(["Method", "Test", *("Seed " + s for s in seeds), "Range"], again) + "\n\n"
             "**Not measured:** Indian plans. No open set of Indian floor plans with known flats was found.")
 
 

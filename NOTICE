@@ -1,0 +1,44 @@
+3D ULPIN
+Copyright 2026 The 3D ULPIN contributors
+
+Licensed under the Apache License, Version 2.0. See the file LICENSE.
+
+The identifiers made by this software are proposals. They are not official ULPINs and say nothing about ownership.
+
+
+What the licence does not cover
+-------------------------------
+
+These files are in the repository but keep the terms of their owners, or are not licensed for reuse:
+
+  docs/problem/                       Problem statement SIH26011 and the documents that came with it.
+  paper/                              Text and figures of the paper. All rights stay with the authors, because a
+                                      publisher may ask for them.
+  research/papers/*.pdf               Papers by others, each under the licence named in research/papers/README.md.
+  research/notes/, quotes elsewhere   Our own notes are covered; the passages quoted in them belong to their authors.
+  research/datasets/samples/          hdb_property_information.csv: Housing & Development Board, Singapore Open Data
+                                      Licence. osm_*_levels.csv: (c) OpenStreetMap contributors, ODbL 1.0.
+  data/reference/pilot_footprints_overture.geojson
+                                      Overture Maps Foundation, (c) OpenStreetMap contributors and others, ODbL 1.0.
+  frontend/src/data/exampleStoreys.js The storey named REAL is from Swiss Dwellings v3.0.0 by Archilyse AG, CC BY 4.0,
+                                      https://doi.org/10.5281/zenodo.7788422
+  frontend/public/earth-blue-marble.jpg
+                                      From three-globe, (c) 2019 Vasco Asturiano, MIT License. The picture shows NASA's
+                                      Blue Marble.
+  docs/images/city.jpg                Shows map data of Google and its suppliers, shown with Cesium ion. The credits are in the
+                                      picture; do not crop them, and follow Google's rules when you use it elsewhere:
+                                      https://about.google/brand-resource-center/products-and-services/geo-guidelines/
+  docs/images/flats.png               The floor plan is from Swiss Dwellings v3.0.0 by Archilyse AG, CC BY 4.0.
+  CODE_OF_CONDUCT.md                  Contributor Covenant 2.1, https://www.contributor-covenant.org, CC BY 4.0. We only filled in
+                                      how to reach us.
+  tests/data/cityjson.min.schema.json See tests/data/README.md.
+
+
+Sources of the models
+---------------------
+
+  models/units/                       Trained by us on Swiss Dwellings v3.0.0 by Archilyse AG, CC BY 4.0.
+  models/floors/                      Trained by us on open data of the City of New York (building footprints, PLUTO).
+  models/photo/ (downloaded)          FLAIR-HUB models by IGN, Etalab Open Licence 2.0. Not part of the repository.
+
+Datasets that the experiments download keep their own terms. They are listed in docs/specification/data.md.

@@ -2,16 +2,35 @@
 
 import { getFloorULPIN } from './ulpinGenerator.js';
 
-export function floorMeta(label = '', idx = 0, total = 1) {
+/**
+ * The storey number of a floor: 0 is the ground floor, basements are negative. Its place in the list says something else, because
+ * the list starts with the lowest basement. Structures that lie wholly underground have no ground floor, so there the place counts.
+ */
+export const levelOf = (building, floor, place) => (building?.is_underground ? place : floor?.level_index ?? place);
+
+const HOMES = /lodha|palais|imperial|antilia|prestige|sobha|karle|falcon|meenakshi|sky forest|avighna|minerva|royale|one park|three sixty|tower|residences/;
+const PARKING = /parking|car park|car storage|garage/;
+const LEISURE = /pool|club|garden|urban park/;
+const NO_HOMES = /tech park|it park|office|bank|headquarters|metro|station/;
+const isHomeTower = (building) => { const n = (building?.name || '').toLowerCase(); return HOMES.test(n) && !NO_HOMES.test(n); };
+
+/** What a floor of this building is used for in the example layouts, so that the label says the same as the rooms. */
+export function floorKind(building, floor, place, total) {
+  const kind = floorMeta(floor?.label, place, total, levelOf(building, floor, place));
+  return isHomeTower(building) && ['Commercial', 'Office'].includes(kind.type) ? { type: 'Residential', color: '#c2c2c2', category: 'Residential Suites' } : kind;
+}
+
+export function floorMeta(label = '', idx = 0, total = 1, level = idx) {
   const l = (label || '').toLowerCase();
-  if (l.includes('ground') || idx === 0)         return { type: 'Ground Floor', color: '#919191', category: 'Ground & Lobby' };
+  if (level < 0) return { type: 'Basement', color: '#525252', category: 'Basement' };
+  if (l.includes('ground') || level === 0)         return { type: 'Ground Floor', color: '#919191', category: 'Ground & Lobby' };
   if (l.includes('roof') || idx === total - 1)   return { type: 'Rooftop',      color: '#a6a6a6', category: 'Rooftop & Sky' };
-  if (l.includes('park') || l.includes('car'))   return { type: 'Parking',      color: '#737373', category: 'Parking' };
+  if (PARKING.test(l))                           return { type: 'Parking',      color: '#737373', category: 'Parking' };
   if (l.includes('mech') || l.includes('plant')) return { type: 'Mechanical',   color: '#a3a3a3', category: 'Mechanical & Plant' };
   if (l.includes('lobby') || l.includes('recep'))return { type: 'Lobby',        color: '#bdbdbd', category: 'Entrance Lobby' };
   if (l.includes('sky') || l.includes('observ')) return { type: 'Sky Level',    color: '#c2c2c2', category: 'Sky Lounge' };
-  if (l.includes('pool') || l.includes('club'))  return { type: 'Amenity',      color: '#d4d4d4', category: 'Amenities & Club' };
-  if (l.includes('base') || l.includes('sub') || idx < 0) return { type: 'Basement', color: '#525252', category: 'Basement' };
+  if (LEISURE.test(l))                           return { type: 'Amenity',      color: '#d4d4d4', category: 'Amenities & Club' };
+  if (l.includes('base') || l.includes('sub')) return { type: 'Basement', color: '#525252', category: 'Basement' };
   if (idx < total * 0.25) return { type: 'Commercial', color: '#d4d4d4', category: 'Retail & Commercial' };
   if (idx < total * 0.55) return { type: 'Office',     color: '#a3a3a3', category: 'Commercial Office' };
   return { type: 'Residential', color: '#c2c2c2', category: 'Residential Suites' };
@@ -30,33 +49,47 @@ export function typeColor(type) {
   return map[type] || '#e5e5e5';
 }
 
+function parkingBays() {
+  const bays = [];
+  ['A', 'B', 'C', 'D', 'E'].forEach((col, ci) => {
+    [1, 2, 3].forEach((row) => {
+      bays.push({ x: 1 + ci * 7, z: 1 + (row - 1) * 7, w: 5.5, d: 5.5,
+        label: `Bay ${col}-${String(row).padStart(2, '0')}`, area: 30, color: '#404040', type: 'parking' });
+    });
+  });
+  bays.push({ x: 36, z: 1, w: 4, d: 20, label: 'Drive Ramp', area: 80, color: '#262626', type: 'ramp' });
+  bays.push({ x: 1, z: 22, w: 35, d: 3, label: 'Service Corridor', area: 105, color: '#525252', type: 'corridor' });
+  return bays;
+}
+
 // Generates the architectural room layout for a given floor in a building
 // Coordinates are in meters within a standard 38m x 26m floor plate
 export function getFloorRooms(building, floor, floorIndex, totalFloors) {
   if (!building) return [];
   const n = (building.name || '').toLowerCase();
   const fi = floorIndex;
+  const level = levelOf(building, floor, fi);
   const lbl = ((floor && floor.label) || '').toLowerCase();
-  const meta = floorMeta(lbl, fi, totalFloors);
+  const meta = floorMeta(lbl, fi, totalFloors, level);
 
-  const isResidential = (
-    /lodha|palais|imperial|antilia|prestige|sobha|karle|falcon|meenakshi|sky forest|avighna|minerva|royale|one park|three sixty|tower|residences/.test(n)
-    && !/tech park|it park|office|bank|headquarters|metro|station/.test(n)
-  ) || meta.type === 'Residential';
+  const isResidential = isHomeTower(building) || meta.type === 'Residential';
 
   const isHotel = /ritz|marriott|hyatt|intercontinental|hilton|palace|suites|resort/.test(n) || meta.type === 'Hospitality';
-  const isParking = lbl.includes('park') || lbl.includes('car') || meta.type === 'Parking';
-  const isBasement = fi < 0 || lbl.includes('base') || lbl.includes('sub') || meta.type === 'Basement';
+  const isParking = meta.type === 'Parking';
+  const isBasement = level < 0 || lbl.includes('base') || lbl.includes('sub') || meta.type === 'Basement';
   const isMech = lbl.includes('mech') || lbl.includes('plant') || lbl.includes('utility') || meta.type === 'Mechanical';
-  const isGround = fi === 0 || lbl.includes('ground') || lbl.includes('lobby') || meta.type === 'Ground Floor';
+  const isGround = level === 0 || lbl.includes('ground') || lbl.includes('lobby') || meta.type === 'Ground Floor';
   const isRoof = fi === totalFloors - 1 || lbl.includes('roof') || lbl.includes('sky') || meta.type === 'Rooftop' || meta.type === 'Sky Level';
-  const isAmenity = lbl.includes('pool') || lbl.includes('club') || lbl.includes('gym') || meta.type === 'Amenity';
+  const isAmenity = LEISURE.test(lbl) || lbl.includes('gym') || meta.type === 'Amenity';
 
   const F = (floor && floor.level_index) ?? fi;
   const aptSuffix = (s) => `${F}${s}`;
 
+  // Below the ground floor nobody lives, whatever the building is.
+  if (level < 0) return parkingBays();
+
   // 1. Residential High-Rise Floor Plate
-  if (isResidential && !isGround && !isRoof && !isAmenity && !isMech) {
+  if (isResidential && !isGround && !isRoof && !isAmenity && !isMech && !isParking) {
     return [
       { x: 15, z: 10,  w: 8, d: 8,  label: 'Lift Core',           area: 64,  color: '#737373', type: 'core'  },
       { x: 13, z: 10,  w: 2, d: 4,  label: 'Staircase A',         area: 8,   color: '#525252', type: 'stair' },
@@ -139,19 +172,7 @@ export function getFloorRooms(building, floor, floorIndex, totalFloors) {
   }
 
   // 6. Basement / Parking
-  if (isBasement || isParking) {
-    const bays = [];
-    const cols = ['A','B','C','D','E'];
-    cols.forEach((col, ci) => {
-      [1,2,3].forEach((row) => {
-        bays.push({ x: 1 + ci * 7, z: 1 + (row-1) * 7, w: 5.5, d: 5.5,
-          label: `Bay ${col}-${String(row).padStart(2,'0')}`, area: 30, color: '#404040', type: 'parking' });
-      });
-    });
-    bays.push({ x: 36, z: 1,  w: 4, d: 20, label: 'Drive Ramp',       area: 80,  color: '#262626', type: 'ramp'    });
-    bays.push({ x: 1,  z: 22, w: 35,d: 3,  label: 'Service Corridor', area: 105, color: '#525252', type: 'corridor'});
-    return bays;
-  }
+  if (isBasement || isParking) return parkingBays();
 
   // 7. Mechanical Level
   if (isMech) {

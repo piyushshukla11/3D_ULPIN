@@ -1,6 +1,6 @@
 """One test per audit finding. Each failed on the code before 24 December 2026.
 
-The numbers A1 to A37 are explained on the `research` branch in research/audit/README.md.
+The numbers A1 to A37 are explained in research/audit/README.md.
 """
 import json
 import math

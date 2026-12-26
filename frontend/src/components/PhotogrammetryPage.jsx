@@ -3,6 +3,7 @@ import NewSurvey from '../photogrammetry/NewSurvey.jsx';
 import JobsView from '../photogrammetry/JobsView.jsx';
 import ToolsView from '../photogrammetry/ToolsView.jsx';
 import { getHardware } from '../photogrammetry/api.js';
+import { READ_ONLY_NOTE, useReadOnly } from '../utils/useReadOnly.js';
 import '../photogrammetry/studio.css';
 
 const TABS = [
@@ -40,6 +41,7 @@ export default function PhotogrammetryPage({ onBack, onFlyToBuilding }) {
   const [tab, setTab] = useState('new');
   const [jobId, setJobId] = useState(null);
   const [offline, setOffline] = useState(null);
+  const readOnly = useReadOnly();
   const reportOffline = useCallback((msg) => setOffline(msg || null), []);
 
   return (
@@ -57,6 +59,7 @@ export default function PhotogrammetryPage({ onBack, onFlyToBuilding }) {
             </button>
           ))}
         </nav>
+        {readOnly && <span className="ps-chip ps-chip-warn" title={READ_ONLY_NOTE}>Read-only server</span>}
         <WorkerStatus offline={offline} />
       </header>
 

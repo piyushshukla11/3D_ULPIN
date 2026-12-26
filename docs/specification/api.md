@@ -2,6 +2,8 @@
 
 Interactive documentation with all fields: `http://127.0.0.1:8000/docs`.
 
+On a [read-only server](configuration.md#read-only-server), requests that store something get a 403.
+
 | Request | What it does | Refuses with |
 |---|---|---|
 | `POST /units/propose` | Which rooms of a storey form a flat? Returns solids that can be registered, with a confidence | 422: a room is not a simple polygon |
